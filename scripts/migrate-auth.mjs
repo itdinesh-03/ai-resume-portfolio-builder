@@ -1,0 +1,47 @@
+import nextEnv from "@next/env";
+import { getMigrations } from "better-auth/db/migration";
+import { betterAuth } from "better-auth";
+import { Pool } from "pg";
+
+nextEnv.loadEnvConfig(process.cwd());
+
+const databaseUrl = process.env.DATABASE_URL;
+const secret = process.env.BETTER_AUTH_SECRET ?? process.env.AUTH_SECRET;
+const baseURL =
+  process.env.BETTER_AUTH_URL ??
+  process.env.AUTH_URL ??
+  process.env.NEXT_PUBLIC_APP_URL ??
+  "http://localhost:3000";
+
+if (!databaseUrl) {
+  throw new Error("Set DATABASE_URL before migrating the authentication schema.");
+}
+if (!secret || secret.length < 32) {
+  throw new Error("Set BETTER_AUTH_SECRET to a random value at least 32 characters long.");
+}
+
+const pool = new Pool({ connectionString: databaseUrl });
+
+try {
+  const auth = betterAuth({
+    database: pool,
+    secret,
+    baseURL,
+    trustedOrigins: [baseURL],
+    emailAndPassword: {
+      enabled: true,
+      minPasswordLength: 8,
+      maxPasswordLength: 128,
+    },
+  });
+  const { toBeCreated, toBeAdded, runMigrations } = await getMigrations(auth.options);
+
+  if (toBeCreated.length === 0 && toBeAdded.length === 0) {
+    console.log("Authentication database schema is up to date.");
+  } else {
+    await runMigrations();
+    console.log("Authentication database schema migration completed.");
+  }
+} finally {
+  await pool.end();
+}
