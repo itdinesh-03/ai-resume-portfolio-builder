@@ -47,6 +47,7 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
   const [selectedTemplate, setSelectedTemplate] = useState<TemplateKey | null>(null);
   const [jobDescription, setJobDescription] = useState("");
   const [showAtsGuidance, setShowAtsGuidance] = useState(false);
+  const [mobileWorkspaceView, setMobileWorkspaceView] = useState<"edit" | "preview">("edit");
   const [status, setStatus] = useState("");
   const [exporting, setExporting] = useState(false);
   const [aiBusyField, setAiBusyField] = useState<AiField | null>(null);
@@ -186,7 +187,7 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
   }
 
   return (
-    <main className="h-[calc(100vh-64px)] overflow-hidden">
+    <main className="min-h-[calc(100vh-64px)] xl:h-[calc(100vh-64px)] xl:overflow-hidden">
       <div className="flex h-14 items-center justify-between border-b border-[#e2e7e1] bg-white px-5">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#929b94]">
@@ -226,8 +227,26 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
           </button>
         </div>
       </div>
-      <div className={`grid h-[calc(100%-56px)] ${showAtsGuidance ? "lg:grid-cols-[340px_1fr_320px]" : "lg:grid-cols-[340px_1fr]"}`}>
-        <aside className="overflow-y-auto border-r border-[#e2e7e1] bg-white p-5">
+      <div className="grid grid-cols-2 gap-2 border-b border-[#e2e7e1] bg-white p-2 xl:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileWorkspaceView("edit")}
+          aria-pressed={mobileWorkspaceView === "edit"}
+          className={`rounded-lg px-3 py-2 text-xs font-bold ${mobileWorkspaceView === "edit" ? "bg-[#edf4ef] text-[#215c43]" : "text-[#68746d]"}`}
+        >
+          Edit resume
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileWorkspaceView("preview")}
+          aria-pressed={mobileWorkspaceView === "preview"}
+          className={`rounded-lg px-3 py-2 text-xs font-bold ${mobileWorkspaceView === "preview" ? "bg-[#edf4ef] text-[#215c43]" : "text-[#68746d]"}`}
+        >
+          Preview
+        </button>
+      </div>
+      <div className={`grid xl:h-[calc(100%-56px)] ${showAtsGuidance ? "xl:grid-cols-[340px_1fr_320px]" : "xl:grid-cols-[340px_1fr]"}`}>
+        <aside className={`${mobileWorkspaceView === "edit" ? "block" : "hidden"} overflow-y-auto border-r border-[#e2e7e1] bg-white p-5 xl:block`}>
           <p className="text-xs font-black">Template</p>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {templates.map((item) => (
@@ -320,7 +339,7 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
           {aiError && <p role="alert" className="mt-3 text-xs font-semibold text-red-700">{aiError}</p>}
           <p className="mt-4 text-[11px] leading-5 text-[#879087]">Edits here apply to this resume. Update your career profile to change the master copy.</p>
         </aside>
-        <section className="overflow-auto bg-[#edf0ec] p-5">
+        <section className={`${mobileWorkspaceView === "preview" ? "block" : "hidden"} overflow-auto bg-[#edf0ec] p-5 xl:block`}>
           <div className="mx-auto w-fit shadow-[0_12px_35px_rgba(40,54,44,.12)]">
             <TemplatePreview html={previewHtml} width={620} pages={2} interactive title="Resume preview" />
           </div>
@@ -332,18 +351,18 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
               type="button"
               onClick={() => setShowAtsGuidance(false)}
               aria-label="Close ATS guidance"
-              className="fixed inset-x-0 bottom-0 top-14 z-20 bg-black/20 lg:hidden"
+              className="fixed inset-x-0 bottom-0 top-[120px] z-20 bg-black/20 xl:hidden"
             />
             <aside
               aria-label="ATS guidance"
-              className="fixed right-0 top-14 z-30 h-[calc(100vh-56px)] w-80 max-w-[92vw] overflow-y-auto border-l border-[#e2e7e1] bg-white p-5 shadow-xl lg:static lg:z-auto lg:h-auto lg:w-auto lg:max-w-none lg:shadow-none"
+              className="fixed right-0 top-[120px] z-30 h-[calc(100vh-120px)] w-80 max-w-[92vw] overflow-y-auto border-l border-[#e2e7e1] bg-white p-5 shadow-xl xl:static xl:z-auto xl:h-auto xl:w-auto xl:max-w-none xl:shadow-none"
             >
               <div className="flex items-center justify-between gap-3">
                 <p className="text-sm font-black">ATS guidance</p>
                 <button
                   type="button"
                   onClick={() => setShowAtsGuidance(false)}
-                  className="rounded-md border border-[#dce3dc] px-2 py-1 text-xs font-bold text-[#68746d] lg:hidden"
+                  className="rounded-md border border-[#dce3dc] px-2 py-1 text-xs font-bold text-[#68746d] xl:hidden"
                 >
                   Close
                 </button>

@@ -3,7 +3,11 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { SignOutButton } from "@/components/sign-out-button";
 import { UserStorageProvider } from "@/components/user-storage-provider";
-import { WorkspaceCurrentPage, WorkspaceSidebarNav } from "@/components/workspace-navigation";
+import {
+  WorkspaceCurrentPage,
+  WorkspaceMobileNavigation,
+  WorkspaceSidebarNav,
+} from "@/components/workspace-navigation";
 import { getCurrentSession } from "@/lib/auth";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -41,17 +45,22 @@ async function AuthenticatedAppLayout({ children }: { children: React.ReactNode 
         </div>
       </aside>
       <div className="md:pl-[224px]">
-        <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-[#e4e8e3] bg-white/95 px-5 backdrop-blur md:px-8">
-          <Link href="/" className="font-black md:hidden">CareerCraft</Link>
-          <WorkspaceCurrentPage />
-          <div className="flex items-center gap-3">
-            <Link href="/app/templates" className="rounded-lg bg-[#215c43] px-4 py-2 text-sm font-bold text-white">New resume</Link>
+        <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-2 border-b border-[#e4e8e3] bg-white/95 px-3 backdrop-blur sm:px-5 md:px-8">
+          <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+            <WorkspaceMobileNavigation userName={session.user.name} userEmail={session.user.email} />
+            <WorkspaceCurrentPage />
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
+            <Link href="/app/templates" className="shrink-0 rounded-lg bg-[#215c43] px-2.5 py-2 text-xs font-bold text-white sm:px-4 sm:text-sm">
+              <span className="hidden sm:inline">New resume</span>
+              <span className="sm:hidden">New</span>
+            </Link>
             <div className="hidden text-right sm:block">
               <p className="max-w-48 truncate text-xs font-bold">{session.user.name}</p>
               <p className="max-w-48 truncate text-[11px] text-[#879087]">{session.user.email}</p>
             </div>
-            <div aria-label={`${session.user.name} account`} className="grid size-9 place-items-center rounded-full bg-[#dde8df] text-xs font-black">{initials || "U"}</div>
-            <SignOutButton />
+            <div aria-label={`${session.user.name} account`} className="hidden size-9 place-items-center rounded-full bg-[#dde8df] text-xs font-black sm:grid">{initials || "U"}</div>
+            <div className="hidden sm:block"><SignOutButton /></div>
           </div>
         </header>
         {children}
