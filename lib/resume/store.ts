@@ -36,6 +36,10 @@ export const UserStorageContext = createContext<UserStorageIdentity>({
 
 export const scopedStorageKey = (userId: string, key: string) => `${key}:${userId}`;
 
+export type StorageWriteResult =
+  | { saved: true }
+  | { saved: false; reason: "quota" | "unavailable" };
+
 export function prepareUserStorage(userId: string) {
   try {
     const owner = window.localStorage.getItem(STORAGE_OWNER_KEY);
@@ -88,18 +92,33 @@ function read(key: string, userId: string): string | null {
   }
 }
 
-export function writeStorage(key: string, value: string, userId: string): boolean {
+function writeStorageResult(key: string, value: string, userId: string): StorageWriteResult {
   try {
     window.localStorage.setItem(scopedStorageKey(userId, key), value);
     window.dispatchEvent(new Event(CHANGE_EVENT));
-    return true;
-  } catch {
-    return false;
+    return { saved: true };
+  } catch (error) {
+    const errorName =
+      typeof error === "object" && error !== null && "name" in error && typeof error.name === "string"
+        ? error.name
+        : "";
+    return {
+      saved: false,
+      reason:
+        errorName === "QuotaExceededError" || errorName === "NS_ERROR_DOM_QUOTA_REACHED"
+          ? "quota"
+          : "unavailable",
+    };
   }
 }
 
-function parseSavedResumes(raw: string | null): SavedResume[] {
+export function writeStorage(key: string, value: string, userId: string): boolean {
+  return writeStorageResult(key, value, userId).saved;
+}
+
+function parseSavedResumes(raw: string | null, userId: string): SavedResume[] {
   if (!raw) return [];
+  const sharedProfilePhoto = parseStoredProfile(read(PROFILE_KEY, userId)).photo;
   try {
     const records: unknown = JSON.parse(raw);
     if (!Array.isArray(records)) return [];
@@ -118,11 +137,15 @@ function parseSavedResumes(raw: string | null): SavedResume[] {
       ) {
         return [];
       }
+      const profile = normalizeProfile(record.profile);
       return [{
         id: record.id,
         title: record.title,
         template: record.template,
-        profile: normalizeProfile(record.profile),
+        profile: {
+          ...profile,
+          photo: profile.photo || sharedProfilePhoto,
+        },
         targetRole: record.targetRole,
         createdAt: record.createdAt,
         updatedAt: record.updatedAt,
@@ -133,21 +156,32 @@ function parseSavedResumes(raw: string | null): SavedResume[] {
   }
 }
 
-export function saveStoredResume(resume: SavedResume, userId: string): boolean {
-  const resumes = parseSavedResumes(read(SAVED_RESUMES_KEY, userId));
-  return writeStorage(
+function serializeSavedResumes(resumes: SavedResume[], userId: string): string {
+  const sharedProfilePhoto = parseStoredProfile(read(PROFILE_KEY, userId)).photo;
+  return JSON.stringify(resumes.map((resume) => ({
+    ...resume,
+    profile: {
+      ...resume.profile,
+      photo: resume.profile.photo === sharedProfilePhoto ? "" : resume.profile.photo,
+    },
+  })));
+}
+
+export function saveStoredResume(resume: SavedResume, userId: string): StorageWriteResult {
+  const resumes = parseSavedResumes(read(SAVED_RESUMES_KEY, userId), userId);
+  return writeStorageResult(
     SAVED_RESUMES_KEY,
-    JSON.stringify([resume, ...resumes.filter((item) => item.id !== resume.id)]),
+    serializeSavedResumes([resume, ...resumes.filter((item) => item.id !== resume.id)], userId),
     userId,
   );
 }
 
 export function deleteStoredResume(id: string, userId: string): boolean {
-  const resumes = parseSavedResumes(read(SAVED_RESUMES_KEY, userId));
+  const resumes = parseSavedResumes(read(SAVED_RESUMES_KEY, userId), userId);
   if (!resumes.some((resume) => resume.id === id)) return false;
   return writeStorage(
     SAVED_RESUMES_KEY,
-    JSON.stringify(resumes.filter((resume) => resume.id !== id)),
+    serializeSavedResumes(resumes.filter((resume) => resume.id !== id), userId),
     userId,
   );
 }
@@ -201,7 +235,7 @@ export function useStoredResumes(): { resumes: SavedResume[]; ready: boolean } {
     () => read(SAVED_RESUMES_KEY, userId) ?? "[]",
     () => null,
   );
-  const resumes = useMemo(() => parseSavedResumes(raw), [raw]);
+  const resumes = useMemo(() => parseSavedResumes(raw, userId), [raw, userId]);
   return { resumes, ready: raw !== null };
 }
 

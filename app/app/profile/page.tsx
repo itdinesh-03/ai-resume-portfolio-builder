@@ -6,7 +6,15 @@ import { calculateProfileStrength, isValidProfilePhoto, parseEntries, PROFILE_KE
 import { useStoredProfile, useUserStorageId, writeStorage } from "@/lib/resume/store";
 
 type EntryKey = "experience" | "projects" | "education";
+type AiEntryKey = "experience" | "projects";
+type AiTarget = { field: "summary" } | { field: AiEntryKey; index: number };
 type EditableEntry = { heading: string; details: string };
+
+const isAiEntryKey = (key: EntryKey): key is AiEntryKey =>
+  key === "experience" || key === "projects";
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
 
 const personalFields: [keyof Profile, string][] = [
   ["name", "Full name"], ["headline", "Professional headline"], ["location", "Location"], ["email", "Email"],
@@ -41,9 +49,20 @@ export default function ProfilePage() {
   const [entryDraft, setEntryDraft] = useState<Partial<Record<EntryKey, EditableEntry[]>>>({});
   const [status, setStatus] = useState<"" | "saved" | "error">("");
   const [photoError, setPhotoError] = useState("");
+  const [aiBusyTarget, setAiBusyTarget] = useState<AiTarget | null>(null);
+  const [aiSuggestion, setAiSuggestion] = useState<{ target: AiTarget; text: string } | null>(null);
+  const [aiError, setAiError] = useState("");
+  const [aiErrorTarget, setAiErrorTarget] = useState<AiTarget | null>(null);
   const profile = draft ?? stored;
 
-  const update = (key: keyof Profile, value: string) => setDraft({ ...profile, [key]: value });
+  const update = (key: keyof Profile, value: string) => {
+    setDraft({ ...profile, [key]: value });
+    if (key === "summary" || key === "headline") {
+      setAiSuggestion(null);
+      setAiError("");
+      setAiErrorTarget(null);
+    }
+  };
   const uploadPhoto = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.currentTarget.files?.[0];
     event.currentTarget.value = "";
@@ -72,6 +91,55 @@ export default function ProfilePage() {
   const updateEntries = (key: EntryKey, entries: EditableEntry[]) => {
     setEntryDraft((current) => ({ ...current, [key]: entries }));
     setDraft({ ...profile, [key]: serializeEntries(entries) });
+    setAiSuggestion(null);
+    setAiError("");
+    setAiErrorTarget(null);
+  };
+
+  const requestAiSuggestion = async (target: AiTarget, text: string) => {
+    setAiBusyTarget(target);
+    setAiSuggestion(null);
+    setAiError("");
+    setAiErrorTarget(null);
+    try {
+      const response = await fetch("/api/ai/suggest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          field: target.field,
+          text,
+          targetRole: profile.headline,
+          jobDescription: "",
+        }),
+      });
+      let payload: unknown;
+      try {
+        payload = await response.json();
+      } catch {
+        throw new Error("The AI service returned an invalid response.");
+      }
+      if (!response.ok) {
+        const message = isRecord(payload) && typeof payload.error === "string"
+          ? payload.error
+          : `AI request failed (${response.status}).`;
+        throw new Error(message);
+      }
+      if (!isRecord(payload) || typeof payload.suggestion !== "string" || !payload.suggestion.trim()) {
+        throw new Error("The AI service did not return a usable suggestion.");
+      }
+      setAiSuggestion({ target, text: payload.suggestion });
+    } catch (error) {
+      setAiError(
+        error instanceof TypeError
+          ? "Could not reach the AI service. Check your connection and try again."
+          : error instanceof Error
+            ? error.message
+            : "Could not generate an AI suggestion.",
+      );
+      setAiErrorTarget(target);
+    } finally {
+      setAiBusyTarget(null);
+    }
   };
 
   const save = () => {
@@ -127,8 +195,53 @@ export default function ProfilePage() {
             </div>
           </section>
           <section className="rounded-xl border border-[#e1e6e0] bg-white p-5">
-            <h2 className="mb-1 font-black">Professional summary</h2>
-            <textarea rows={3} value={profile.summary} onChange={(event) => update("summary", event.target.value)} className="mt-2 w-full resize-y rounded-lg border border-[#dfe5df] px-3 py-3 text-sm leading-6 outline-none focus:border-[#2f7958]" />
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-black">Professional summary</h2>
+              <button
+                type="button"
+                onClick={() => requestAiSuggestion({ field: "summary" }, profile.summary)}
+                disabled={!profile.summary.trim() || aiBusyTarget !== null}
+                className="rounded-md border border-[#dce3dc] px-2 py-1 text-[11px] font-bold text-[#215c43] disabled:opacity-50"
+              >
+                {aiBusyTarget?.field === "summary" ? "Generating..." : "Suggest rewrite"}
+              </button>
+            </div>
+            <textarea
+              rows={3}
+              value={profile.summary}
+              onChange={(event) => update("summary", event.target.value)}
+              disabled={aiBusyTarget?.field === "summary"}
+              className="mt-2 w-full resize-y rounded-lg border border-[#dfe5df] px-3 py-3 text-sm leading-6 outline-none focus:border-[#2f7958] disabled:bg-[#f5f7f4] disabled:text-[#929b94]"
+            />
+            {aiSuggestion?.target.field === "summary" && (
+              <div className="mt-3 rounded-lg border border-[#dce3dc] bg-[#f7f9f6] p-3">
+                <p className="text-[11px] font-black uppercase tracking-wide text-[#68746d]">
+                  AI suggestion — review before applying
+                </p>
+                <p className="mt-2 whitespace-pre-wrap text-xs font-normal leading-5 text-[#39463e]">
+                  {aiSuggestion.text}
+                </p>
+                <div className="mt-3 flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => update("summary", aiSuggestion.text)}
+                    className="rounded-md bg-[#215c43] px-2.5 py-1.5 text-[11px] font-bold text-white"
+                  >
+                    Apply suggestion
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAiSuggestion(null)}
+                    className="rounded-md border border-[#dce3dc] px-2.5 py-1.5 text-[11px] font-bold"
+                  >
+                    Dismiss
+                  </button>
+                </div>
+              </div>
+            )}
+            {aiErrorTarget?.field === "summary" && aiError && (
+              <p role="alert" className="mt-3 text-xs font-semibold text-red-700">{aiError}</p>
+            )}
           </section>
           {entrySections.map(({ key, label, addLabel, titlePlaceholder, detailsLabel }) => {
             const entries = entryDraft[key] ?? toEditableEntries(profile[key]);
@@ -150,9 +263,10 @@ export default function ProfilePage() {
                         <button
                           type="button"
                           onClick={() => updateEntries(key, entries.filter((_, entryIndex) => entryIndex !== index))}
+                          disabled={aiBusyTarget !== null}
                           aria-label={`Remove ${label.toLowerCase()} entry ${index + 1}`}
                           title={`Remove ${label.toLowerCase()} entry`}
-                          className="-mr-1 -mt-1 inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-[#9b5145] hover:bg-[#fff1ee] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b5145]"
+                          className="-mr-1 -mt-1 inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-[#9b5145] hover:bg-[#fff1ee] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b5145] disabled:opacity-50"
                         >
                           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-5">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M4 7h16M10 11v6m4-6v6M5.5 7l1 13h11l1-13M9 7V4h6v3" />
@@ -170,34 +284,91 @@ export default function ProfilePage() {
                         placeholder={titlePlaceholder}
                         className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal outline-none focus:border-[#2f7958]"
                       />
-                      <label className="mt-3 block text-xs font-bold text-[#68746d]">
-                        {detailsLabel}
+                      <div className="mt-3">
+                        <span className="flex items-center justify-between gap-2">
+                          <label htmlFor={`${key}-details-${index}`} className="text-xs font-bold text-[#68746d]">
+                            {detailsLabel}
+                          </label>
+                          {isAiEntryKey(key) && (
+                            <button
+                              type="button"
+                              onClick={() => requestAiSuggestion({ field: key, index }, entry.details)}
+                              disabled={!entry.details.trim() || aiBusyTarget !== null}
+                              className="rounded-md border border-[#dce3dc] px-2 py-1 text-[11px] font-bold text-[#215c43] disabled:opacity-50"
+                            >
+                              {aiBusyTarget?.field === key && aiBusyTarget.index === index ? "Generating..." : "Suggest rewrite"}
+                            </button>
+                          )}
+                        </span>
                         <textarea
+                          id={`${key}-details-${index}`}
                           value={entry.details}
                           onChange={(event) => {
                             const next = [...entries];
                             next[index] = { ...entry, details: event.target.value };
                             updateEntries(key, next);
                           }}
-                          disabled={!entry.heading.trim()}
+                          disabled={
+                            !entry.heading.trim() ||
+                            (aiBusyTarget?.field === key && aiBusyTarget.index === index)
+                          }
                           rows={key === "projects" ? 3 : 2}
                           placeholder={entry.heading.trim() ? detailsLabel : "Enter a title first"}
                           className="mt-2 w-full resize-y rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal leading-6 outline-none focus:border-[#2f7958] disabled:bg-[#f5f7f4] disabled:text-[#929b94]"
                         />
-                      </label>
+                      </div>
+                      {isAiEntryKey(key) &&
+                        aiSuggestion?.target.field === key &&
+                        aiSuggestion.target.index === index && (
+                        <div className="mt-3 rounded-lg border border-[#dce3dc] bg-[#f7f9f6] p-3">
+                          <p className="text-[11px] font-black uppercase tracking-wide text-[#68746d]">
+                            AI suggestion — review before applying
+                          </p>
+                          <p className="mt-2 whitespace-pre-wrap text-xs font-normal leading-5 text-[#39463e]">
+                            {aiSuggestion.text}
+                          </p>
+                          <div className="mt-3 flex gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const next = [...entries];
+                                next[index] = { ...entry, details: aiSuggestion.text };
+                                updateEntries(key, next);
+                              }}
+                              className="rounded-md bg-[#215c43] px-2.5 py-1.5 text-[11px] font-bold text-white"
+                            >
+                              Apply suggestion
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setAiSuggestion(null)}
+                              className="rounded-md border border-[#dce3dc] px-2.5 py-1.5 text-[11px] font-bold"
+                            >
+                              Dismiss
+                            </button>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>
                 <button
                   type="button"
                   onClick={() => updateEntries(key, [...entries, { heading: "", details: "" }])}
-                  className="mt-3 rounded-lg border border-[#cbd9ce] px-3 py-2 text-xs font-bold text-[#215c43] hover:bg-[#edf4ef]"
+                  disabled={aiBusyTarget !== null}
+                  className="mt-3 rounded-lg border border-[#cbd9ce] px-3 py-2 text-xs font-bold text-[#215c43] hover:bg-[#edf4ef] disabled:opacity-50"
                 >
                   + {addLabel}
                 </button>
               </section>
             );
           })}
+          <p className="text-[11px] leading-5 text-[#879087]">
+            AI suggestions send the selected experience or project description and professional headline to the configured provider. Review suggestions before applying.
+          </p>
+          {aiErrorTarget?.field !== "summary" && aiError && (
+            <p role="alert" className="text-xs font-semibold text-red-700">{aiError}</p>
+          )}
           <section className="rounded-xl border border-[#e1e6e0] bg-white p-5">
             <h2 className="mb-1 font-black">Skills</h2>
             <p className="mb-3 text-xs text-[#879087]">Separate with commas.</p>

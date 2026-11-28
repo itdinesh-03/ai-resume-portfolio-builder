@@ -48,14 +48,16 @@ CareerCraft is an AI-oriented resume and portfolio MVP built with Next.js. It in
 - `/app/templates/[resumeId]` — edit a saved resume
 - `/app/templates/ats` — transparent ATS heuristic
 - `/app/resumes` — saved resume library with edit and delete actions
-- `/app/portfolio` — portfolio preview and publish state
+- `/app/portfolio` — dynamic portfolio preview, section visibility, resume selection, and publishing
 - `/p/[username]` — public portfolio
 
-Profile and saved resume data is persisted in browser local storage in this MVP, namespaced by signed-in account on each browser. It does not sync across devices and is not server-side profile storage.
+Profile and saved resume drafts remain in browser local storage, namespaced by signed-in account on each browser. Publishing a portfolio stores a snapshot of the selected content in PostgreSQL so the public `/p/[username]` route works for visitors on other devices. You can feature one saved resume at a time; selecting one shows only that resume using its saved template. Choose “No featured resume” to show the customized profile sections instead. If no resume exists, the portfolio page links to resume creation. Contact details are private by default.
+
+Run `npm run auth:migrate` after configuring PostgreSQL to create both the authentication and public portfolio tables. Changes to the profile or selected resumes appear publicly after confirming **Update portfolio**.
 
 ## AI resume suggestions
 
-The resume editor can request rewrites for experience and project sections. Suggestions use the provider selected with `AI_PROVIDER` (`gemini`, `openai`, or `anthropic`), with `AI_API_KEY` and `AI_MODEL` configured on the server. Add these values to `.env.local` and restart the development server. Keep the key private: do not prefix it with `NEXT_PUBLIC_` or commit it.
+The career profile and resume editors can request rewrites for summaries, experience, and project content. In the profile editor, suggestions rewrite the professional summary or an individual experience/project description using the professional headline as context. In the resume editor, suggestions rewrite the selected experience or project section using the target role and optional job description. Suggestions use the provider selected with `AI_PROVIDER` (`gemini`, `openai`, or `anthropic`), with `AI_API_KEY` and `AI_MODEL` configured on the server. Add these values to `.env.local` and restart the development server. Keep the key private: do not prefix it with `NEXT_PUBLIC_` or commit it.
 
 For example, configure Gemini like this, replacing the key with a newly generated one:
 
@@ -67,11 +69,11 @@ AI_MODEL=gemini-3-flash-preview
 
 For OpenAI or Anthropic, set `AI_PROVIDER=openai` or `AI_PROVIDER=anthropic`, then provide a matching API key and a model available to that account. Only one provider is active at a time.
 
-When a user requests a rewrite, the app sends only the selected section text, target role, and job description to the configured provider. Suggestions are not applied automatically; the user reviews and applies them, then saves the resume. The request uses an authenticated server route, and the API key never goes to the browser. Provider privacy and billing terms apply to data sent to that provider.
+When a user requests a rewrite, the app sends only the selected text and relevant role context to the configured provider. Suggestions are not applied automatically; the user reviews and applies them. Profile changes must be saved, and resume changes must be saved to the resume. The request uses an authenticated server route, and the API key never goes to the browser. Provider privacy and billing terms apply to data sent to that provider.
 
 ## Authentication
 
-Email/password sign-up and sign-in use Better Auth with PostgreSQL-backed users and sessions. `/app/**`, `/api/database`, and PDF export require a valid session; marketing pages, template gallery, and public portfolios remain public. Configure `DATABASE_URL`, `BETTER_AUTH_SECRET` (at least 32 characters; `AUTH_SECRET` is also accepted), and `BETTER_AUTH_URL` (`AUTH_URL` is also accepted) in `.env.local`, then run `npm run auth:migrate` to create the authentication tables.
+Email/password sign-up and sign-in use Better Auth with PostgreSQL-backed users and sessions. `/app/**`, `/api/database`, portfolio management, and PDF export require a valid session; published public portfolios remain publicly accessible. Configure `DATABASE_URL`, `BETTER_AUTH_SECRET` (at least 32 characters; `AUTH_SECRET` is also accepted), and `BETTER_AUTH_URL` (`AUTH_URL` is also accepted) in `.env.local`, then run `npm run auth:migrate` to create the required tables.
 
 ## HTML-to-PDF conversion
 

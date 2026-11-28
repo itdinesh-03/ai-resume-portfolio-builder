@@ -125,8 +125,13 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
       updatedAt: now,
     };
 
-    if (!saveStoredResume(record, userId)) {
-      flash("Could not save this resume. Check browser storage and try again.");
+    const result = saveStoredResume(record, userId);
+    if (!result.saved) {
+      flash(
+        result.reason === "quota"
+          ? "Browser storage is full. Remove a large profile photo or older resume drafts, then try again."
+          : "Browser storage is unavailable or blocked. Allow storage for this site and try again.",
+      );
       return;
     }
     if (!resumeId) {

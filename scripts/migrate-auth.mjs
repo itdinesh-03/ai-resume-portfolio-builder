@@ -42,6 +42,16 @@ try {
     await runMigrations();
     console.log("Authentication database schema migration completed.");
   }
+
+  await pool.query(`
+    create table if not exists public_portfolios (
+      user_id text primary key references "user"(id) on delete cascade,
+      username text not null unique,
+      config jsonb not null,
+      published_at timestamptz not null default now()
+    )
+  `);
+  console.log("Public portfolio database schema is up to date.");
 } finally {
   await pool.end();
 }

@@ -15,7 +15,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
 const isRewriteField = (value: unknown): value is ResumeRewriteField =>
-  value === "experience" || value === "projects";
+  value === "summary" || value === "experience" || value === "projects";
 
 const exceedsByteLimit = (value: string, limit: number) =>
   new TextEncoder().encode(value).byteLength > limit;

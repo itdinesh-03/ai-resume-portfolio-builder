@@ -1,7 +1,7 @@
 import "server-only";
 
 type AiProvider = "gemini" | "openai" | "anthropic";
-export type ResumeRewriteField = "experience" | "projects";
+export type ResumeRewriteField = "summary" | "experience" | "projects";
 
 type ProviderConfig = {
   provider: AiProvider;
