@@ -46,6 +46,7 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
   const [targetRoleOverride, setTargetRoleOverride] = useState<string>();
   const [selectedTemplate, setSelectedTemplate] = useState<TemplateKey | null>(null);
   const [jobDescription, setJobDescription] = useState("");
+  const [showAtsGuidance, setShowAtsGuidance] = useState(false);
   const [status, setStatus] = useState("");
   const [exporting, setExporting] = useState(false);
   const [aiBusyField, setAiBusyField] = useState<AiField | null>(null);
@@ -196,15 +197,36 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
         <div className="flex gap-2">
           {resumeId && <Link href="/app/resumes" className="self-center px-2 text-xs font-bold text-[#68746d]">All resumes</Link>}
           <span role="status" className="self-center text-xs font-bold text-[#2f7958]">{status}</span>
-          <button onClick={saveResume} className="rounded-lg border border-[#dce3dc] px-3 py-2 text-xs font-bold">
-            {resumeId ? "Save changes" : "Save resume"}
+          <button
+            type="button"
+            onClick={() => setShowAtsGuidance((visible) => !visible)}
+            aria-expanded={showAtsGuidance}
+            aria-label={showAtsGuidance ? "Hide ATS guidance" : "Show ATS guidance"}
+            className={`rounded-lg border px-2 py-2 text-xs font-bold ${showAtsGuidance ? "border-[#2f7958] bg-[#edf4ef] text-[#215c43]" : "border-[#dce3dc]"}`}
+          >
+            <span className="hidden sm:inline">{showAtsGuidance ? "Hide ATS" : "ATS guidance"}</span>
+            <span className="sm:hidden">ATS</span>
           </button>
-          <button onClick={exportPdf} disabled={exporting} className="rounded-lg bg-[#215c43] px-3 py-2 text-xs font-bold text-white disabled:opacity-60">
-            {exporting ? "Exporting..." : "Export PDF"}
+          <button
+            onClick={saveResume}
+            aria-label={resumeId ? "Save resume changes" : "Save resume"}
+            className="rounded-lg border border-[#dce3dc] px-3 py-2 text-xs font-bold"
+          >
+            <span className="hidden sm:inline">{resumeId ? "Save changes" : "Save resume"}</span>
+            <span className="sm:hidden">Save</span>
+          </button>
+          <button
+            onClick={exportPdf}
+            disabled={exporting}
+            aria-label={exporting ? "Exporting PDF" : "Export PDF"}
+            className="rounded-lg bg-[#215c43] px-3 py-2 text-xs font-bold text-white disabled:opacity-60"
+          >
+            <span className="hidden sm:inline">{exporting ? "Exporting..." : "Export PDF"}</span>
+            <span className="sm:hidden">{exporting ? "..." : "PDF"}</span>
           </button>
         </div>
       </div>
-      <div className="grid h-[calc(100%-56px)] lg:grid-cols-[340px_1fr_320px]">
+      <div className={`grid h-[calc(100%-56px)] ${showAtsGuidance ? "lg:grid-cols-[340px_1fr_320px]" : "lg:grid-cols-[340px_1fr]"}`}>
         <aside className="overflow-y-auto border-r border-[#e2e7e1] bg-white p-5">
           <p className="text-xs font-black">Template</p>
           <div className="mt-2 grid grid-cols-2 gap-2">
@@ -304,32 +326,54 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
           </div>
           <p className="mt-3 text-center text-[11px] text-[#879087]">The PDF uses this selected design; page breaks may differ.</p>
         </section>
-        <aside className="hidden overflow-y-auto border-l border-[#e2e7e1] bg-white p-5 lg:block">
-          <p className="text-sm font-black">ATS guidance</p>
-          <div className="mt-4 rounded-xl bg-[#edf4ef] p-4">
-            <div className="flex items-end justify-between">
-              <span className="text-3xl font-black text-[#2f7958]">{ats.score === null ? "—" : `${ats.score}%`}</span>
-              <span className="text-xs font-bold text-[#657168]">Keyword match</span>
-            </div>
-          </div>
-          {ats.score === null && <p className="mt-2 text-xs text-[#879087]">Paste a job description to calculate a match. This is a heuristic, not an employer ATS score.</p>}
-          {ats.missing.length > 0 && (
-            <>
-              <p className="mt-5 text-xs font-black">Not found in resume (add only if true)</p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {ats.missing.slice(0, 12).map((word) => <span key={word} className="rounded-full bg-[#fff4e5] px-2 py-1 text-[11px] font-bold text-[#9a6723]">{word}</span>)}
+        {showAtsGuidance && (
+          <>
+            <button
+              type="button"
+              onClick={() => setShowAtsGuidance(false)}
+              aria-label="Close ATS guidance"
+              className="fixed inset-x-0 bottom-0 top-14 z-20 bg-black/20 lg:hidden"
+            />
+            <aside
+              aria-label="ATS guidance"
+              className="fixed right-0 top-14 z-30 h-[calc(100vh-56px)] w-80 max-w-[92vw] overflow-y-auto border-l border-[#e2e7e1] bg-white p-5 shadow-xl lg:static lg:z-auto lg:h-auto lg:w-auto lg:max-w-none lg:shadow-none"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-sm font-black">ATS guidance</p>
+                <button
+                  type="button"
+                  onClick={() => setShowAtsGuidance(false)}
+                  className="rounded-md border border-[#dce3dc] px-2 py-1 text-xs font-bold text-[#68746d] lg:hidden"
+                >
+                  Close
+                </button>
               </div>
-            </>
-          )}
-          {ats.findings.length > 0 && (
-            <>
-              <p className="mt-5 text-xs font-black">Checks</p>
-              <div className="mt-3 space-y-3 text-xs leading-5 text-[#69766e]">
-                {ats.findings.map((finding) => <p key={finding} className="rounded-lg border border-[#e5e9e4] p-3">{finding}</p>)}
+              <div className="mt-4 rounded-xl bg-[#edf4ef] p-4">
+                <div className="flex items-end justify-between">
+                  <span className="text-3xl font-black text-[#2f7958]">{ats.score === null ? "—" : `${ats.score}%`}</span>
+                  <span className="text-xs font-bold text-[#657168]">Keyword match</span>
+                </div>
               </div>
-            </>
-          )}
-        </aside>
+              {ats.score === null && <p className="mt-2 text-xs text-[#879087]">Paste a job description to calculate a match. This is a heuristic, not an employer ATS score.</p>}
+              {ats.missing.length > 0 && (
+                <>
+                  <p className="mt-5 text-xs font-black">Not found in resume (add only if true)</p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {ats.missing.slice(0, 12).map((word) => <span key={word} className="rounded-full bg-[#fff4e5] px-2 py-1 text-[11px] font-bold text-[#9a6723]">{word}</span>)}
+                  </div>
+                </>
+              )}
+              {ats.findings.length > 0 && (
+                <>
+                  <p className="mt-5 text-xs font-black">Checks</p>
+                  <div className="mt-3 space-y-3 text-xs leading-5 text-[#69766e]">
+                    {ats.findings.map((finding) => <p key={finding} className="rounded-lg border border-[#e5e9e4] p-3">{finding}</p>)}
+                  </div>
+                </>
+              )}
+            </aside>
+          </>
+        )}
       </div>
     </main>
   );

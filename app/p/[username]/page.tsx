@@ -18,10 +18,12 @@ function ResumeCard({ resume, showContact }: { resume: PublicResume; showContact
   const html = renderResumeHtml(doc, resume.template, "preview");
 
   return (
-    <article className="rounded-xl border border-[#dde4dd] bg-white p-5 md:p-7">
-      <h3 className="mb-4 text-lg font-black">{resume.title}</h3>
+    <article
+      className="mx-auto w-full max-w-[794px] overflow-hidden bg-white shadow-[0_16px_45px_rgba(40,54,44,.16)]"
+      aria-label={`${resume.title} resume`}
+    >
       <div className="overflow-x-auto">
-        <TemplatePreview html={html} width={760} pages={2} title={`${resume.title} resume`} />
+        <TemplatePreview html={html} width={794} pages={2} fitToContainer title={`${resume.title} resume`} />
       </div>
     </article>
   );
@@ -53,8 +55,8 @@ export default async function PublicPortfolioPage({ params }: PageProps) {
 
   if (resumes.length > 0) {
     return (
-      <main className="min-h-screen bg-[#f9faf7] px-4 py-10 text-[#17211b] md:px-8">
-        <section className="mx-auto max-w-5xl">
+      <main className="min-h-screen bg-[#edf0ec] px-4 py-8 text-[#17211b] md:px-8 md:py-10">
+        <section className="mx-auto max-w-[794px]">
           <ResumeCard resume={resumes[0]} showContact={visibility.contact} />
         </section>
       </main>

@@ -206,6 +206,7 @@ export default function ProfilePage() {
                 {aiBusyTarget?.field === "summary" ? "Generating..." : "Suggest rewrite"}
               </button>
             </div>
+            <p className="mt-1 text-xs leading-5 text-[#879087]">Aim for 2–3 concise lines. Avoid first-person pronouns and include only claims you can support.</p>
             <textarea
               rows={3}
               value={profile.summary}
@@ -249,8 +250,8 @@ export default function ProfilePage() {
               <section key={key} className="rounded-xl border border-[#e1e6e0] bg-white p-5">
                 <h2 className="mb-1 font-black">{label}</h2>
                 <p className="mb-3 text-xs text-[#879087]">
-                  {key === "experience" ? "Add each role separately. Enter the role, company, and dates as the title." :
-                    key === "projects" ? "Add a title and description for each project." :
+                  {key === "experience" ? "Add each role separately with title, company, and dates. Use concise action-led bullets, present tense for current roles, past tense for previous roles, and only true metrics." :
+                    key === "projects" ? "Add a title and concise action-led description. Include results or metrics only when you can support them." :
                       "Add each qualification separately."}
                 </p>
                 <div className="space-y-4">

@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
 const PAGE_W = 794; // A4 at 96 dpi
 const PAGE_H = 1123;
 
@@ -10,19 +14,38 @@ export function TemplatePreview({
   width,
   pages = 1,
   interactive = false,
+  fitToContainer = false,
   title = "Resume preview",
 }: {
   html: string;
   width: number;
   pages?: number;
   interactive?: boolean;
+  fitToContainer?: boolean;
   title?: string;
 }) {
-  const scale = width / PAGE_W;
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [renderedWidth, setRenderedWidth] = useState(width);
+
+  useEffect(() => {
+    if (!fitToContainer || !containerRef.current) return;
+    const observer = new ResizeObserver(([entry]) => {
+      setRenderedWidth(Math.max(1, Math.min(width, entry.contentRect.width)));
+    });
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, [fitToContainer, width]);
+
+  const scale = renderedWidth / PAGE_W;
   return (
     <div
+      ref={containerRef}
       className="relative overflow-hidden bg-white"
-      style={{ width, height: PAGE_H * pages * scale }}
+      style={{
+        width: fitToContainer ? "100%" : width,
+        maxWidth: fitToContainer ? width : undefined,
+        height: PAGE_H * pages * scale,
+      }}
     >
       <iframe
         title={title}
