@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Dev Dark</title>
+    <style>
+        body {
+            margin: 0;
+            background: #0d1117;
+            font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+            color: #c9d1d9;
+            line-height: 1.65;
+            font-size: 14px
+        }
+
+        .page {
+            max-width: 820px;
+            margin: 24px auto;
+            padding: 36px 40px;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            background: #161b22
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #58a6ff;
+            margin: 0
+        }
+
+        .r {
+            color: #8b949e;
+            margin: 2px 0 14px
+        }
+
+        .c {
+            color: #8b949e
+        }
+
+        h2 {
+            font-size: 16px;
+            color: #7ee787;
+            margin: 28px 0 10px
+        }
+
+        h2::before {
+            content: "## ";
+            color: #6e7681
+        }
+
+        h3 {
+            font-size: 15px;
+            color: #e6edf3;
+            margin: 14px 0 0
+        }
+
+        .m {
+            margin: 0;
+            color: #8b949e;
+            font-size: 13px
+        }
+
+        ul {
+            margin: 6px 0;
+            padding-left: 20px
+        }
+
+        li {
+            margin: 3px 0
+        }
+
+        .tags span {
+            display: inline-block;
+            background: #1f2a37;
+            border: 1px solid #30363d;
+            color: #79c0ff;
+            padding: 2px 10px;
+            margin: 3px 4px 3px 0;
+            border-radius: 12px;
+            font-size: 13px
+        }
+
+        @media(max-width:600px) {
+            .page {
+                margin: 0;
+                border-radius: 0;
+                padding: 22px
+            }
+        }
+
+        @media print {
+
+            body,
+            .page {
+                background: #fff;
+                color: #000;
+                border: 0
+            }
+
+            h1,
+            h2,
+            h3,
+            .tags span {
+                color: #000
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <h1>Aarav Mehta</h1>
+        <p class="r">Senior Software Engineer</p>
+        <p class="c">aarav@example.com | +91 98765 43210 | github.com/aaravm | Ahmedabad, India</p>
+        <h2>about</h2>
+        <p>Backend-focused engineer with 7 years of experience building reliable, scalable services and leading small
+            teams.</p>
+        <h2>stack</h2>
+        <div class="tags">
+            <span>TypeScript</span><span>Go</span><span>Python</span><span>React</span><span>Node.js</span><span>PostgreSQL</span><span>Redis</span><span>AWS</span><span>Docker</span><span>Kubernetes</span>
+        </div>
+        <h2>experience</h2>
+        <h3>Senior Software Engineer — Northwind Systems</h3>
+        <p class="m">2022 – Present</p>
+        <ul>
+            <li>Led migration of a monolith to 14 microservices, cutting deploy time from 3 hours to 12 minutes.</li>
+            <li>Reduced p95 API latency by 48% through query tuning and Redis caching.</li>
+            <li>Mentored 6 engineers and ran the on-call rotation.</li>
+        </ul>
+        <h3>Software Engineer — Brightpath Labs</h3>
+        <p class="m">2019 – 2022</p>
+        <ul>
+            <li>Built a real-time analytics pipeline processing 20M events per day.</li>
+            <li>Raised test coverage from 41% to 85% and introduced CI checks.</li>
+        </ul>
+        <h2>education</h2>
+        <p>B.E. Computer Engineering, Gujarat Technological University, 2018</p>
+    </div>
+</body>
+
+</html>

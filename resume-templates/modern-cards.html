@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>modern-cards</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            line-height: 1.55
+        }
+
+        ul {
+            margin: 6px 0;
+            padding-left: 20px
+        }
+
+        li {
+            margin: 3px 0
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 0
+        }
+
+        @media print {
+            body {
+                background: #fff !important
+            }
+
+            .page {
+                box-shadow: none !important;
+                margin: 0 !important
+            }
+        }
+
+        body {
+            background: #efeafb;
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+            color: #241b3a
+        }
+
+        .page {
+            max-width: 840px;
+            margin: 24px auto;
+            padding: 0 16px
+        }
+
+        .hd {
+            background: #5b3cc4;
+            color: #fff;
+            border-radius: 16px;
+            padding: 28px 32px
+        }
+
+        h1 {
+            font-size: 30px
+        }
+
+        .hd p {
+            opacity: .9;
+            font-size: 14px;
+            margin-top: 4px
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-top: 14px;
+            box-shadow: 0 1px 6px rgba(60, 30, 120, .12)
+        }
+
+        h2 {
+            color: #5b3cc4;
+            font-size: 17px;
+            margin-bottom: 8px
+        }
+
+        h3 {
+            font-size: 16px
+        }
+
+        .d {
+            color: #6f6590;
+            font-size: 13px
+        }
+
+        .chip {
+            display: inline-block;
+            background: #ece6fb;
+            color: #4b2fa8;
+            border-radius: 14px;
+            padding: 3px 12px;
+            margin: 3px 4px 3px 0;
+            font-size: 13px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <div class="hd">
+            <h1>Aarav Mehta</h1>
+            <p>Senior Software Engineer</p>
+            <p>aarav@example.com · +91 98765 43210 · github.com/aaravm · Ahmedabad, India</p>
+        </div>
+        <div class="card">
+            <h2>Summary</h2>
+            <p>Backend-focused engineer with 7 years of experience building reliable, scalable services and leading
+                small teams.</p>
+        </div>
+        <div class="card">
+            <h2>Experience</h2>
+            <h3 style="margin-top:10px">Senior Software Engineer — Northwind Systems</h3>
+            <p class="d">2022 – Present</p>
+            <ul>
+                <li>Led migration of a monolith to 14 microservices, cutting deploy time from 3 hours to 12 minutes.
+                </li>
+                <li>Reduced p95 API latency by 48% through query tuning and Redis caching.</li>
+                <li>Mentored 6 engineers and ran the on-call rotation.</li>
+            </ul>
+            <h3 style="margin-top:10px">Software Engineer — Brightpath Labs</h3>
+            <p class="d">2019 – 2022</p>
+            <ul>
+                <li>Built a real-time analytics pipeline processing 20M events per day.</li>
+                <li>Raised test coverage from 41% to 85% and introduced CI checks.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2>Skills</h2><span class="chip">TypeScript</span><span class="chip">Go</span><span
+                class="chip">Python</span><span class="chip">React</span><span class="chip">PostgreSQL</span><span
+                class="chip">AWS</span><span class="chip">Docker</span><span class="chip">Kubernetes</span>
+        </div>
+        <div class="card">
+            <h2>Education</h2>
+            <p>B.E. Computer Engineering, Gujarat Technological University, 2018</p>
+        </div>
+    </div>
+</body>
+
+</html>

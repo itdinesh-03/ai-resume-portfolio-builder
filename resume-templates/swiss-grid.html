@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>swiss-grid</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            line-height: 1.55
+        }
+
+        ul {
+            margin: 6px 0;
+            padding-left: 20px
+        }
+
+        li {
+            margin: 3px 0
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 0
+        }
+
+        @media print {
+            body {
+                background: #fff !important
+            }
+
+            .page {
+                box-shadow: none !important;
+                margin: 0 !important
+            }
+        }
+
+        body {
+            background: #f2f2f2;
+            font-family: Helvetica, Arial, sans-serif;
+            color: #111
+        }
+
+        .page {
+            max-width: 860px;
+            margin: 24px auto;
+            background: #fff;
+            padding: 48px;
+            box-shadow: 0 1px 10px rgba(0, 0, 0, .12)
+        }
+
+        h1 {
+            font-size: 40px;
+            letter-spacing: -1px
+        }
+
+        .sub {
+            color: #d6232a;
+            font-weight: bold;
+            margin: 4px 0
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 24px;
+            border-top: 2px solid #111;
+            padding: 16px 0;
+            margin-top: 18px
+        }
+
+        .row h2 {
+            font-size: 15px
+        }
+
+        .d {
+            color: #666;
+            font-size: 13px
+        }
+
+        h3 {
+            font-size: 16px
+        }
+
+        @media(max-width:640px) {
+            .page {
+                padding: 24px;
+                margin: 0
+            }
+
+            .row {
+                grid-template-columns: 1fr;
+                gap: 6px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <h1>Aarav Mehta</h1>
+        <p class="sub">Senior Software Engineer</p>
+        <p class="d">aarav@example.com · +91 98765 43210 · github.com/aaravm · Ahmedabad, India</p>
+        <div class="row">
+            <h2>Profile</h2>
+            <p>Backend-focused engineer with 7 years of experience building reliable, scalable services and leading
+                small teams.</p>
+        </div>
+        <div class="row">
+            <h2>Experience</h2>
+            <div>
+                <div style="margin-bottom:14px">
+                    <h3>Senior Software Engineer, Northwind Systems</h3>
+                    <p class="d">2022 – Present</p>
+                    <ul>
+                        <li>Led migration of a monolith to 14 microservices, cutting deploy time from 3 hours to 12
+                            minutes.</li>
+                        <li>Reduced p95 API latency by 48% through query tuning and Redis caching.</li>
+                        <li>Mentored 6 engineers and ran the on-call rotation.</li>
+                    </ul>
+                </div>
+                <div style="margin-bottom:14px">
+                    <h3>Software Engineer, Brightpath Labs</h3>
+                    <p class="d">2019 – 2022</p>
+                    <ul>
+                        <li>Built a real-time analytics pipeline processing 20M events per day.</li>
+                        <li>Raised test coverage from 41% to 85% and introduced CI checks.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <h2>Skills</h2>
+            <p>TypeScript, Go, Python, React, PostgreSQL, AWS, Docker, Kubernetes</p>
+        </div>
+        <div class="row">
+            <h2>Education</h2>
+            <p>B.E. Computer Engineering, Gujarat Technological University, 2018</p>
+        </div>
+    </div>
+</body>
+
+</html>

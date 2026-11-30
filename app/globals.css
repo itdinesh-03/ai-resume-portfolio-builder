@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f8f6;
+  --foreground: #17211b;
+}
+
+[data-theme="dark"] {
+  --background: #111a15;
+  --foreground: #e5eee8;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a, button, input, textarea, select {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: #d9eddf;
+}
+
+[data-theme="dark"] body {
+  color-scheme: dark;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+[data-theme="dark"] body [class*="bg-[#f7f8f4]"],
+[data-theme="dark"] body [class*="bg-[#f5f7f4]"],
+[data-theme="dark"] body [class*="bg-[#f9faf7]"] {
+  background-color: #111a15;
+}
+
+[data-theme="dark"] body [class*="bg-white"] {
+  background-color: #1b2620;
+}
+
+[data-theme="dark"] body [class*="bg-[#fafbf9]"],
+[data-theme="dark"] body [class*="bg-[#fafbfa]"],
+[data-theme="dark"] body [class*="bg-[#f7f9f6]"],
+[data-theme="dark"] body [class*="bg-[#edf0ec]"] {
+  background-color: #202d25;
+}
+
+[data-theme="dark"] body [class*="bg-[#edf4ef]"],
+[data-theme="dark"] body [class*="bg-[#e7eee8]"],
+[data-theme="dark"] body [class*="bg-[#dde8df]"],
+[data-theme="dark"] body [class*="bg-[#dbe9df]"] {
+  background-color: #294736;
+}
+
+[data-theme="dark"] body [class*="bg-[#fff1ee]"] {
+  background-color: #392522;
+}
+
+[data-theme="dark"] body [class*="bg-[#fff4e5]"] {
+  background-color: #382f20;
+}
+
+[data-theme="dark"] body [class*="bg-[#215c43]"],
+[data-theme="dark"] body [class*="bg-[#2f7958]"] {
+  background-color: #215c43;
+}
+
+[data-theme="dark"] body [class*="border-[#"] {
+  border-color: #35463b;
+}
+
+[data-theme="dark"] body [class*="border-[#2f7958]"],
+[data-theme="dark"] body [class*="border-[#215c43]"] {
+  border-color: #4a9b68;
+}
+
+[data-theme="dark"] body [class*="text-[#"] {
+  color: #c2cec5;
+}
+
+[data-theme="dark"] body [class*="text-[#17211b]"],
+[data-theme="dark"] body [class*="text-[#1a261f]"],
+[data-theme="dark"] body [class*="text-[#425148]"],
+[data-theme="dark"] body [class*="text-[#42564a]"],
+[data-theme="dark"] body [class*="text-[#526258]"] {
+  color: #e5eee8;
+}
+
+[data-theme="dark"] body [class*="text-[#215c43]"],
+[data-theme="dark"] body [class*="text-[#2f7958]"] {
+  color: #8dd5a3;
+}
+
+[data-theme="dark"] body [class*="text-[#b3402f]"],
+[data-theme="dark"] body [class*="text-[#a34134]"],
+[data-theme="dark"] body [class*="text-[#9b5145]"],
+[data-theme="dark"] body [class*="text-[#9b3838]"] {
+  color: #f0a49a;
+}
+
+[data-theme="dark"] body [class*="text-[#b27a30]"],
+[data-theme="dark"] body [class*="text-[#9a6723]"] {
+  color: #e9c27a;
+}
+
+[data-theme="dark"] body [class*="hover:bg-[#edf4ef]"]:hover,
+[data-theme="dark"] body [class*="hover:bg-[#f7f9f6]"]:hover {
+  background-color: #294736;
+}
+
+[data-theme="dark"] body a.workspace-nav-link[aria-current="page"],
+[data-theme="dark"] body a.workspace-nav-link[aria-current="location"] {
+  background-color: #294736;
+  box-shadow: inset 4px 0 0 #72cf90, inset 0 0 0 1px #3a6649;
+  color: #b6f0c4;
+}
+
+[data-theme="dark"] body input,
+[data-theme="dark"] body textarea,
+[data-theme="dark"] body select {
+  background-color: #16221b;
+  color: #e5eee8;
+}
+
+[data-theme="dark"] body input::placeholder,
+[data-theme="dark"] body textarea::placeholder {
+  color: #899a8e;
+}
+
+[data-theme="dark"] ::selection {
+  background: #315940;
+  color: #f1f7f2;
+}
