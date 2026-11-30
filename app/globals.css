@@ -145,3 +145,42 @@ button {
   background: #315940;
   color: #f1f7f2;
 }
+
+.account-plan-avatar {
+  background-color: #dde8df;
+  color: #215c43;
+}
+
+.account-plan-badge {
+  border-color: #fff;
+}
+
+.account-plan-badge-free {
+  background-color: #e7e9e7;
+  color: #47534a;
+}
+
+.account-plan-badge-pro {
+  background-color: #f4c95d;
+  color: #3d2c00;
+}
+
+[data-theme="dark"] body .account-plan-avatar {
+  background-color: #294736;
+  color: #b6f0c4;
+}
+
+[data-theme="dark"] body .account-plan-badge {
+  border-color: #1b2620;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 35%);
+}
+
+[data-theme="dark"] body .account-plan-badge-free {
+  background-color: #334238;
+  color: #e0e9e2;
+}
+
+[data-theme="dark"] body .account-plan-badge-pro {
+  background-color: #4a3b16;
+  color: #ffe4a3;
+}

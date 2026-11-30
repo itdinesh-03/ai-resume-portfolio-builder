@@ -14,14 +14,12 @@ export function AccountPlanAvatar({
       role="img"
       aria-label={`${name || "Account"}, ${planLabel} plan`}
       title={`${planLabel} plan`}
-      className="relative inline-grid size-9 shrink-0 place-items-center rounded-full bg-[#dde8df] text-xs font-black text-[#215c43]"
+      className="account-plan-avatar relative inline-grid size-9 shrink-0 place-items-center rounded-full text-xs font-black"
     >
       {initials || "U"}
       <span
         aria-hidden="true"
-        className={`absolute -right-3 -top-1 z-10 inline-flex items-center gap-0.5 rounded-full border border-white px-1.5 py-[3px] text-[8px] font-black leading-none tracking-wide shadow-sm ${
-          isPro ? "bg-[#f4c95d] text-[#3d2c00]" : "bg-[#e7e9e7] text-[#47534a]"
-        }`}
+        className={`account-plan-badge account-plan-badge-${isPro ? "pro" : "free"} absolute -right-3 -top-1 z-10 inline-flex items-center gap-0.5 rounded-full border px-1.5 py-[3px] text-[8px] font-black leading-none tracking-wide shadow-sm`}
       >
         {isPro ? (
           <svg viewBox="0 0 16 16" fill="currentColor" className="size-2.5">
