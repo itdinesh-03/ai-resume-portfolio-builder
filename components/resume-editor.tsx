@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { TemplatePreview } from "@/components/template-preview";
 import { analyzeResume } from "@/lib/resume/ats";
+import { FREE_RESUME_LIMIT } from "@/lib/resume/limits";
 import { fileSlug, toPlainText, toResumeDocument, type Profile } from "@/lib/resume/profile";
 import {
   saveStoredResume,
@@ -12,6 +13,7 @@ import {
   useStoredProfile,
   useStoredResumes,
   useStoredTemplate,
+  useUserPlan,
   useUserStorageId,
   writeStorage,
   type SavedResume,
@@ -40,6 +42,7 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
   const profile = useStoredProfile();
   const storedTemplate = useStoredTemplate();
   const { resumes, ready } = useStoredResumes();
+  const isPro = useUserPlan();
   const userId = useUserStorageId();
   const savedResume = resumeId ? resumes.find((resume) => resume.id === resumeId) : undefined;
   const [edits, setEdits] = useState<Partial<Edits>>({});
@@ -127,12 +130,14 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
       updatedAt: now,
     };
 
-    const result = saveStoredResume(record, userId);
+    const result = saveStoredResume(record, userId, isPro);
     if (!result.saved) {
       flash(
-        result.reason === "quota"
-          ? "Browser storage is full. Remove a large profile photo or older resume drafts, then try again."
-          : "Browser storage is unavailable or blocked. Allow storage for this site and try again.",
+        result.reason === "limit"
+          ? `Free plan allows up to ${FREE_RESUME_LIMIT} resumes. Upgrade to Pro to create more.`
+          : result.reason === "quota"
+            ? "Browser storage is full. Remove a large profile photo or older resume drafts, then try again."
+            : "Browser storage is unavailable or blocked. Allow storage for this site and try again.",
       );
       return;
     }
@@ -174,8 +179,25 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
     }
   };
 
-  if (resumeId && !ready) {
+  if ((resumeId || !isPro) && !ready) {
     return <main className="p-8 text-sm text-[#68746d]">Loading saved resume...</main>;
+  }
+  if (!resumeId && !isPro && resumes.length >= FREE_RESUME_LIMIT) {
+    return (
+      <main className="mx-auto max-w-2xl px-5 py-16 text-center">
+        <p className="text-xs font-bold uppercase tracking-[.14em] text-[#2f7958]">Free plan limit reached</p>
+        <h1 className="mt-2 text-3xl font-black">You already have {FREE_RESUME_LIMIT} resumes</h1>
+        <p className="mt-3 text-sm leading-6 text-[#68746d]">
+          Upgrade to Pro for unlimited resume drafts. Your existing resumes remain available to edit and export.
+        </p>
+        <Link href="/pricing" className="mt-6 inline-block rounded-lg bg-[#215c43] px-5 py-3 text-sm font-bold text-white">
+          Upgrade to Pro
+        </Link>
+        <Link href="/app/resumes" className="ml-3 inline-block rounded-lg border border-[#dce3dc] px-5 py-3 text-sm font-bold">
+          View my resumes
+        </Link>
+      </main>
+    );
   }
   if (resumeId && !savedResume) {
     return (

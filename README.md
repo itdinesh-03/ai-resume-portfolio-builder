@@ -53,7 +53,13 @@ CareerCraft is an AI-oriented resume and portfolio MVP built with Next.js. It in
 
 Profile and saved resume drafts remain in browser local storage, namespaced by signed-in account on each browser. Publishing a portfolio stores a snapshot of the selected content in PostgreSQL so the public `/p/[username]` route works for visitors on other devices. You can feature one saved resume at a time; selecting one shows only that resume using its saved template. Choose “No featured resume” to show the customized profile sections instead. If no resume exists, the portfolio page links to resume creation. Contact details are private by default.
 
-Run `npm run auth:migrate` after configuring PostgreSQL to create both the authentication and public portfolio tables. Changes to the profile or selected resumes appear publicly after confirming **Update portfolio**.
+Run `npm run auth:migrate` after configuring PostgreSQL to create the authentication, public portfolio, and subscription tables. Changes to the profile or selected resumes appear publicly after confirming **Update portfolio**.
+
+## Pro subscriptions
+
+Pro subscriptions use Stripe-hosted Checkout and the Stripe billing portal. Configure `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and `STRIPE_PRO_PRICE_ID` in `.env.local`; the Price ID must be a recurring monthly Stripe Price for the $12 Pro plan. Set `NEXT_PUBLIC_APP_URL` (or `AUTH_URL`) to the app's public origin. Run `npm run auth:migrate` to create the subscription table, configure the Stripe customer portal, then configure a webhook at `/api/stripe/webhook` for `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, and `customer.subscription.deleted`. Pro status is synchronized from verified webhook events.
+
+Free accounts can save up to three resume drafts and export PDFs. Pro accounts can save unlimited drafts and publish portfolios. Existing Free-plan resumes can still be edited and exported after reaching the draft limit.
 
 ## AI resume suggestions
 

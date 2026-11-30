@@ -52,6 +52,22 @@ try {
     )
   `);
   console.log("Public portfolio database schema is up to date.");
+  await pool.query(`
+    create table if not exists user_subscriptions (
+      user_id text primary key references "user"(id) on delete cascade,
+      stripe_customer_id text not null unique,
+      stripe_subscription_id text unique,
+      status text not null,
+      current_period_end timestamptz,
+      last_event_created bigint not null default 0,
+      updated_at timestamptz not null default now()
+    )
+  `);
+  await pool.query(`
+    alter table user_subscriptions
+    add column if not exists last_event_created bigint not null default 0
+  `);
+  console.log("Subscription database schema is up to date.");
 } finally {
   await pool.end();
 }

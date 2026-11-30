@@ -4,11 +4,14 @@ import Link from "next/link";
 import { useState } from "react";
 import { TemplatePreview } from "@/components/template-preview";
 import { toResumeDocument } from "@/lib/resume/profile";
-import { deleteStoredResume, useStoredResumes, useUserStorageId } from "@/lib/resume/store";
+import { FREE_RESUME_LIMIT } from "@/lib/resume/limits";
+import { deleteStoredResume, useStoredResumes, useUserPlan, useUserStorageId } from "@/lib/resume/store";
 import { renderResumeHtml, templates } from "@/lib/resume/templates";
 
 export default function ResumesPage() {
   const { resumes, ready } = useStoredResumes();
+  const isPro = useUserPlan();
+  const atLimit = ready && !isPro && resumes.length >= FREE_RESUME_LIMIT;
   const userId = useUserStorageId();
   const [error, setError] = useState("");
 
@@ -29,12 +32,17 @@ export default function ResumesPage() {
           <h1 className="mt-1 text-3xl font-black">My resumes</h1>
           <p className="mt-2 text-sm text-[#68746d]">Open, update, or remove your saved resume drafts.</p>
         </div>
-        <Link href="/app/templates" className="shrink-0 rounded-lg bg-[#215c43] px-4 py-2.5 text-sm font-bold text-white">
-          Create resume
+        <Link href={atLimit ? "/pricing" : "/app/templates"} className="shrink-0 rounded-lg bg-[#215c43] px-4 py-2.5 text-sm font-bold text-white">
+          {atLimit ? "Upgrade to create more" : "Create resume"}
         </Link>
       </div>
 
       {error && <p role="alert" className="mt-5 rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</p>}
+      {ready && !isPro && (
+        <p className="mt-3 text-xs text-[#68746d]">
+          {resumes.length} of {FREE_RESUME_LIMIT} Free plan resumes used.
+        </p>
+      )}
 
       {!ready ? (
         <p className="mt-8 text-sm text-[#68746d]">Loading saved resumes...</p>

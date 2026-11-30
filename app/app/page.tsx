@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { calculateProfileStrength, PROFILE_STRENGTH_FIELDS } from "@/lib/resume/profile";
-import { useStoredAtsChecks, useStoredProfile, useStoredResumes } from "@/lib/resume/store";
+import { FREE_RESUME_LIMIT } from "@/lib/resume/limits";
+import { useStoredAtsChecks, useStoredProfile, useStoredResumes, useUserPlan } from "@/lib/resume/store";
 
 export default function DashboardPage() {
   const { resumes, ready } = useStoredResumes();
+  const isPro = useUserPlan();
   const profile = useStoredProfile();
   const { checks, ready: checksReady } = useStoredAtsChecks();
   const profileStrength = calculateProfileStrength(profile);
@@ -17,7 +19,13 @@ export default function DashboardPage() {
   const hour = new Date().getHours();
   const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const hasMeasurableOutcomes = /\d{2,}%|\d+\+|\$\d|\d+x\b/.test(profile.experience);
-  const nextAction = [
+  const atResumeLimit = ready && !isPro && resumes.length >= FREE_RESUME_LIMIT;
+  const nextAction = atResumeLimit ? {
+    title: "Unlock unlimited resumes",
+    description: `You’ve used all ${FREE_RESUME_LIMIT} resumes included with Free. Upgrade to Pro to create more.`,
+    href: "/pricing",
+    button: "Upgrade to Pro",
+  } : [
     { when: !profile.name.trim(), title: "Add your name", description: "Add your name so it appears on your resumes.", href: "/app/profile", button: "Complete profile" },
     { when: !profile.headline.trim(), title: "Add a professional headline", description: "Describe the role or specialty you want to highlight.", href: "/app/profile", button: "Complete profile" },
     { when: !profile.email.trim(), title: "Add your contact email", description: "Make it easy for employers to reach you.", href: "/app/profile", button: "Complete profile" },

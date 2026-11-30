@@ -48,10 +48,11 @@ export function TemplatePreview({
 
     const measureContent = () => {
       const document = iframe.contentDocument;
-      if (!document) return;
+      const documentElement = document?.documentElement;
+      if (!documentElement) return;
       const contentHeight = Math.max(
-        document.documentElement.scrollHeight,
-        document.documentElement.offsetHeight,
+        documentElement.scrollHeight,
+        documentElement.offsetHeight,
         document.body?.scrollHeight ?? 0,
         document.body?.offsetHeight ?? 0,
       );
@@ -59,7 +60,7 @@ export function TemplatePreview({
 
       if (!resizeObserver && document.body) {
         resizeObserver = new ResizeObserver(measureContent);
-        resizeObserver.observe(document.documentElement);
+        resizeObserver.observe(documentElement);
         resizeObserver.observe(document.body);
       }
     };

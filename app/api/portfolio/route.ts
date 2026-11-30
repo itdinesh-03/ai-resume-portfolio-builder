@@ -4,6 +4,7 @@ import {
   normalizePortfolioConfig,
   publishPortfolio,
 } from "@/lib/portfolio/server";
+import { getUserSubscription, hasProAccess } from "@/lib/billing";
 
 const MAX_REQUEST_BYTES = 4_000_000;
 
@@ -18,7 +19,11 @@ export async function GET() {
 
   try {
     const portfolio = await getOwnedPortfolio(session.user.id);
-    return Response.json({ portfolio }, { headers: { "Cache-Control": "no-store" } });
+    const subscription = await getUserSubscription(session.user.id);
+    return Response.json(
+      { portfolio, isPro: hasProAccess(subscription) },
+      { headers: { "Cache-Control": "no-store" } },
+    );
   } catch (error) {
     console.error("Could not load portfolio settings:", error);
     return Response.json({ error: "Could not load portfolio settings." }, { status: 503 });
@@ -29,6 +34,13 @@ export async function POST(request: Request) {
   const session = await getCurrentSession();
   if (!session) {
     return Response.json({ error: "Authentication required." }, { status: 401 });
+  }
+  const subscription = await getUserSubscription(session.user.id);
+  if (!hasProAccess(subscription)) {
+    return Response.json(
+      { error: "Portfolio publishing is available on the Pro plan.", code: "PRO_REQUIRED" },
+      { status: 403 },
+    );
   }
 
   const contentLength = Number(request.headers.get("content-length") ?? 0);

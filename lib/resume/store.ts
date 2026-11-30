@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useMemo, useSyncExternalStore } from "react";
 import { PROFILE_KEY, defaultProfile, normalizeProfile, parseStoredProfile, type Profile } from "./profile";
+import { FREE_RESUME_LIMIT } from "./limits";
 import { isTemplateKey } from "./templates";
 import type { TemplateKey } from "./types";
 
@@ -12,7 +13,7 @@ const CHANGE_EVENT = "careercraft-storage-change";
 const STORAGE_OWNER_KEY = "careercraft-storage-owner";
 const LEGACY_KEYS = [PROFILE_KEY, TEMPLATE_KEY, SAVED_RESUMES_KEY, ATS_CHECKS_KEY];
 
-export type UserStorageIdentity = { userId: string; name: string; email: string };
+export type UserStorageIdentity = { userId: string; name: string; email: string; isPro: boolean };
 export type SavedResume = {
   id: string;
   title: string;
@@ -32,13 +33,14 @@ export const UserStorageContext = createContext<UserStorageIdentity>({
   userId: "anonymous",
   name: "",
   email: "",
+  isPro: false,
 });
 
 export const scopedStorageKey = (userId: string, key: string) => `${key}:${userId}`;
 
 export type StorageWriteResult =
   | { saved: true }
-  | { saved: false; reason: "quota" | "unavailable" };
+  | { saved: false; reason: "quota" | "unavailable" | "limit" };
 
 export function prepareUserStorage(userId: string) {
   try {
@@ -167,8 +169,12 @@ function serializeSavedResumes(resumes: SavedResume[], userId: string): string {
   })));
 }
 
-export function saveStoredResume(resume: SavedResume, userId: string): StorageWriteResult {
+export function saveStoredResume(resume: SavedResume, userId: string, isPro: boolean): StorageWriteResult {
   const resumes = parseSavedResumes(read(SAVED_RESUMES_KEY, userId), userId);
+  const isNewResume = !resumes.some((item) => item.id === resume.id);
+  if (!isPro && isNewResume && resumes.length >= FREE_RESUME_LIMIT) {
+    return { saved: false, reason: "limit" };
+  }
   return writeStorageResult(
     SAVED_RESUMES_KEY,
     serializeSavedResumes([resume, ...resumes.filter((item) => item.id !== resume.id)], userId),
@@ -266,4 +272,8 @@ export function useStoredTemplate(): TemplateKey {
 
 export function useUserStorageId() {
   return useContext(UserStorageContext).userId;
+}
+
+export function useUserPlan() {
+  return useContext(UserStorageContext).isPro;
 }

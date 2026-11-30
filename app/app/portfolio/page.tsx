@@ -101,6 +101,7 @@ export default function PortfolioPage() {
   const [visibility, setVisibility] = useState<PortfolioVisibility>(defaultVisibility);
   const [selectedResumeId, setSelectedResumeId] = useState<string | null>(null);
   const [publishedPortfolio, setPublishedPortfolio] = useState<PublishedPortfolio | null>(null);
+  const [isPro, setIsPro] = useState(false);
   const [loadingPortfolio, setLoadingPortfolio] = useState(true);
   const [saving, setSaving] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -127,10 +128,13 @@ export default function PortfolioPage() {
           throw new Error("The portfolio service returned invalid settings.");
         }
         const saved = payload.portfolio as PublishedPortfolio | null;
-        if (active && saved) {
-          setPublishedPortfolio(saved);
-          setVisibility(saved.config.visibility);
-          setSelectedResumeId(saved.config.resumes[0]?.id ?? null);
+        if (active) {
+          setIsPro(payload.isPro === true);
+          if (saved) {
+            setPublishedPortfolio(saved);
+            setVisibility(saved.config.visibility);
+            setSelectedResumeId(saved.config.resumes[0]?.id ?? null);
+          }
         }
       } catch (loadError) {
         if (active) {
@@ -203,14 +207,29 @@ export default function PortfolioPage() {
           <p className="text-xs font-bold uppercase tracking-[.14em] text-[#8a968e]">Public presence</p>
           <h1 className="mt-1 text-3xl font-black">Portfolio</h1>
         </div>
-        <button
-          type="button"
-          onClick={() => setConfirmOpen(true)}
-          disabled={loadingPortfolio || !resumesReady || saving}
-          className="rounded-lg bg-[#215c43] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"
-        >
-          {saving ? "Publishing..." : publishedPortfolio ? "Update portfolio" : "Publish portfolio"}
-        </button>
+        {!loadingPortfolio && !isPro ? (
+          <Link
+            href="/pricing"
+            className="rounded-lg bg-[#215c43] px-4 py-2.5 text-sm font-bold text-white"
+          >
+            Upgrade to publish
+          </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setConfirmOpen(true)}
+            disabled={loadingPortfolio || !resumesReady || saving}
+            className="rounded-lg bg-[#215c43] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"
+          >
+            {loadingPortfolio
+              ? "Checking plan..."
+              : saving
+                ? "Publishing..."
+                : publishedPortfolio
+                  ? "Update portfolio"
+                  : "Publish portfolio"}
+          </button>
+        )}
       </div>
       {publicUrl && (
         <p className="mt-3 text-right text-xs font-semibold text-[#2f7958]">
