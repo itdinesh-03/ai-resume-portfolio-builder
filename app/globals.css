@@ -23,6 +23,10 @@ button, a {
   -webkit-tap-highlight-color: transparent;
 }
 
+button {
+  cursor: pointer;
+}
+
 ::selection {
   background: #d9eddf;
 }
@@ -67,6 +71,13 @@ button, a {
 [data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="text-[#215c43]"],
 [data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="text-[#2f7958]"] {
   color: #8dd5a3;
+}
+
+[data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) a.workspace-nav-link[aria-current="page"],
+[data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) a.workspace-nav-link[aria-current="location"] {
+  background-color: #294736;
+  box-shadow: inset 4px 0 0 #72cf90, inset 0 0 0 1px #3a6649;
+  color: #b6f0c4;
 }
 
 [data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="text-[#b3402f]"],

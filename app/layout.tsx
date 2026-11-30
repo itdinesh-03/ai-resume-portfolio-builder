@@ -16,6 +16,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "CareerCraft — AI Resume & Portfolio Builder",
   description: "Build a tailored resume and professional portfolio from one career profile.",
+  icons: {
+    icon: [
+      { url: "/careercraft-icon.png", type: "image/png", sizes: "64x64" },
+      { url: "/favicon.ico", type: "image/x-icon" },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

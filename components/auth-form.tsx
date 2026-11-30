@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { authClient } from "@/lib/auth-client";
@@ -51,10 +52,7 @@ export function AuthForm({ mode }: AuthFormProps) {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#f5f7f4] px-5 py-10 text-[#1a261f]">
       <section className="w-full max-w-md rounded-2xl border border-[#e1e6e0] bg-white p-7 shadow-sm sm:p-9">
-        <Link href="/" className="flex items-center gap-2 text-lg font-black">
-          <span className="grid size-9 place-items-center rounded-full bg-[#215c43] text-white">C</span>
-          CareerCraft
-        </Link>
+        <BrandLogo />
         <h1 className="mt-8 text-3xl font-black">{isSignUp ? "Create your account" : "Welcome back"}</h1>
         <p className="mt-2 text-sm leading-6 text-[#68746d]">
           {isSignUp ? "Sign up to start building your resume." : "Sign in to continue to your workspace."}

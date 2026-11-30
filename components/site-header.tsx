@@ -1,14 +1,12 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { getCurrentSession } from "@/lib/auth";
+import { BrandLogo } from "@/components/brand-logo";
 
 export function SiteHeader() {
   return (
     <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-5">
-      <Link href="/" className="flex items-center gap-2 text-lg font-bold">
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-[#215c43] text-white">C</span>
-        CareerCraft
-      </Link>
+      <BrandLogo />
       <nav className="hidden items-center gap-8 text-sm font-semibold md:flex">
         <Link href="/features">Features</Link>
         <Link href="/templates">Templates</Link>

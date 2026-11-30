@@ -10,6 +10,7 @@ import {
   WorkspaceSidebarNav,
 } from "@/components/workspace-navigation";
 import { getCurrentSession } from "@/lib/auth";
+import { BrandLogo } from "@/components/brand-logo";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -32,10 +33,9 @@ async function AuthenticatedAppLayout({ children }: { children: React.ReactNode 
     <UserStorageProvider identity={{ userId: session.user.id, name: session.user.name, email: session.user.email }}>
     <div className="workspace-theme min-h-screen bg-[#f5f7f4] text-[#1a261f]">
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-[224px] border-r border-[#e3e8e2] bg-white px-4 py-5 md:block">
-        <Link href="/" className="flex items-center gap-2 px-2 text-base font-black">
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-[#215c43] text-sm text-white">C</span>
-          CareerCraft
-        </Link>
+        <div className="[&>a]:px-2 [&>a]:text-base [&_svg]:size-8">
+          <BrandLogo />
+        </div>
         <WorkspaceSidebarNav />
         <div className="absolute bottom-5 left-4 right-4">
           <div className="rounded-xl border border-[#dfe6df] bg-[#fafbf9] p-3">

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { createPortal } from "react-dom";
 import { useEffect, useState } from "react";
 import { SignOutButton } from "@/components/sign-out-button";
+import { BrandLogo } from "@/components/brand-logo";
 
 const navItems = [
   { label: "Overview", href: "/app", icon: "⌂" },
@@ -40,7 +41,7 @@ export function WorkspaceSidebarNav() {
             key={href}
             href={href}
             aria-current={current}
-            className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${
+            className={`workspace-nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${
               isActive
                 ? "bg-[#edf4ef] text-[#215c43]"
                 : "text-[#66736b] hover:bg-[#edf4ef] hover:text-[#215c43]"
@@ -112,10 +113,9 @@ export function WorkspaceMobileNavigation({
             className="workspace-theme-portal fixed bottom-0 left-0 top-16 z-50 flex w-72 max-w-[calc(100vw-1rem)] flex-col overflow-y-auto border-r border-[#e3e8e2] bg-white px-4 py-5 shadow-xl"
           >
             <div className="flex items-center justify-between gap-3 px-2">
-              <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-2 text-base font-black">
-                <span className="grid size-8 place-items-center rounded-full bg-[#215c43] text-sm text-white">C</span>
-                CareerCraft
-              </Link>
+              <div onClick={() => setOpen(false)} className="[&_a]:text-base [&_svg]:size-8">
+                <BrandLogo />
+              </div>
               <button type="button" onClick={() => setOpen(false)} className="rounded-lg px-2 py-1 text-xs font-bold text-[#68746d]">
                 Close
               </button>
@@ -130,7 +130,7 @@ export function WorkspaceMobileNavigation({
                     href={href}
                     onClick={() => setOpen(false)}
                     aria-current={current}
-                    className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold ${
+                    className={`workspace-nav-link flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold ${
                       isActive ? "bg-[#edf4ef] text-[#215c43]" : "text-[#66736b] hover:bg-[#edf4ef] hover:text-[#215c43]"
                     }`}
                   >
