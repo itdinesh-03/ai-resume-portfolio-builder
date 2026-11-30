@@ -109,7 +109,7 @@ export function WorkspaceMobileNavigation({
           <aside
             id="workspace-mobile-navigation"
             aria-label="Workspace navigation"
-            className="fixed bottom-0 left-0 top-16 z-50 flex w-72 max-w-[calc(100vw-1rem)] flex-col overflow-y-auto border-r border-[#e3e8e2] bg-white px-4 py-5 shadow-xl"
+            className="workspace-theme-portal fixed bottom-0 left-0 top-16 z-50 flex w-72 max-w-[calc(100vw-1rem)] flex-col overflow-y-auto border-r border-[#e3e8e2] bg-white px-4 py-5 shadow-xl"
           >
             <div className="flex items-center justify-between gap-3 px-2">
               <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-2 text-base font-black">

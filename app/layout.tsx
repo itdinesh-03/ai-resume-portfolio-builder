@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -24,7 +25,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Script id="restore-careercraft-theme" strategy="beforeInteractive">
+          {`try {
+            if (localStorage.getItem("careerCraftTheme") === "dark") {
+              document.documentElement.dataset.theme = "dark";
+            }
+          } catch {
+            document.documentElement.dataset.theme = "light";
+          }`}
+        </Script>
+        {children}
+      </body>
     </html>
   );
 }

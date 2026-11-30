@@ -26,3 +26,73 @@ button, a {
 ::selection {
   background: #d9eddf;
 }
+
+[data-theme="dark"] .workspace-theme,
+[data-theme="dark"] .workspace-theme-portal {
+  color-scheme: dark;
+  background-color: #111a15;
+  color: #e5eee8;
+}
+
+[data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="bg-white"],
+[data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="bg-[#"] {
+  background-color: #1b2620;
+}
+
+[data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="bg-[#215c43]"],
+[data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="bg-[#2f7958]"] {
+  background-color: #215c43;
+}
+
+[data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="bg-[#fff1ee]"] {
+  background-color: #392522;
+}
+
+[data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="bg-[#fff4e5]"] {
+  background-color: #382f20;
+}
+
+[data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="border-[#"] {
+  border-color: #35463b;
+}
+
+[data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="border-[#2f7958]"] {
+  border-color: #4a9b68;
+}
+
+[data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="text-[#"] {
+  color: #c2cec5;
+}
+
+[data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="text-[#215c43]"],
+[data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="text-[#2f7958]"] {
+  color: #8dd5a3;
+}
+
+[data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="text-[#b3402f]"],
+[data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="text-[#a34134]"],
+[data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="text-[#9b5145]"],
+[data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="text-[#9b3838]"] {
+  color: #f0a49a;
+}
+
+[data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="text-[#b27a30]"],
+[data-theme="dark"] :is(.workspace-theme, .workspace-theme-portal) [class*="text-[#9a6723]"] {
+  color: #e9c27a;
+}
+
+[data-theme="dark"] .workspace-theme input,
+[data-theme="dark"] .workspace-theme textarea,
+[data-theme="dark"] .workspace-theme select {
+  color: #e5eee8;
+}
+
+[data-theme="dark"] .workspace-theme input::placeholder,
+[data-theme="dark"] .workspace-theme textarea::placeholder {
+  color: #899a8e;
+}
+
+[data-theme="dark"] ::selection {
+  background: #315940;
+  color: #f1f7f2;
+}
