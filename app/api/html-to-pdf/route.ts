@@ -9,10 +9,20 @@ export const maxDuration = 60;
 const MAX_HTML_BYTES = 2 * 1024 * 1024;
 const MAX_REQUEST_BYTES = MAX_HTML_BYTES * 6 + 1024;
 const RENDER_TIMEOUT_MS = 30_000;
-// This desktop viewport matches the layout width in the supplied Sejda PDF.
-const PDF_VIEWPORT_WIDTH = 1304;
 const A4_WIDTH_PX = (210 * 96) / 25.4;
 const A4_HEIGHT_PX = (297 * 96) / 25.4;
+const PDF_VIEWPORT_WIDTH = Math.round(A4_WIDTH_PX);
+const MARGIN_VALUE_PATTERN = /^\d{1,2}(\.\d)?mm$/;
+
+type PdfMargins = { top: string; right: string; bottom: string; left: string };
+
+const isPdfMargins = (value: unknown): value is PdfMargins => {
+  if (typeof value !== "object" || value === null) return false;
+  const margins = value as Record<string, unknown>;
+  return ["top", "right", "bottom", "left"].every((side) =>
+    typeof margins[side] === "string" && MARGIN_VALUE_PATTERN.test(margins[side]),
+  );
+};
 
 const isPrivateAddress = (address: string) => {
   if (isIP(address) === 4) {
@@ -129,11 +139,25 @@ export async function POST(request: Request) {
     typeof body === "object" && body !== null && "margin" in body ? body.margin : undefined;
   if (
     requestedMargin !== undefined &&
-    (typeof requestedMargin !== "string" || !/^\d{1,2}(\.\d)?mm$/.test(requestedMargin))
+    !(typeof requestedMargin === "string" && MARGIN_VALUE_PATTERN.test(requestedMargin)) &&
+    !isPdfMargins(requestedMargin)
   ) {
-    return Response.json({ error: 'margin must look like "14mm".' }, { status: 400 });
+    return Response.json(
+      { error: 'margin must look like "14mm" or provide top, right, bottom, and left margins.' },
+      { status: 400 },
+    );
   }
-  const pageMargin = typeof requestedMargin === "string" ? requestedMargin : "0mm";
+  const defaultMargins: PdfMargins = { top: "0mm", right: "0mm", bottom: "0mm", left: "0mm" };
+  const pageMargins: PdfMargins = typeof requestedMargin === "string"
+    ? {
+        top: requestedMargin,
+        right: requestedMargin,
+        bottom: requestedMargin,
+        left: requestedMargin,
+      }
+    : isPdfMargins(requestedMargin)
+      ? requestedMargin
+      : defaultMargins;
 
   const executablePath = findBrowserExecutable();
   if (!executablePath) {
@@ -283,8 +307,8 @@ export async function POST(request: Request) {
       preferCSSPageSize: false,
       displayHeaderFooter: false,
       margin: printLayout.isA4
-        ? { top: pageMargin, right: pageMargin, bottom: pageMargin, left: pageMargin }
-        : { top: "0mm", right: "0mm", bottom: "0mm", left: "0mm" },
+        ? pageMargins
+        : defaultMargins,
     });
 
     return new Response(new Uint8Array(pdf), {

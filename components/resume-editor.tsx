@@ -16,7 +16,7 @@ import {
   writeStorage,
   type SavedResume,
 } from "@/lib/resume/store";
-import { PDF_MARGIN, renderResumeHtml, templates } from "@/lib/resume/templates";
+import { getResumePdfMargin, renderResumeHtml, templates } from "@/lib/resume/templates";
 import type { TemplateKey } from "@/lib/resume/types";
 
 type Edits = Pick<Profile, "summary" | "experience" | "projects" | "education" | "skills">;
@@ -149,7 +149,10 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
       const response = await fetch("/api/html-to-pdf", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ html: renderResumeHtml(doc, template, "pdf"), margin: PDF_MARGIN }),
+        body: JSON.stringify({
+          html: renderResumeHtml(doc, template, "pdf"),
+          margin: getResumePdfMargin(template),
+        }),
       });
       if (!response.ok) {
         const data = (await response.json().catch(() => null)) as { error?: string } | null;
@@ -341,7 +344,7 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
         </aside>
         <section className={`${mobileWorkspaceView === "preview" ? "block" : "hidden"} overflow-auto bg-[#edf0ec] p-5 xl:block`}>
           <div className="mx-auto w-fit shadow-[0_12px_35px_rgba(40,54,44,.12)]">
-            <TemplatePreview html={previewHtml} width={620} pages={2} interactive title="Resume preview" />
+            <TemplatePreview html={previewHtml} width={620} autoPages interactive title="Resume preview" />
           </div>
           <p className="mt-3 text-center text-[11px] text-[#879087]">The PDF uses this selected design; page breaks may differ.</p>
         </section>

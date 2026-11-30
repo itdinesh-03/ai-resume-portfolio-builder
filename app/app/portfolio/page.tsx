@@ -302,7 +302,7 @@ export default function PortfolioPage() {
                 <TemplatePreview
                   html={resumePreviewHtml(publicResume(selectedResumes[0]), visibility.contact)}
                   width={620}
-                  pages={2}
+                  autoPages
                   title={`${selectedResumes[0].title} preview`}
                 />
               </div>

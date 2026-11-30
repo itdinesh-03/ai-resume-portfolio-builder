@@ -14,4 +14,19 @@ export type ResumeDocument = {
   skills: string[];
 };
 
-export type TemplateKey = "minimal" | "modern" | "executive" | "technical" | "classic";
+export type TemplateKey =
+  | "minimal"
+  | "modern"
+  | "executive"
+  | "technical"
+  | "classic"
+  | "ats-plain"
+  | "coral-banner"
+  | "dev-dark"
+  | "executive2"
+  | "minimal-serif"
+  | "modern-cards"
+  | "sidebar"
+  | "skill-bars"
+  | "swiss-grid"
+  | "timeline";

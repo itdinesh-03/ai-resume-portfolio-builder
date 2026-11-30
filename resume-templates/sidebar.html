@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Sidebar</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #e9eeee;
+            font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+            color: #1d2b2b;
+            line-height: 1.5
+        }
+
+        .page {
+            max-width: 900px;
+            margin: 24px auto;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            background: #fff;
+            box-shadow: 0 2px 14px rgba(0, 0, 0, .12)
+        }
+
+        aside {
+            background: #0f4c4c;
+            color: #e6f3f3;
+            padding: 36px 24px
+        }
+
+        aside h1 {
+            font-size: 26px;
+            margin: 0 0 4px;
+            line-height: 1.15
+        }
+
+        aside .r {
+            color: #9fd3d0;
+            margin: 0 0 24px
+        }
+
+        aside h2 {
+            font-size: 15px;
+            border-bottom: 1px solid #2f7373;
+            padding-bottom: 4px;
+            margin: 22px 0 8px
+        }
+
+        aside p,
+        aside li {
+            font-size: 14px;
+            margin: 4px 0
+        }
+
+        aside ul {
+            padding: 0;
+            list-style: none
+        }
+
+        main {
+            padding: 36px 32px
+        }
+
+        main h2 {
+            font-size: 20px;
+            color: #0f4c4c;
+            border-bottom: 2px solid #0f4c4c;
+            padding-bottom: 4px;
+            margin: 0 0 12px
+        }
+
+        h3 {
+            font-size: 16px;
+            margin: 14px 0 0
+        }
+
+        .m {
+            margin: 0 0 4px;
+            color: #5a6b6b;
+            font-size: 13px
+        }
+
+        ul {
+            margin: 6px 0 12px;
+            padding-left: 20px
+        }
+
+        li {
+            margin: 3px 0
+        }
+
+        section {
+            margin-bottom: 26px
+        }
+
+        @media(max-width:700px) {
+            .page {
+                grid-template-columns: 1fr;
+                margin: 0
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff
+            }
+
+            .page {
+                box-shadow: none;
+                margin: 0
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <aside>
+            <h1>Aarav Mehta</h1>
+            <p class="r">Senior Software Engineer</p>
+            <h2>Contact</h2>
+            <p>aarav@example.com</p>
+            <p>+91 98765 43210</p>
+            <p>Ahmedabad, India</p>
+            <p>github.com/aaravm</p>
+            <h2>Skills</h2>
+            <ul>
+                <li>TypeScript, Go, Python</li>
+                <li>React, Node.js</li>
+                <li>PostgreSQL, Redis</li>
+                <li>AWS, Docker, Kubernetes</li>
+            </ul>
+            <h2>Education</h2>
+            <p>B.E. Computer Engineering<br>Gujarat Technological University, 2018</p>
+        </aside>
+        <main>
+            <section>
+                <h2>Summary</h2>
+                <p>Backend-focused engineer with 7 years of experience building reliable, scalable services and leading
+                    small teams.</p>
+            </section>
+            <section>
+                <h2>Experience</h2>
+                <h3>Senior Software Engineer — Northwind Systems</h3>
+                <p class="m">2022 – Present</p>
+                <ul>
+                    <li>Led migration of a monolith to 14 microservices, cutting deploy time from 3 hours to 12 minutes.
+                    </li>
+                    <li>Reduced p95 API latency by 48% through query tuning and Redis caching.</li>
+                    <li>Mentored 6 engineers and ran the on-call rotation.</li>
+                </ul>
+                <h3>Software Engineer — Brightpath Labs</h3>
+                <p class="m">2019 – 2022</p>
+                <ul>
+                    <li>Built a real-time analytics pipeline processing 20M events per day.</li>
+                    <li>Raised test coverage from 41% to 85% and introduced CI checks.</li>
+                </ul>
+            </section>
+            <section>
+                <h2>Projects</h2>
+                <h3>OpenQueue</h3>
+                <p class="m">Open-source job queue, 1.2k GitHub stars</p>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>

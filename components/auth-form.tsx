@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { authClient } from "@/lib/auth-client";
@@ -50,7 +51,10 @@ export function AuthForm({ mode }: AuthFormProps) {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f5f7f4] px-5 py-10 text-[#1a261f]">
+    <main className="relative flex min-h-screen items-center justify-center bg-[#f5f7f4] px-5 py-10 text-[#1a261f]">
+      <div className="fixed right-5 top-5">
+        <ThemeToggle />
+      </div>
       <section className="w-full max-w-md rounded-2xl border border-[#e1e6e0] bg-white p-7 shadow-sm sm:p-9">
         <BrandLogo />
         <h1 className="mt-8 text-3xl font-black">{isSignUp ? "Create your account" : "Welcome back"}</h1>

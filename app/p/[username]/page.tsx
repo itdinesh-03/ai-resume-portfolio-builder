@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { TemplatePreview } from "@/components/template-preview";
 import { getPublishedPortfolio } from "@/lib/portfolio/server";
 import type { PublicResume } from "@/lib/portfolio/types";
@@ -19,12 +20,10 @@ function ResumeCard({ resume, showContact }: { resume: PublicResume; showContact
 
   return (
     <article
-      className="mx-auto w-full max-w-[794px] overflow-hidden bg-white shadow-[0_16px_45px_rgba(40,54,44,.16)]"
+      className="mx-auto w-full max-w-[794px] bg-white shadow-[0_16px_45px_rgba(40,54,44,.16)]"
       aria-label={`${resume.title} resume`}
     >
-      <div className="overflow-x-auto">
-        <TemplatePreview html={html} width={794} pages={2} fitToContainer title={`${resume.title} resume`} />
-      </div>
+      <TemplatePreview html={html} width={794} autoPages fitToContainer title={`${resume.title} resume`} />
     </article>
   );
 }
@@ -56,6 +55,9 @@ export default async function PublicPortfolioPage({ params }: PageProps) {
   if (resumes.length > 0) {
     return (
       <main className="min-h-screen bg-[#edf0ec] px-4 py-8 text-[#17211b] md:px-8 md:py-10">
+        <div className="fixed right-5 top-5 z-10">
+          <ThemeToggle />
+        </div>
         <section className="mx-auto max-w-[794px]">
           <ResumeCard resume={resumes[0]} showContact={visibility.contact} />
         </section>
@@ -67,11 +69,12 @@ export default async function PublicPortfolioPage({ params }: PageProps) {
     <main className="min-h-screen bg-[#f9faf7] text-[#17211b]">
       <nav className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-6 text-sm font-bold">
         <span>{profile.name}</span>
-        <div className="flex flex-wrap justify-end gap-3 text-xs text-[#7b877f]">
+        <div className="flex flex-wrap items-center justify-end gap-3 text-xs text-[#7b877f]">
           {visibility.experience && experience.length > 0 && <a href="#experience">Work</a>}
           {visibility.about && profile.summary && <a href="#about">About</a>}
           {visibility.projects && projects.length > 0 && <a href="#projects">Projects</a>}
           {visibility.contact && <a href="#contact">Contact</a>}
+          <ThemeToggle />
         </div>
       </nav>
 
