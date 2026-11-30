@@ -334,11 +334,11 @@ const section = (title: string, body: string) =>
 const contactHtml = (value: string) => {
   const escaped = escapeHtml(value);
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-    return `<a href="mailto:${escaped}">${escaped}</a>`;
+    return `<a href="mailto:${escaped}" style="cursor:pointer">${escaped}</a>`;
   }
   if (/^\+?[\d\s().-]{7,}$/.test(value)) {
     const phone = value.replace(/[^\d+]/g, "");
-    return `<a href="tel:${escapeHtml(phone)}">${escaped}</a>`;
+    return `<a href="tel:${escapeHtml(phone)}" style="cursor:pointer">${escaped}</a>`;
   }
   if (
     /^https?:\/\//i.test(value) ||
@@ -350,7 +350,7 @@ const contactHtml = (value: string) => {
       value.startsWith("http://") || value.startsWith("https://")
         ? value
         : `https://${value}`;
-    return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escaped}</a>`;
+    return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" style="cursor:pointer">${escaped}</a>`;
   }
   return escaped;
 };

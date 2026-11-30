@@ -41,7 +41,7 @@ function ResumeCard({
         className="mx-auto w-full max-w-[900px]"
         aria-label={`${resume.title} resume`}
       >
-        <TemplatePreview html={html} width={900} autoPages fitToContainer title={`${resume.title} resume`} />
+        <TemplatePreview html={html} width={900} autoPages fitToContainer interactive title={`${resume.title} resume`} />
       </article>
     </>
   );

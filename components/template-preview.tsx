@@ -95,7 +95,7 @@ export function TemplatePreview({
       <iframe
         ref={iframeRef}
         title={title}
-        sandbox="allow-same-origin"
+        sandbox={interactive ? "allow-same-origin allow-popups allow-popups-to-escape-sandbox" : "allow-same-origin"}
         srcDoc={html}
         tabIndex={interactive ? 0 : -1}
         style={{
