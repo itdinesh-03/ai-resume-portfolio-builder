@@ -1,30 +1,49 @@
 import { notFound } from "next/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TemplatePreview } from "@/components/template-preview";
+import { PublicResumeExport } from "@/components/public-resume-export";
 import { getPublishedPortfolio } from "@/lib/portfolio/server";
-import type { PublicResume } from "@/lib/portfolio/types";
+import type { PortfolioVisibility, PublicResume } from "@/lib/portfolio/types";
 import { parseEntries, parseSkills, toResumeDocument } from "@/lib/resume/profile";
-import { renderResumeHtml } from "@/lib/resume/templates";
+import { getResumePreviewBackground, renderResumeHtml } from "@/lib/resume/templates";
 
 type PageProps = { params: Promise<{ username: string }> };
 
 export const instant = false;
 
-function ResumeCard({ resume, showContact }: { resume: PublicResume; showContact: boolean }) {
+function ResumeCard({
+  resume,
+  visibility,
+}: {
+  resume: PublicResume;
+  visibility: PortfolioVisibility;
+}) {
   const doc = toResumeDocument(
     resume.profile,
     resume.targetRole.trim() ? { headline: resume.targetRole.trim() } : undefined,
   );
-  if (!showContact) doc.basics.contact = [];
+  if (!visibility.about) doc.summary = "";
+  if (!visibility.experience) doc.experience = [];
+  if (!visibility.projects) doc.projects = [];
+  if (!visibility.skills) doc.skills = [];
+  if (!visibility.contact) doc.basics.contact = [];
   const html = renderResumeHtml(doc, resume.template, "preview");
+  const pdfHtml = renderResumeHtml(doc, resume.template, "pdf");
 
   return (
-    <article
-      className="mx-auto w-full max-w-[794px] bg-white shadow-[0_16px_45px_rgba(40,54,44,.16)]"
-      aria-label={`${resume.title} resume`}
-    >
-      <TemplatePreview html={html} width={794} autoPages fitToContainer title={`${resume.title} resume`} />
-    </article>
+    <>
+      <PublicResumeExport
+        html={pdfHtml}
+        name={doc.basics.name || resume.profile.name}
+        template={resume.template}
+      />
+      <article
+        className="mx-auto w-full max-w-[900px]"
+        aria-label={`${resume.title} resume`}
+      >
+        <TemplatePreview html={html} width={900} autoPages fitToContainer title={`${resume.title} resume`} />
+      </article>
+    </>
   );
 }
 
@@ -53,13 +72,14 @@ export default async function PublicPortfolioPage({ params }: PageProps) {
   ].filter(([, value]) => Boolean(value.trim()));
 
   if (resumes.length > 0) {
+    const resumeBackground = getResumePreviewBackground(resumes[0].template);
     return (
-      <main className="min-h-screen bg-[#edf0ec] px-4 py-8 text-[#17211b] md:px-8 md:py-10">
-        <div className="fixed right-5 top-5 z-10">
-          <ThemeToggle />
-        </div>
-        <section className="mx-auto max-w-[794px]">
-          <ResumeCard resume={resumes[0]} showContact={visibility.contact} />
+      <main
+        className="min-h-screen px-0 py-0 text-[#17211b]"
+        style={{ backgroundColor: resumeBackground }}
+      >
+        <section className="mx-auto w-full max-w-[900px]">
+          <ResumeCard resume={resumes[0]} visibility={visibility} />
         </section>
       </main>
     );
@@ -131,7 +151,7 @@ export default async function PublicPortfolioPage({ params }: PageProps) {
             <h2 className="text-sm font-black uppercase tracking-[.14em]">Featured resume</h2>
             <div className="mt-6 grid gap-5">
               {resumes.map((resume) => (
-                <ResumeCard key={resume.id} resume={resume} showContact={visibility.contact} />
+                <ResumeCard key={resume.id} resume={resume} visibility={visibility} />
               ))}
             </div>
           </section>

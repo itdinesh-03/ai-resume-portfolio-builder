@@ -2,7 +2,6 @@ import { lookup } from "node:dns/promises";
 import { existsSync } from "node:fs";
 import { isIP } from "node:net";
 import puppeteer from "puppeteer-core";
-import { getCurrentSession } from "@/lib/auth";
 
 export const maxDuration = 60;
 
@@ -104,10 +103,6 @@ const canLoadResource = async (rawUrl: string) => {
 };
 
 export async function POST(request: Request) {
-  if (!(await getCurrentSession())) {
-    return Response.json({ error: "Authentication required." }, { status: 401 });
-  }
-
   const contentLength = Number(request.headers.get("content-length") ?? 0);
   if (contentLength > MAX_REQUEST_BYTES) {
     return Response.json({ error: "HTML file is too large (maximum 2 MB)." }, { status: 413 });
