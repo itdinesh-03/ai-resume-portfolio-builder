@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { TemplatePreview } from "@/components/template-preview";
 import { analyzeResume } from "@/lib/resume/ats";
+import { syncCareerProfile } from "@/lib/jobs/client";
 import { FREE_RESUME_LIMIT } from "@/lib/resume/limits";
 import { fileSlug, toPlainText, toResumeDocument, type Profile } from "@/lib/resume/profile";
 import {
@@ -117,7 +118,7 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
     }
   };
 
-  const saveResume = () => {
+  const saveResume = async () => {
     const now = new Date().toISOString();
     const id = resumeId ?? crypto.randomUUID();
     const record: SavedResume = {
@@ -141,11 +142,16 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
       );
       return;
     }
+    const syncResult = await syncCareerProfile({
+      ...content,
+      headline: targetRole.trim() || content.headline,
+    });
     if (!resumeId) {
       router.replace(`/app/templates/${encodeURIComponent(id)}`);
+      if (!syncResult.synced) flash("Resume saved; job matching profile could not sync");
       return;
     }
-    flash("Resume saved");
+    flash(syncResult.synced ? "Resume saved" : "Resume saved; job matching profile could not sync");
   };
 
   const exportPdf = async () => {

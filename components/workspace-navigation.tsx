@@ -13,6 +13,7 @@ const navItems = [
   { label: "Templates", href: "/app/templates", icon: "▤" },
   { label: "Resumes", href: "/app/resumes", icon: "▤" },
   { label: "ATS checker", href: "/app/templates/ats", icon: "✓" },
+  { label: "Job finder", href: "/app/jobs", icon: "⌕" },
   { label: "Portfolio", href: "/app/portfolio", icon: "◫" },
 ];
 

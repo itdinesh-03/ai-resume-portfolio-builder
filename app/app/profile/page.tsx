@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState, type ChangeEvent } from "react";
 import { calculateProfileStrength, isValidProfilePhoto, parseEntries, PROFILE_KEY, type Profile } from "@/lib/resume/profile";
+import { syncCareerProfile } from "@/lib/jobs/client";
 import { useStoredProfile, useUserStorageId, writeStorage } from "@/lib/resume/store";
 
 type EntryKey = "experience" | "projects" | "education";
@@ -47,7 +48,7 @@ export default function ProfilePage() {
   const userId = useUserStorageId();
   const [draft, setDraft] = useState<Profile | null>(null);
   const [entryDraft, setEntryDraft] = useState<Partial<Record<EntryKey, EditableEntry[]>>>({});
-  const [status, setStatus] = useState<"" | "saved" | "error">("");
+  const [status, setStatus] = useState<"" | "saved" | "error" | "sync-error">("");
   const [photoError, setPhotoError] = useState("");
   const [aiBusyTarget, setAiBusyTarget] = useState<AiTarget | null>(null);
   const [aiSuggestion, setAiSuggestion] = useState<{ target: AiTarget; text: string } | null>(null);
@@ -142,7 +143,7 @@ export default function ProfilePage() {
     }
   };
 
-  const save = () => {
+  const save = async () => {
     const updatedProfile = { ...profile };
     for (const section of entrySections) {
       const entries = entryDraft[section.key];
@@ -151,7 +152,13 @@ export default function ProfilePage() {
     const ok = writeStorage(PROFILE_KEY, JSON.stringify(updatedProfile), userId);
     setDraft(null);
     setEntryDraft({});
-    setStatus(ok ? "saved" : "error");
+    if (!ok) {
+      setStatus("error");
+    } else {
+      setStatus("saved");
+      const syncResult = await syncCareerProfile(updatedProfile);
+      if (!syncResult.synced) setStatus("sync-error");
+    }
     setTimeout(() => setStatus(""), 2200);
   };
 
@@ -163,7 +170,8 @@ export default function ProfilePage() {
       <div className="flex items-center justify-between">
         <div><p className="text-xs font-bold uppercase tracking-[.14em] text-[#8a968e]">Master profile</p><h1 className="mt-1 text-3xl font-black">Career profile</h1></div>
         <div className="flex items-center gap-3">
-          {status === "error" && <span className="text-xs font-bold text-[#b3402f]">Could not save (browser storage unavailable)</span>}
+          {status === "error" && <span role="alert" className="text-xs font-bold text-[#b3402f]">Could not save (browser storage unavailable)</span>}
+          {status === "sync-error" && <span role="alert" className="text-xs font-bold text-[#b3402f]">Saved, but job matching could not sync.</span>}
           <button onClick={save} className="rounded-lg bg-[#215c43] px-4 py-2.5 text-sm font-bold text-white">{status === "saved" ? "Saved" : "Save profile"}</button>
         </div>
       </div>

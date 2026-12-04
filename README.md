@@ -55,6 +55,14 @@ Profile and saved resume drafts remain in browser local storage, namespaced by s
 
 Run `npm run auth:migrate` after configuring PostgreSQL to create the authentication, public portfolio, and subscription tables. Changes to the profile or selected resumes appear publicly after confirming **Update portfolio**.
 
+## Job finder and career matching
+
+The authenticated workspace includes `/app/jobs`. It can analyze the saved career profile with the configured AI provider, let the user review and edit extracted career information, search for jobs, explain skill/title/experience matches, and track saved jobs and application status. Saving a career profile or resume also syncs relevant (non-contact) resume details into the matching profile. Job search results and application tracking are stored per account; search results are cached for 15 minutes.
+
+Job discovery currently uses the Adzuna API only. Create an Adzuna API application and set `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, and optionally `ADZUNA_COUNTRY` (two-letter country code, default `in` for India) in the server environment. Credentials remain server-side. LinkedIn, Indeed, Glassdoor, Wellfound, Naukri, and Google Jobs are not scraped or accessed; add a provider adapter only where an authorized API/data agreement is available. The feature uses on-demand search rather than a scheduled background worker because this project does not currently have a job queue or scheduler.
+
+Run `npm run auth:migrate` after configuring PostgreSQL to create the career-profile, application-tracking, and job-search-cache tables. AI profile extraction also requires the existing `AI_PROVIDER`, `AI_API_KEY`, and `AI_MODEL` configuration. Resume text is sent to that configured AI provider for analysis; the user reviews and saves the result.
+
 ## Pro subscriptions
 
 Pro subscriptions use Stripe-hosted Checkout and the Stripe billing portal. Configure `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and `STRIPE_PRO_PRICE_ID` in `.env.local`; the Price ID must be a recurring monthly Stripe Price for the $12 Pro plan. Set `NEXT_PUBLIC_APP_URL` (or `AUTH_URL`) to the app's public origin. Run `npm run auth:migrate` to create the subscription table, configure the Stripe customer portal, then configure a webhook at `/api/stripe/webhook` for `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, and `customer.subscription.deleted`. Pro status is synchronized from verified webhook events.
