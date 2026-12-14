@@ -25,7 +25,6 @@ type SearchFilters = {
   employmentType: string;
   company: string;
   source: string;
-  postedWithin: string;
 };
 
 const initialFilters: SearchFilters = {
@@ -39,7 +38,6 @@ const initialFilters: SearchFilters = {
   employmentType: "",
   company: "",
   source: "adzuna",
-  postedWithin: "",
 };
 
 const statusLabels: Record<JobStatus, string> = {
@@ -254,7 +252,7 @@ export default function JobsPage() {
             skills: parseListField(filters.skills),
             minSalary: filters.minSalary || null,
             maxSalary: filters.maxSalary || null,
-            postedWithin: filters.postedWithin || null,
+            postedWithin: 15,
           },
         }),
       });
@@ -460,11 +458,9 @@ export default function JobsPage() {
               <option value="adzuna">Adzuna</option><option value="all">All configured sources</option>
             </select>
           </label>
-          <label className="text-xs font-bold text-[#68746d]">Posted within
-            <select value={filters.postedWithin} onChange={(event) => setFilters({ ...filters, postedWithin: event.target.value })} className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal">
-              <option value="">Any time</option><option value="1">24 hours</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="90">90 days</option>
-            </select>
-          </label>
+          <div className="text-xs font-bold text-[#68746d]">Posted within
+            <p className="mt-2 rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal text-[#526258]">Last 15 days</p>
+          </div>
           <div className="flex items-end">
             <button type="submit" disabled={searchBusy || !hasSavedProfile || !(profileHasQuery || filters.title.trim() || filters.skills.trim())} className="rounded-lg bg-[#215c43] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50">
               {searchBusy ? "Searching..." : "Search jobs"}

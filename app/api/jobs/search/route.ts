@@ -6,6 +6,7 @@ import { JobProviderError, jobSearchProviders } from "@/lib/jobs/providers";
 import { normalizeCareerProfile, type JobFilters, type WorkMode } from "@/lib/jobs/types";
 
 const MAX_BODY_BYTES = 12_000;
+const MAX_POST_AGE_DAYS = 15;
 const workModes: WorkMode[] = ["any", "remote", "hybrid", "onsite"];
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -106,6 +107,7 @@ export async function POST(request: Request) {
 
     const effectiveFilters = {
       ...filters,
+      postedWithin: MAX_POST_AGE_DAYS,
       title: filters.title || profile.preferredRoles[0] || profile.jobTitles[0] || profile.headline,
       skills: filters.skills.length ? filters.skills : profile.skills.slice(0, 8),
       location: filters.location || profile.location,
@@ -135,7 +137,11 @@ export async function POST(request: Request) {
     }
 
     const unique = new Map<string, (typeof result.jobs)[number]>();
+    const now = Date.now();
+    const oldestAllowedPost = now - MAX_POST_AGE_DAYS * 24 * 60 * 60 * 1000;
     for (const job of result.jobs) {
+      const postedAt = job.postedAt ? Date.parse(job.postedAt) : NaN;
+      if (!Number.isFinite(postedAt) || postedAt < oldestAllowedPost || postedAt > now) continue;
       const normalizedUrl = job.url.split("?")[0].replace(/\/+$/, "").toLowerCase();
       const key = normalizedUrl || `${job.source}:${job.id}`;
       if (!unique.has(key)) unique.set(key, job);
