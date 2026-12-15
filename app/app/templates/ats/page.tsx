@@ -1,8 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useRef, useState } from "react";
 import { AtsRulesDialog, RulesIcon } from "@/components/ats-rules-dialog";
-import { BrandMark } from "@/components/brand-logo";
 import { analyzeResume, detectResumeSections } from "@/lib/resume/ats";
 import { toPlainText, toResumeDocument } from "@/lib/resume/profile";
 import { saveStoredAtsCheck, useStoredProfile, useUserStorageId } from "@/lib/resume/store";
@@ -140,7 +140,13 @@ export default function AtsPage() {
     <main className="mx-auto w-full min-w-0 max-w-[1180px] overflow-x-hidden px-4 py-6 md:px-6">
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 items-start gap-3">
-          <BrandMark className="size-8 shrink-0" />
+          <Image
+            src="/ats-checker-logo.png"
+            alt="ATS Checker"
+            width={176}
+            height={133}
+            className="h-12 w-auto shrink-0"
+          />
           <div className="min-w-0">
             <h1 className="text-xl font-black tracking-tight text-[#17243a] md:text-2xl">ATS Resume Checker</h1>
             <p className="mt-0.5 text-xs font-medium text-[#718096]">Analyze resume compatibility and get actionable improvements.</p>
