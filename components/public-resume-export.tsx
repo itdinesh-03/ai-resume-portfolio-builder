@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { fileSlug } from "@/lib/resume/profile";
+import { fitResumeHtmlForPdf } from "@/lib/resume/pdf-export";
 import { getResumePdfMargin } from "@/lib/resume/templates";
 import type { TemplateKey } from "@/lib/resume/types";
 
@@ -21,11 +22,12 @@ export function PublicResumeExport({
     setExporting(true);
     setError("");
     try {
+      const pdfHtml = await fitResumeHtmlForPdf(html);
       const response = await fetch("/api/html-to-pdf", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          html,
+          html: pdfHtml,
           margin: getResumePdfMargin(template),
         }),
       });

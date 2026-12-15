@@ -89,11 +89,7 @@ export class AdzunaProvider implements JobSearchProvider {
       throw new JobProviderError("ADZUNA_COUNTRY must be a two-letter country code.", 503);
     }
 
-    const searchTerms = [
-      filters.title || filters.skills[0] || "",
-      filters.experienceLevel,
-      filters.workMode === "any" ? "" : filters.workMode,
-    ].filter(Boolean).join(" ").slice(0, 500);
+    const searchTerms = (filters.title || filters.skills[0] || "").slice(0, 500);
     const params = new URLSearchParams({
       app_id: appId,
       app_key: appKey,

@@ -105,14 +105,14 @@ const canLoadResource = async (rawUrl: string) => {
 export async function POST(request: Request) {
   const contentLength = Number(request.headers.get("content-length") ?? 0);
   if (contentLength > MAX_REQUEST_BYTES) {
-    return Response.json({ error: "HTML file is too large (maximum 2 MB)." }, { status: 413 });
+    return Response.json({ error: "PDF export data is too large (maximum 2 MB of HTML)." }, { status: 413 });
   }
 
   let body: unknown;
   try {
     const rawBody = await request.text();
     if (new TextEncoder().encode(rawBody).byteLength > MAX_REQUEST_BYTES) {
-      return Response.json({ error: "HTML file is too large (maximum 2 MB)." }, { status: 413 });
+      return Response.json({ error: "PDF export data is too large (maximum 2 MB of HTML)." }, { status: 413 });
     }
     body = JSON.parse(rawBody);
   } catch {
@@ -126,7 +126,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "Provide non-empty HTML to convert." }, { status: 400 });
   }
   if (new TextEncoder().encode(html).byteLength > MAX_HTML_BYTES) {
-    return Response.json({ error: "HTML file is too large (maximum 2 MB)." }, { status: 413 });
+    return Response.json({ error: "PDF export data is too large (maximum 2 MB of HTML)." }, { status: 413 });
   }
 
   // Optional margin for HTML without an explicit CSS @page margin.

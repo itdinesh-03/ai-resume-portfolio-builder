@@ -430,6 +430,7 @@ export default function JobsPage() {
             <select value={filters.experienceLevel} onChange={(event) => setFilters({ ...filters, experienceLevel: event.target.value })} className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal">
               <option value="">Any level</option><option value="entry level">Entry level</option><option value="mid level">Mid level</option><option value="senior">Senior</option><option value="lead">Lead</option><option value="director">Director</option>
             </select>
+            <span className="mt-1 block font-normal text-[#77837b]">Adzuna does not provide a reliable seniority filter.</span>
           </label>
           <label className="text-xs font-bold text-[#68746d]">Location
             <input value={filters.location} onChange={(event) => setFilters({ ...filters, location: event.target.value })} placeholder={profile.location || "City, region, or country"} className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal" />
@@ -514,7 +515,7 @@ export default function JobsPage() {
           <p role="status" className="mt-5 rounded-lg bg-[#f7f9f6] px-4 py-4 text-sm text-[#68746d]">
             {page > 1
               ? "No more jobs found on this page."
-              : "No jobs matched these filters. Try clearing the salary limits, location, or experience level, or use a broader job title."}
+              : "Adzuna returned no recent jobs for this role and location. Try a broader job title or clear salary and location filters. Seniority is not a reliable Adzuna filter."}
           </p>
         )}
       </section>

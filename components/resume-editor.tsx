@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { AtsRulesDialog } from "@/components/ats-rules-dialog";
 import { TemplatePreview } from "@/components/template-preview";
-import { analyzeResume } from "@/lib/resume/ats";
 import { syncCareerProfile } from "@/lib/jobs/client";
 import { FREE_RESUME_LIMIT } from "@/lib/resume/limits";
-import { fileSlug, toPlainText, toResumeDocument, type Profile } from "@/lib/resume/profile";
+import { fitResumeHtmlForPdf } from "@/lib/resume/pdf-export";
+import { fileSlug, toResumeDocument, type Profile } from "@/lib/resume/profile";
 import {
   saveStoredResume,
   TEMPLATE_KEY,
@@ -72,8 +73,6 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
     [content, targetRole],
   );
   const previewHtml = useMemo(() => renderResumeHtml(doc, template, "preview"), [doc, template]);
-  const ats = useMemo(() => analyzeResume(toPlainText(doc), jobDescription), [doc, jobDescription]);
-
   const requestAiSuggestion = async (field: AiField) => {
     setAiBusyField(field);
     setAiSuggestion(null);
@@ -157,11 +156,12 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
   const exportPdf = async () => {
     setExporting(true);
     try {
+      const html = await fitResumeHtmlForPdf(renderResumeHtml(doc, template, "pdf"));
       const response = await fetch("/api/html-to-pdf", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          html: renderResumeHtml(doc, template, "pdf"),
+          html,
           margin: getResumePdfMargin(template),
         }),
       });
@@ -231,12 +231,13 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
           <span role="status" className="self-center text-xs font-bold text-[#2f7958]">{status}</span>
           <button
             type="button"
-            onClick={() => setShowAtsGuidance((visible) => !visible)}
+            onClick={() => setShowAtsGuidance(true)}
             aria-expanded={showAtsGuidance}
-            aria-label={showAtsGuidance ? "Hide ATS guidance" : "Show ATS guidance"}
+            aria-haspopup="dialog"
+            aria-label="Show ATS guidance"
             className={`rounded-lg border px-2 py-2 text-xs font-bold ${showAtsGuidance ? "border-[#2f7958] bg-[#edf4ef] text-[#215c43]" : "border-[#dce3dc]"}`}
           >
-            <span className="hidden sm:inline">{showAtsGuidance ? "Hide ATS" : "ATS guidance"}</span>
+            <span className="hidden sm:inline">ATS guidance</span>
             <span className="sm:hidden">ATS</span>
           </button>
           <button
@@ -276,7 +277,7 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
           Preview
         </button>
       </div>
-      <div className={`grid xl:h-[calc(100%-56px)] ${showAtsGuidance ? "xl:grid-cols-[340px_1fr_320px]" : "xl:grid-cols-[340px_1fr]"}`}>
+      <div className="grid xl:h-[calc(100%-56px)] xl:grid-cols-[340px_1fr]">
         <aside className={`${mobileWorkspaceView === "edit" ? "block" : "hidden"} overflow-y-auto border-r border-[#e2e7e1] bg-white p-5 xl:block`}>
           <p className="text-xs font-black">Template</p>
           {resumeId ? (
@@ -390,54 +391,7 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
           </div>
           <p className="mt-3 text-center text-[11px] text-[#879087]">The PDF uses this selected design; page breaks may differ.</p>
         </section>
-        {showAtsGuidance && (
-          <>
-            <button
-              type="button"
-              onClick={() => setShowAtsGuidance(false)}
-              aria-label="Close ATS guidance"
-              className="fixed inset-x-0 bottom-0 top-[120px] z-20 bg-black/20 xl:hidden"
-            />
-            <aside
-              aria-label="ATS guidance"
-              className="fixed right-0 top-[120px] z-30 h-[calc(100vh-120px)] w-80 max-w-[92vw] overflow-y-auto border-l border-[#e2e7e1] bg-white p-5 shadow-xl xl:static xl:z-auto xl:h-auto xl:w-auto xl:max-w-none xl:shadow-none"
-            >
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-sm font-black">ATS guidance</p>
-                <button
-                  type="button"
-                  onClick={() => setShowAtsGuidance(false)}
-                  className="rounded-md border border-[#dce3dc] px-2 py-1 text-xs font-bold text-[#68746d] xl:hidden"
-                >
-                  Close
-                </button>
-              </div>
-              <div className="mt-4 rounded-xl bg-[#edf4ef] p-4">
-                <div className="flex items-end justify-between">
-                  <span className="text-3xl font-black text-[#2f7958]">{ats.score === null ? "—" : `${ats.score}%`}</span>
-                  <span className="text-xs font-bold text-[#657168]">Keyword match</span>
-                </div>
-              </div>
-              {ats.score === null && <p className="mt-2 text-xs text-[#879087]">Paste a job description to calculate a match. This is a heuristic, not an employer ATS score.</p>}
-              {ats.missing.length > 0 && (
-                <>
-                  <p className="mt-5 text-xs font-black">Not found in resume (add only if true)</p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {ats.missing.slice(0, 12).map((word) => <span key={word} className="rounded-full bg-[#fff4e5] px-2 py-1 text-[11px] font-bold text-[#9a6723]">{word}</span>)}
-                  </div>
-                </>
-              )}
-              {ats.findings.length > 0 && (
-                <>
-                  <p className="mt-5 text-xs font-black">Checks</p>
-                  <div className="mt-3 space-y-3 text-xs leading-5 text-[#69766e]">
-                    {ats.findings.map((finding) => <p key={finding} className="rounded-lg border border-[#e5e9e4] p-3">{finding}</p>)}
-                  </div>
-                </>
-              )}
-            </aside>
-          </>
-        )}
+        <AtsRulesDialog open={showAtsGuidance} onClose={() => setShowAtsGuidance(false)} />
       </div>
     </main>
   );

@@ -55,6 +55,10 @@ button {
 [data-theme="dark"] body [class*="bg-[#fafbf9]"],
 [data-theme="dark"] body [class*="bg-[#fafbfa]"],
 [data-theme="dark"] body [class*="bg-[#f7f9f6]"],
+[data-theme="dark"] body [class*="bg-[#fafdfb]"],
+[data-theme="dark"] body [class*="bg-[#fbfcfd]"],
+[data-theme="dark"] body [class*="bg-[#edf2ef]"],
+[data-theme="dark"] body [class*="bg-[#f7faf8]"],
 [data-theme="dark"] body [class*="bg-[#edf0ec]"] {
   background-color: #202d25;
 }
@@ -72,6 +76,12 @@ button {
 
 [data-theme="dark"] body [class*="bg-[#fff4e5]"] {
   background-color: #382f20;
+}
+
+[data-theme="dark"] body [class*="bg-[#eef1f3]"],
+[data-theme="dark"] body [class*="bg-[#edf0f2]"],
+[data-theme="dark"] body [class*="bg-[#f0f2f1]"] {
+  background-color: #2a3830;
 }
 
 [data-theme="dark"] body [class*="bg-[#215c43]"],
@@ -122,6 +132,10 @@ button {
   background-color: #294736;
 }
 
+[data-theme="dark"] .ats-score-track {
+  stroke: #2a3830;
+}
+
 [data-theme="dark"] body a.workspace-nav-link[aria-current="page"],
 [data-theme="dark"] body a.workspace-nav-link[aria-current="location"] {
   background-color: #294736;
@@ -139,6 +153,120 @@ button {
 [data-theme="dark"] body input::placeholder,
 [data-theme="dark"] body textarea::placeholder {
   color: #899a8e;
+}
+
+.ats-rules-dialog {
+  background-color: var(--ats-shell) !important;
+  color: var(--ats-text);
+}
+
+.ats-rules-content {
+  background-color: var(--ats-content) !important;
+}
+
+.ats-rules-dialog nav {
+  background-color: var(--ats-nav) !important;
+}
+
+.ats-rules-tip {
+  background-color: var(--ats-tip) !important;
+  border-color: var(--ats-tip-border) !important;
+}
+
+.ats-rules-dialog [class~="bg-white"] {
+  background-color: var(--ats-card) !important;
+}
+
+.ats-rules-dialog [class*="bg-[#f7faf8]"] {
+  background-color: var(--ats-subtle) !important;
+}
+
+.ats-rules-dialog [class*="bg-[#edf2ef]"] {
+  background-color: var(--ats-shell) !important;
+}
+
+.ats-rules-dialog [class*="bg-[#dbeaf4]"] {
+  background-color: var(--ats-active) !important;
+}
+
+.ats-rules-dialog [class*="bg-[#f7fafc]"] {
+  background-color: var(--ats-table-head) !important;
+}
+
+.ats-rules-dialog [class*="bg-[#eaf2ff]"] {
+  background-color: var(--ats-total) !important;
+}
+
+.ats-rules-dialog [class*="bg-[#f5faff]"] {
+  background-color: var(--ats-illustration) !important;
+}
+
+.ats-rules-dialog [class*="bg-[#22ad72]"],
+.ats-rules-dialog [class*="bg-[#2eb980]"] {
+  background-color: var(--ats-positive) !important;
+}
+
+.ats-rules-dialog [class*="border-[#"] {
+  border-color: var(--ats-border) !important;
+}
+
+.ats-rules-dialog [class*="divide-[#"] {
+  border-color: var(--ats-divider) !important;
+}
+
+.ats-rules-dialog [class*="text-[#"] {
+  color: var(--ats-text) !important;
+}
+
+.ats-rules-dialog [class*="text-[#2875b9]"] {
+  color: var(--ats-primary) !important;
+}
+
+.ats-rules-dialog [class*="text-[#23679f]"] {
+  color: var(--ats-active-text) !important;
+}
+
+.ats-rules-dialog [class*="text-[#172554]"],
+.ats-rules-dialog [class*="text-[#1e293b]"],
+.ats-rules-dialog [class*="text-[#26384b]"] {
+  color: var(--ats-strong) !important;
+}
+
+.ats-rules-dialog [class*="text-[#594522]"],
+.ats-rules-dialog [class*="text-[#66573d]"] {
+  color: var(--ats-tip-text) !important;
+}
+
+.ats-rules-dialog [class*="text-white"] {
+  color: #fff !important;
+}
+
+.ats-rules-dialog nav button {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+
+.ats-rules-dialog footer button {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+
+@media (max-width: 1023px) {
+  .ats-rules-dialog nav button {
+    font-size: 10px !important;
+  }
+
+  .ats-rules-dialog footer button {
+    font-size: 12px !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .ats-rules-dialog nav button {
+    font-size: 8px !important;
+  }
 }
 
 [data-theme="dark"] ::selection {
