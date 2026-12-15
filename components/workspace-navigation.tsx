@@ -9,13 +9,13 @@ import { SignOutButton } from "@/components/sign-out-button";
 import { BrandLogo } from "@/components/brand-logo";
 
 const navItems = [
-  { label: "Overview", href: "/app", icon: "⌂" },
-  { label: "My profile", href: "/app/profile", icon: "◎" },
-  { label: "Templates", href: "/app/templates", icon: "▤" },
-  { label: "Resumes", href: "/app/resumes", icon: "▤" },
+  { label: "Overview", href: "/app", icon: "/overview.svg" },
+  { label: "My profile", href: "/app/profile", icon: "/my-profile.svg" },
+  { label: "Templates", href: "/app/templates", icon: "/templates.svg" },
+  { label: "Resumes", href: "/app/resumes", icon: "/resumes.svg" },
   { label: "ATS checker", href: "/app/templates/ats", icon: "/ats-checker-logo.svg" },
-  { label: "Job finder", href: "/app/jobs", icon: "⌕" },
-  { label: "Portfolio", href: "/app/portfolio", icon: "◫" },
+  { label: "Job finder", href: "/app/jobs", icon: "/job-finder.svg" },
+  { label: "Portfolio", href: "/app/portfolio", icon: "/portfolio.svg" },
 ];
 
 function NavIcon({ icon }: { icon: string }) {
