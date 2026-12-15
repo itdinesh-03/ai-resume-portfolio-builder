@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { AtsRulesDialog, RulesIcon } from "@/components/ats-rules-dialog";
+import { BrandMark } from "@/components/brand-logo";
 import { analyzeResume, detectResumeSections } from "@/lib/resume/ats";
 import { toPlainText, toResumeDocument } from "@/lib/resume/profile";
 import { saveStoredAtsCheck, useStoredProfile, useUserStorageId } from "@/lib/resume/store";
@@ -29,13 +30,6 @@ const CheckIcon = ({ className = "size-4" }: IconProps) => (
 const TrashIcon = ({ className = "size-4" }: IconProps) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className} aria-hidden="true">
     <path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 10v6m4-6v6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-
-const LogoIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" className="size-8" aria-hidden="true">
-    <rect width="24" height="24" rx="7" fill="#2F79B9" />
-    <path d="M7 12.5 10.2 16 17.5 8.5M17.5 8.5v5.2" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -146,7 +140,7 @@ export default function AtsPage() {
     <main className="mx-auto w-full min-w-0 max-w-[1180px] overflow-x-hidden px-4 py-6 md:px-6">
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 items-start gap-3">
-          <LogoIcon />
+          <BrandMark className="size-8 shrink-0" />
           <div className="min-w-0">
             <h1 className="text-xl font-black tracking-tight text-[#17243a] md:text-2xl">ATS Resume Checker</h1>
             <p className="mt-0.5 text-xs font-medium text-[#718096]">Analyze resume compatibility and get actionable improvements.</p>
