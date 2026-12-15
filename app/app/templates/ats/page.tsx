@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { AtsRulesDialog, RulesIcon } from "@/components/ats-rules-dialog";
-import { analyzeResume } from "@/lib/resume/ats";
+import { analyzeResume, detectResumeSections } from "@/lib/resume/ats";
 import { toPlainText, toResumeDocument } from "@/lib/resume/profile";
 import { saveStoredAtsCheck, useStoredProfile, useUserStorageId } from "@/lib/resume/store";
 
@@ -134,12 +134,13 @@ export default function AtsPage() {
     experience: "Experience & Dates", bullets: "Bullet Quality & Metrics",
     skills: "Skills Section", length: "Length & Readability", spelling: "Spelling / Grammar / Consistency",
   };
+  const detectedSections = detectResumeSections(resume);
   const sectionItems = [
-    ["Experience", /\b(?:experience|work experience|professional experience|employment history|work history)\b/i.test(resume)],
-    ["Education", /\b(?:education|academic background|qualifications|academic qualifications)\b/i.test(resume)],
-    ["Skills", /\b(?:skills|technical skills|core competencies|key skills|skills & tools)\b/i.test(resume)],
-    ["Summary", /\b(?:summary|professional summary|profile|objective|career objective)\b/i.test(resume)],
-    ["Projects", /\b(?:projects|personal projects|academic projects)\b/i.test(resume)],
+    ["Experience", detectedSections.experience],
+    ["Education", detectedSections.education],
+    ["Skills", detectedSections.skills],
+    ["Summary", detectedSections.summary],
+    ["Projects", detectedSections.projects],
   ] as const;
   return (
     <main className="mx-auto w-full min-w-0 max-w-[1180px] overflow-x-hidden px-4 py-6 md:px-6">

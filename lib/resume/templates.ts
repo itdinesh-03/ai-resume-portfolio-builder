@@ -462,7 +462,7 @@ const renderUploadedTemplateHtml = (
         .join("")
         .slice(0, 2)
         .toUpperCase() || "R",
-    )}</div><div><h1>${name}</h1>${headline ? `<p>${headline}</p>` : ""}${contact ? `<p>${contact}</p>` : ""}</div></div><div class="bd">${summary ? `<h2>About</h2><p>${summary}</p>` : ""}${
+    )}</div><div><h1>${name}</h1>${headline ? `<p>${headline}</p>` : ""}${contact ? `<p>${contact}</p>` : ""}</div></div><div class="bd">${summary ? `<h2>Summary</h2><p>${summary}</p>` : ""}${
       experience
         ? `<h2>Experience</h2>${doc.experience
             .map((entry) => {
@@ -477,31 +477,31 @@ const renderUploadedTemplateHtml = (
   if (key === "dev-dark") {
     return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${name} — Resume</title><style>
 body{margin:0;background:#0d1117;font-family:'JetBrains Mono','Fira Code',Consolas,monospace;color:#c9d1d9;line-height:1.65;font-size:14px}a{color:inherit;text-decoration:underline;text-underline-offset:2px}.page{max-width:820px;margin:${mode === "preview" ? "24px auto" : "0 auto"};padding:36px 40px;border:1px solid #30363d;border-radius:8px;background:#161b22}h1,h2,h3,p{margin:0}h1{font-size:28px;color:#58a6ff}.r{color:#8b949e;margin:2px 0 14px}.c{color:#8b949e}h2{font-size:16px;color:#7ee787;margin:28px 0 10px}h2::before{content:'## ';color:#6e7681}h3{font-size:15px;color:#e6edf3;margin:14px 0 0}.m{color:#8b949e;font-size:13px}ul{margin:6px 0;padding-left:20px}li{margin:3px 0}.tags span{display:inline-block;background:#1f2a37;border:1px solid #30363d;color:#79c0ff;padding:2px 10px;margin:3px 4px 3px 0;border-radius:12px;font-size:13px}@media(max-width:600px){.page{margin:0;border-radius:0;padding:22px}}
-</style></head><body><div class="page"><h1>${name}</h1>${headline ? `<p class="r">${headline}</p>` : ""}${contact ? `<p class="c">${contact}</p>` : ""}${summary ? `<h2>about</h2><p>${summary}</p>` : ""}${skills.length ? `<h2>stack</h2><div class="tags">${skills.map((skill) => `<span>${skill}</span>`).join("")}</div>` : ""}${
+</style></head><body><div class="page"><h1>${name}</h1>${headline ? `<p class="r">${headline}</p>` : ""}${contact ? `<p class="c">${contact}</p>` : ""}${summary ? `<h2>Summary</h2><p>${summary}</p>` : ""}${skills.length ? `<h2>Skills</h2><div class="tags">${skills.map((skill) => `<span>${skill}</span>`).join("")}</div>` : ""}${
       experience
-        ? `<h2>experience</h2>${doc.experience
+        ? `<h2>Experience</h2>${doc.experience
             .map((entry) => {
               const { meta, bullets } = splitEntry(entry);
               return `<div class="entry"><h3>${escapeHtml(entry.heading)}</h3>${meta ? `<p class="m">${escapeHtml(meta)}</p>` : ""}${bullets.length ? `<ul>${bullets.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>` : ""}</div>`;
             })
             .join("")}`
         : ""
-    }${education ? `<h2>education</h2><p>${education}</p>` : ""}${projects ? `<h2>projects</h2>${projects}` : ""}</div></body></html>`;
+    }${education ? `<h2>Education</h2><p>${education}</p>` : ""}${projects ? `<h2>Projects</h2>${projects}` : ""}</div></body></html>`;
   }
 
   if (key === "executive2") {
     return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${name} — Resume</title><style>
 *{box-sizing:border-box}body{margin:0;line-height:1.55;background:#ecebe8;font-family:Garamond,Georgia,serif;color:#1a1f2b;font-size:17px}a{color:inherit;text-decoration:none}ul{margin:6px 0;padding-left:20px}li{margin:3px 0}h1,h2,h3,p{margin:0}.page{max-width:780px;margin:${mode === "preview" ? "24px auto" : "0 auto"};background:#fff;padding:52px 60px;border-top:10px solid #1f3a5f;box-shadow:0 1px 8px rgba(0,0,0,.12)}h1{font-size:38px;color:#1f3a5f}.d{color:#555;font-size:15px}h2{font-size:18px;color:#1f3a5f;border-bottom:1px solid #1f3a5f;margin:26px 0 8px;padding-bottom:2px}h3{font-size:17px;margin-top:10px;color:#1a1f2b}@media(max-width:600px){.page{padding:26px 22px;margin:0}}
-</style></head><body><div class="page"><h1>${name}</h1><p class="d">${[headline, contact].filter(Boolean).join(" | ")}</p>${summary ? `<h2>Executive summary</h2><p>${summary}</p>` : ""}${
+</style></head><body><div class="page"><h1>${name}</h1><p class="d">${[headline, contact].filter(Boolean).join(" | ")}</p>${summary ? `<h2>Summary</h2><p>${summary}</p>` : ""}${
       experience
-        ? `<h2>Professional experience</h2>${doc.experience
+        ? `<h2>Experience</h2>${doc.experience
             .map((entry) => {
               const { meta, bullets } = splitEntry(entry);
               return `<h3>${escapeHtml(entry.heading)}${meta ? ` <span class="d">(${escapeHtml(meta)})</span>` : ""}</h3>${bullets.length ? `<ul>${bullets.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>` : ""}`;
             })
             .join("")}`
         : ""
-    }${skills.length ? `<h2>Core skills</h2><p>${skills.join(", ")}</p>` : ""}${education ? `<h2>Education</h2><p>${education}</p>` : ""}${projects ? `<h2>Projects</h2>${projects}` : ""}</div></body></html>`;
+    }${skills.length ? `<h2>Skills</h2><p>${skills.join(", ")}</p>` : ""}${education ? `<h2>Education</h2><p>${education}</p>` : ""}${projects ? `<h2>Projects</h2>${projects}` : ""}</div></body></html>`;
   }
 
   if (key === "minimal-serif") {
@@ -531,13 +531,13 @@ body{margin:0;background:#f7f7f5;font-family:Georgia,'Times New Roman',serif;col
             })
             .join("")}`
         : ""
-    }${projects ? `<h2>Projects</h2>${projects}` : ""}</div><div class="r"><h2 style="margin-top:0">Contact</h2>${contact ? `<p class="d">${contact.replace(/ · /g, "<br>")}</p>` : ""}${skills.length ? `<h2>Skill level</h2>${skills.map((skill, index) => `<div class="b"><span>${skill}</span><i><b style="width:${92 - (index % 6) * 7}%"></b></i></div>`).join("")}` : ""}${education ? `<h2>Education</h2><p class="d">${education}</p>` : ""}</div></div></body></html>`;
+    }${projects ? `<h2>Projects</h2>${projects}` : ""}</div><div class="r"><h2 style="margin-top:0">Contact</h2>${contact ? `<p class="d">${contact.replace(/ · /g, "<br>")}</p>` : ""}${skills.length ? `<h2>Skills</h2>${skills.map((skill, index) => `<div class="b"><span>${skill}</span><i><b style="width:${92 - (index % 6) * 7}%"></b></i></div>`).join("")}` : ""}${education ? `<h2>Education</h2><p class="d">${education}</p>` : ""}</div></div></body></html>`;
   }
 
   if (key === "swiss-grid") {
     return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${name} — Resume</title><style>
 *{box-sizing:border-box}body{margin:0;line-height:1.55;background:#f2f2f2;font-family:Helvetica,Arial,sans-serif;color:#111}a{color:inherit;text-decoration:none}ul{margin:6px 0;padding-left:20px}li{margin:3px 0}h1,h2,h3,p{margin:0}.page{max-width:860px;margin:${mode === "preview" ? "24px auto" : "0 auto"};background:#fff;padding:48px;box-shadow:0 1px 10px rgba(0,0,0,.12)}h1{font-size:40px;letter-spacing:-1px;color:#111}.sub{color:#d6232a;font-weight:bold;margin:4px 0}.row{display:grid;grid-template-columns:150px 1fr;gap:24px;border-top:2px solid #111;padding:16px 0;margin-top:18px}.row h2{font-size:15px;color:#111}.d{color:#666;font-size:13px}h3{font-size:16px;color:#111}@media(max-width:640px){.page{padding:24px;margin:0}.row{grid-template-columns:1fr;gap:6px}}
-</style></head><body><div class="page"><h1>${name}</h1>${headline ? `<p class="sub">${headline}</p>` : ""}${contact ? `<p class="d">${contact}</p>` : ""}${summary ? `<div class="row"><h2>Profile</h2><p>${summary}</p></div>` : ""}${
+</style></head><body><div class="page"><h1>${name}</h1>${headline ? `<p class="sub">${headline}</p>` : ""}${contact ? `<p class="d">${contact}</p>` : ""}${summary ? `<div class="row"><h2>Summary</h2><p>${summary}</p></div>` : ""}${
       experience
         ? `<div class="row"><h2>Experience</h2><div>${doc.experience
             .map((entry) => {
@@ -628,6 +628,12 @@ export function renderResumeHtml(
     `</header>`,
     section("Summary", doc.summary ? `<p>${escapeHtml(doc.summary)}</p>` : ""),
     section(
+      "Skills",
+      doc.skills.length
+        ? `<p>${doc.skills.map(escapeHtml).join(", ")}</p>`
+        : "",
+    ),
+    section(
       "Experience",
       doc.experience.map((e) => entryHtml(e, true)).join(""),
     ),
@@ -635,12 +641,6 @@ export function renderResumeHtml(
     section(
       "Education",
       doc.education.map((e) => entryHtml(e, false)).join(""),
-    ),
-    section(
-      "Skills",
-      doc.skills.length
-        ? `<p>${doc.skills.map(escapeHtml).join(", ")}</p>`
-        : "",
     ),
   ].join("");
 

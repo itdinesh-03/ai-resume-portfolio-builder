@@ -25,7 +25,7 @@ const personalFields: [keyof Profile, string][] = [
 const PHOTO_MAX_BYTES = 2 * 1024 * 1024;
 
 const entrySections: { key: EntryKey; label: string; addLabel: string; titlePlaceholder: string; detailsLabel: string }[] = [
-  { key: "experience", label: "Work experience", addLabel: "Add work experience", titlePlaceholder: "Job title, company, dates", detailsLabel: "Responsibilities and achievements" },
+  { key: "experience", label: "Experience", addLabel: "Add experience", titlePlaceholder: "Job title, company, dates", detailsLabel: "Responsibilities and achievements" },
   { key: "projects", label: "Projects", addLabel: "Add project", titlePlaceholder: "Project title", detailsLabel: "Project description" },
   { key: "education", label: "Education", addLabel: "Add education", titlePlaceholder: "Degree, institution, dates", detailsLabel: "Additional details" },
 ];
@@ -204,7 +204,7 @@ export default function ProfilePage() {
           </section>
           <section className="rounded-xl border border-[#e1e6e0] bg-white p-5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-black">Professional summary</h2>
+              <h2 className="font-black">Summary</h2>
               <button
                 type="button"
                 onClick={() => requestAiSuggestion({ field: "summary" }, profile.summary)}
@@ -251,6 +251,11 @@ export default function ProfilePage() {
             {aiErrorTarget?.field === "summary" && aiError && (
               <p role="alert" className="mt-3 text-xs font-semibold text-red-700">{aiError}</p>
             )}
+          </section>
+          <section className="rounded-xl border border-[#e1e6e0] bg-white p-5">
+            <h2 className="mb-1 font-black">Skills</h2>
+            <p className="mb-3 text-xs text-[#879087]">Separate with commas.</p>
+            <textarea rows={3} value={profile.skills} onChange={(event) => update("skills", event.target.value)} className="mt-2 w-full resize-y rounded-lg border border-[#dfe5df] px-3 py-3 text-sm leading-6 outline-none focus:border-[#2f7958]" />
           </section>
           {entrySections.map(({ key, label, addLabel, titlePlaceholder, detailsLabel }) => {
             const entries = entryDraft[key] ?? toEditableEntries(profile[key]);
@@ -378,18 +383,13 @@ export default function ProfilePage() {
           {aiErrorTarget?.field !== "summary" && aiError && (
             <p role="alert" className="text-xs font-semibold text-red-700">{aiError}</p>
           )}
-          <section className="rounded-xl border border-[#e1e6e0] bg-white p-5">
-            <h2 className="mb-1 font-black">Skills</h2>
-            <p className="mb-3 text-xs text-[#879087]">Separate with commas.</p>
-            <textarea rows={3} value={profile.skills} onChange={(event) => update("skills", event.target.value)} className="mt-2 w-full resize-y rounded-lg border border-[#dfe5df] px-3 py-3 text-sm leading-6 outline-none focus:border-[#2f7958]" />
-          </section>
         </div>
         <aside className="h-fit rounded-xl border border-[#e1e6e0] bg-white p-5">
           <p className="text-sm font-black">Profile strength</p>
           <div className="mt-4 flex items-end justify-between"><span className="text-3xl font-black text-[#2f7958]">{strength}%</span><span className="text-xs text-[#929b94]">{strength >= 80 ? "Strong" : strength >= 50 ? "Good" : "Getting started"}</span></div>
           <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#edf0ec]"><div className="h-full rounded-full bg-[#2f7958]" style={{ width: `${strength}%` }} /></div>
           <ul className="mt-5 space-y-3 text-xs text-[#657268]">
-            {[["Personal details", Boolean(profile.name.trim() && profile.email.trim())], ["Professional summary", Boolean(profile.summary.trim())], ["Work experience", Boolean(profile.experience.trim())]].map(([label, done]) => <li key={label as string}>{done ? "✓" : "○"} {label as string}</li>)}
+            {[["Personal details", Boolean(profile.name.trim() && profile.email.trim())], ["Summary", Boolean(profile.summary.trim())], ["Experience", Boolean(profile.experience.trim())]].map(([label, done]) => <li key={label as string}>{done ? "✓" : "○"} {label as string}</li>)}
             {!hasNumbers && <li className="text-[#b27a30]">+ Add measurable outcomes (only if true)</li>}
             {!profile.projects.trim() && <li className="text-[#b27a30]">+ Add a featured project</li>}
           </ul>

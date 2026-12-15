@@ -105,9 +105,9 @@ After starting the app, verify the connection at `GET /api/database`.
 
 ## Resume templates
 
-Five single-column, ATS-friendly templates live in `lib/resume/templates.ts`: Minimal, Modern, Executive, Technical and Classic. Each renders the same `ResumeDocument` (see `lib/resume/types.ts`), so switching templates never loses content. All user text is HTML-escaped, output uses system fonts and no scripts, and the preview and PDF come from the same HTML.
+Fifteen distinct template designs live in `lib/resume/templates.ts`. Each renders the same `ResumeDocument` (see `lib/resume/types.ts`), so switching templates never loses content. Standard section labels are used where applicable (`Summary`, `Skills`, `Experience`, `Projects`, and `Education`), while each template keeps its own visual design. Choose ATS Plain when a simple layout is preferred for parsing. All user text is HTML-escaped, output uses no scripts, and the preview and PDF come from the same renderer.
 
 - Gallery: `/templates` (choosing a card selects that template in the editor).
-- Standalone samples: `resume-templates/*.html` (open in a browser and print to PDF). Their initials avatar is illustrative; the resume editor uses the uploaded profile photo and contact links.
+- Standalone samples: `resume-templates/*.html` (open in a browser and print to PDF; their designs are preserved and section labels match the app templates).
 - To add a template: add an entry to `templates` and `styles` in `lib/resume/templates.ts` and extend the `TemplateKey` type.
-- PDF margins: the editor sends `margin: "14mm"` to `/api/html-to-pdf`, which applies it to A4 documents.
+- PDF margins are selected by template and passed to `/api/html-to-pdf`.

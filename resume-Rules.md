@@ -109,16 +109,8 @@ Page size, text size, formatting, structure, content and ATS rules, plus how the
 - ☐ Reads well in black and white.
 - ☐ Someone else has proofread it.
 
-## 10. How the current CareerCraft templates compare
+## 10. CareerCraft template implementation
 
-The templates set sizes in pixels, and 13 px is about 9.75 pt, so some are slightly under the 10 pt body-text minimum.
+CareerCraft keeps distinct visual designs for its templates. Their standard resume section labels use ATS-recognized names such as `Summary`, `Skills`, `Experience`, `Projects`, and `Education`; personal content and each template's design remain unchanged. For the simplest parsing layout, select ATS Plain. Other designs may use visual treatments such as columns, photos, or skill graphics, which can be less compatible with some ATS platforms.
 
-| Template | Body size | Verdict |
-| --- | --- | --- |
-| Minimal | 13 px ≈ 9.75 pt | Slightly small |
-| Modern | 13 px ≈ 9.75 pt | Slightly small |
-| Executive | 13.5 px ≈ 10.1 pt | OK |
-| Technical | 12 px = 9 pt | Too small |
-| Classic | 13.5 px ≈ 10.1 pt | OK |
-
-Everything else (A4 page size, margins, single column, standard headings, selectable text, no icons) already follows the rules above. Suggested fix: raise the base sizes to 14–14.7 px (10.5–11 pt) in `lib/resume/templates.ts` and re-export the project.
+Keep all resume content truthful and tailor keywords to each application.

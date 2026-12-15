@@ -134,10 +134,10 @@ export function toPlainText(doc: ResumeDocument): string {
     doc.basics.headline,
     doc.basics.contact.join(" | "),
     ...(doc.summary ? ["\nSummary", doc.summary] : []),
+    ...(doc.skills.length ? ["\nSkills", doc.skills.join(", ")] : []),
     ...entries("Experience", doc.experience),
     ...entries("Projects", doc.projects),
     ...entries("Education", doc.education),
-    ...(doc.skills.length ? ["\nSkills", doc.skills.join(", ")] : []),
   ]
     .filter((line) => line !== undefined)
     .join("\n")

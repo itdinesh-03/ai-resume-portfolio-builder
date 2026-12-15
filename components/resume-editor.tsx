@@ -27,10 +27,10 @@ type Edits = Pick<Profile, "summary" | "experience" | "projects" | "education" |
 type AiField = "experience" | "projects";
 const editable: [keyof Edits, string, number][] = [
   ["summary", "Summary", 4],
+  ["skills", "Skills", 3],
   ["experience", "Experience", 8],
   ["projects", "Projects", 4],
   ["education", "Education", 4],
-  ["skills", "Skills", 3],
 ];
 
 const isAiField = (field: keyof Edits): field is AiField =>
@@ -48,9 +48,7 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
   const userId = useUserStorageId();
   const savedResume = resumeId ? resumes.find((resume) => resume.id === resumeId) : undefined;
   const [edits, setEdits] = useState<Partial<Edits>>({});
-  const [targetRoleOverride, setTargetRoleOverride] = useState<string>();
   const [selectedTemplate, setSelectedTemplate] = useState<TemplateKey | null>(null);
-  const [jobDescription, setJobDescription] = useState("");
   const [showAtsGuidance, setShowAtsGuidance] = useState(false);
   const [mobileWorkspaceView, setMobileWorkspaceView] = useState<"edit" | "preview">("edit");
   const [status, setStatus] = useState("");
@@ -65,7 +63,7 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
   };
 
   const template = selectedTemplate ?? savedResume?.template ?? storedTemplate;
-  const targetRole = targetRoleOverride ?? savedResume?.targetRole ?? "";
+  const targetRole = savedResume?.targetRole ?? "";
   const baseProfile = resumeId && savedResume ? savedResume.profile : profile;
   const content = useMemo(() => ({ ...baseProfile, ...edits }), [baseProfile, edits]);
   const doc = useMemo(
@@ -84,8 +82,7 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
         body: JSON.stringify({
           field,
           text: content[field],
-          targetRole,
-          jobDescription,
+          targetRole: targetRole || content.headline,
         }),
       });
       let payload: unknown;
@@ -311,15 +308,6 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
               </Link>
             </div>
           )}
-          <label className="mt-5 block text-xs font-black">
-            Target role
-            <input value={targetRole} onChange={(event) => setTargetRoleOverride(event.target.value)} placeholder={baseProfile.headline} className="mt-2 w-full rounded-lg border border-[#dce3dc] px-3 py-2.5 text-sm font-normal" />
-          </label>
-          <label className="mt-4 block text-xs font-black">
-            Job description
-            <textarea value={jobDescription} onChange={(event) => setJobDescription(event.target.value)} rows={6} placeholder="Paste a job description to see keyword coverage..." className="mt-2 w-full resize-none rounded-lg border border-[#dce3dc] px-3 py-3 text-sm font-normal leading-6" />
-          </label>
-          <p className="mt-2 text-[11px] leading-5 text-[#879087]">Keywords are suggestions only. Nothing is added to your resume unless you type it.</p>
           {editable.map(([key, label, rows]) => (
             <div key={key} className="mt-4">
               <div className="flex items-center justify-between gap-2 text-xs font-black">
@@ -380,7 +368,7 @@ export function ResumeEditor({ resumeId }: { resumeId?: string }) {
             </div>
           ))}
           <p className="mt-4 text-[11px] leading-5 text-[#879087]">
-            AI rewrite sends only the selected experience or project text, target role, and job description to the configured provider. Review suggestions before applying.
+            AI rewrite sends only the selected experience or project text and relevant role context to the configured provider. Review suggestions before applying.
           </p>
           {aiError && <p role="alert" className="mt-3 text-xs font-semibold text-red-700">{aiError}</p>}
           <p className="mt-4 text-[11px] leading-5 text-[#879087]">Edits here apply to this resume. Update your career profile to change the master copy.</p>

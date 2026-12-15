@@ -74,6 +74,68 @@ const hasWord = (haystack: string, word: string) =>
 const hasPhrase = (text: string, phrase: string) =>
   text.toLowerCase().includes(phrase.toLowerCase());
 
+const sectionHeadingPattern = (headings: string[]) => {
+  const flexibleHeading = (heading: string) =>
+    [...heading.toLowerCase()]
+      .map((character) => {
+        if (/[a-z0-9]/.test(character)) return `${character}\\s*`;
+        if (/\s/.test(character)) return "\\s+";
+        return escapeRegExp(character);
+      })
+      .join("");
+
+  return new RegExp(
+    `(^|[^a-z])(?:${headings.map(flexibleHeading).join("|")})(?=$|[^a-z])`,
+    "i",
+  );
+};
+
+const SECTION_HEADINGS = {
+  experience: sectionHeadingPattern([
+    "experience",
+    "work experience",
+    "professional experience",
+    "employment history",
+    "work history",
+  ]),
+  education: sectionHeadingPattern([
+    "education",
+    "academic background",
+    "qualifications",
+    "academic qualifications",
+  ]),
+  skills: sectionHeadingPattern([
+    "skills",
+    "technical skills",
+    "core competencies",
+    "key skills",
+    "skills & tools",
+  ]),
+  summary: sectionHeadingPattern([
+    "summary",
+    "professional summary",
+    "profile",
+    "objective",
+    "career objective",
+  ]),
+  projects: sectionHeadingPattern([
+    "projects",
+    "personal projects",
+    "academic projects",
+  ]),
+};
+
+export function detectResumeSections(text: string) {
+  const normalizedText = text.normalize("NFKC").replace(/[\u200b-\u200d\ufeff]/gi, "");
+  return {
+    experience: SECTION_HEADINGS.experience.test(normalizedText),
+    education: SECTION_HEADINGS.education.test(normalizedText),
+    skills: SECTION_HEADINGS.skills.test(normalizedText),
+    summary: SECTION_HEADINGS.summary.test(normalizedText),
+    projects: SECTION_HEADINGS.projects.test(normalizedText),
+  };
+}
+
 export function extractKeywords(text: string, limit = 40): string[] {
   const words = text.toLowerCase().match(/[a-z][a-z0-9+#.\-/]*[a-z0-9+#]|[a-z]/g) ?? [];
   const counts = new Map<string, number>();
@@ -162,11 +224,8 @@ export function analyzeResume(resumeText: string, jobText: string): AtsResult {
 
   // Section structure.
   const headingText = originalLines.join("\n");
-  const hasSection = (patterns: RegExp) => patterns.test(resumeText);
-  const experience = hasSection(/\b(?:experience|work experience|professional experience|employment history|work history)\b/i);
-  const education = hasSection(/\b(?:education|academic background|qualifications|academic qualifications)\b/i);
-  const skills = hasSection(/\b(?:skills|technical skills|core competencies|key skills|skills & tools)\b/i);
-  const summary = hasSection(/\b(?:summary|professional summary|profile|objective|career objective)\b/i);
+  const detectedSections = detectResumeSections(resumeText);
+  const { experience, education, skills, summary } = detectedSections;
   if (!experience) {
     breakdown.sections -= 5;
     addIssue("S1", "critical", "No standard Experience section was found.", "Use a clear 'Experience' or 'Work Experience' heading.");
