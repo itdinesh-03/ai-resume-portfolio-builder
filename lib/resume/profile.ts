@@ -102,10 +102,21 @@ export function parseEntries(text: string): ResumeEntry[] {
 }
 
 export function parseSkills(text: string): string[] {
-  return text
+  const normalizedText = text
+    .replace(/\r\n?/g, "\n")
+    .replace(/\n(?=\s*\()/g, " ");
+  const seen = new Set<string>();
+
+  return normalizedText
     .split(/[,\n;]/)
-    .map((item) => item.trim())
-    .filter(Boolean);
+    .map((item) => item.replace(/\s+/g, " ").trim())
+    .filter((item) => {
+      if (!item) return false;
+      const normalizedItem = item.toLowerCase();
+      if (seen.has(normalizedItem)) return false;
+      seen.add(normalizedItem);
+      return true;
+    });
 }
 
 export function toResumeDocument(profile: Profile, overrides?: Partial<Profile>): ResumeDocument {

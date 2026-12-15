@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState, type ChangeEvent } from "react";
-import { calculateProfileStrength, isValidProfilePhoto, parseEntries, PROFILE_KEY, type Profile } from "@/lib/resume/profile";
+import { calculateProfileStrength, isValidProfilePhoto, parseEntries, parseSkills, PROFILE_KEY, type Profile } from "@/lib/resume/profile";
 import { syncCareerProfile } from "@/lib/jobs/client";
 import { useStoredProfile, useUserStorageId, writeStorage } from "@/lib/resume/store";
 
@@ -164,6 +164,7 @@ export default function ProfilePage() {
 
   const strength = calculateProfileStrength(profile);
   const hasNumbers = /\d{2,}%|\d+\+|\$\d|\d+x\b/.test(profile.experience);
+  const skillCount = parseSkills(profile.skills).length;
 
   return (
     <main className="mx-auto max-w-5xl px-5 py-8 md:px-8">
@@ -254,8 +255,14 @@ export default function ProfilePage() {
           </section>
           <section className="rounded-xl border border-[#e1e6e0] bg-white p-5">
             <h2 className="mb-1 font-black">Skills</h2>
-            <p className="mb-3 text-xs text-[#879087]">Separate with commas.</p>
+            <p className="mb-3 text-xs text-[#879087]">Separate with commas or line breaks. Duplicate skills appear only once.</p>
             <textarea rows={3} value={profile.skills} onChange={(event) => update("skills", event.target.value)} className="mt-2 w-full resize-y rounded-lg border border-[#dfe5df] px-3 py-3 text-sm leading-6 outline-none focus:border-[#2f7958]" />
+            <p className="mt-2 text-xs text-[#68746d]">{skillCount} unique skills detected.</p>
+            {skillCount > 25 && (
+              <p className="mt-2 text-xs leading-5 text-amber-800">
+                ATS guidance recommends prioritizing 8–25 skills relevant to each role. All entered skills remain saved; consider focusing each resume on the most relevant ones.
+              </p>
+            )}
           </section>
           {entrySections.map(({ key, label, addLabel, titlePlaceholder, detailsLabel }) => {
             const entries = entryDraft[key] ?? toEditableEntries(profile[key]);
