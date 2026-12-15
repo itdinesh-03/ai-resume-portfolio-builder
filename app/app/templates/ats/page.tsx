@@ -141,11 +141,11 @@ export default function AtsPage() {
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 items-start gap-3">
           <Image
-            src="/ats-checker-logo.png"
+            src="/ats-checker-logo.svg"
             alt="ATS Checker"
-            width={1200}
-            height={670}
-            className="h-14 w-auto shrink-0"
+            width={64}
+            height={64}
+            className="size-12 shrink-0"
           />
           <div className="min-w-0">
             <h1 className="text-xl font-black tracking-tight text-[#17243a] md:text-2xl">ATS Resume Checker</h1>
