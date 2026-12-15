@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createPortal } from "react-dom";
@@ -12,10 +13,16 @@ const navItems = [
   { label: "My profile", href: "/app/profile", icon: "◎" },
   { label: "Templates", href: "/app/templates", icon: "▤" },
   { label: "Resumes", href: "/app/resumes", icon: "▤" },
-  { label: "ATS checker", href: "/app/templates/ats", icon: "✓" },
+  { label: "ATS checker", href: "/app/templates/ats", icon: "/ats-checker-logo.svg" },
   { label: "Job finder", href: "/app/jobs", icon: "⌕" },
   { label: "Portfolio", href: "/app/portfolio", icon: "◫" },
 ];
+
+function NavIcon({ icon }: { icon: string }) {
+  return icon.startsWith("/")
+    ? <Image src={icon} alt="" width={24} height={24} className="size-5" aria-hidden="true" />
+    : <>{icon}</>;
+}
 
 function getActiveItem(pathname: string) {
   return [...navItems]
@@ -48,7 +55,7 @@ export function WorkspaceSidebarNav() {
                 : "text-[#66736b] hover:bg-[#edf4ef] hover:text-[#215c43]"
             }`}
           >
-            <span className="w-5 text-center text-base">{icon}</span>{label}
+            <span className="grid w-5 place-items-center text-center text-base"><NavIcon icon={icon} /></span>{label}
           </Link>
         );
       })}
@@ -135,7 +142,7 @@ export function WorkspaceMobileNavigation({
                       isActive ? "bg-[#edf4ef] text-[#215c43]" : "text-[#66736b] hover:bg-[#edf4ef] hover:text-[#215c43]"
                     }`}
                   >
-                    <span className="w-5 text-center text-base">{icon}</span>
+                    <span className="grid w-5 place-items-center text-center text-base"><NavIcon icon={icon} /></span>
                     {label}
                   </Link>
                 );
