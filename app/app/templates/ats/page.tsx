@@ -143,9 +143,9 @@ export default function AtsPage() {
           <Image
             src="/ats-checker-logo.png"
             alt="ATS Checker"
-            width={176}
-            height={133}
-            className="h-12 w-auto shrink-0"
+            width={1200}
+            height={670}
+            className="h-14 w-auto shrink-0"
           />
           <div className="min-w-0">
             <h1 className="text-xl font-black tracking-tight text-[#17243a] md:text-2xl">ATS Resume Checker</h1>
