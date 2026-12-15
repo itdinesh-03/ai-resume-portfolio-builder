@@ -1,7 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#215c43"/>
-  <path d="M32 10l18 7v12c0 13-7.5 21.5-18 25-10.5-3.5-18-12-18-25V17l18-7z" fill="#edf4ef"/>
-  <path d="M32 15l13 5v9.5c0 9.8-5.3 16.2-13 19.3-7.7-3.1-13-9.5-13-19.3V20l13-5z" fill="#2f7958"/>
-  <path d="M23 32l6 6 13-14" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M23 47h18" fill="none" stroke="#bcd3c5" stroke-width="3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="shield" x1="31" y1="27" x2="89" y2="93" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2FDD88"/>
+      <stop offset="1" stop-color="#215C43"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="62" y1="20" x2="94" y2="78" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#B8C9D3"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="31" y1="103" x2="91" y2="103" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#215C43"/>
+      <stop offset=".65" stop-color="#55D49A"/>
+      <stop offset="1" stop-color="#DCEFE5"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="60" cy="65" rx="49" ry="24" stroke="#88DDB6" stroke-width="2" opacity=".7"/>
+  <ellipse cx="60" cy="65" rx="43" ry="20" stroke="#B5E8D1" stroke-width="1.5" opacity=".9"/>
+  <ellipse cx="60" cy="65" rx="36" ry="16" stroke="#63C99A" stroke-width="1.5" opacity=".75"/>
+
+  <path d="M58 22H76L94 40V82H58V22Z" fill="url(#paper)" stroke="#D7E2E7" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M76 22V40H94" fill="#75D8A5" stroke="#D7E2E7" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M76 22V40H94" fill="#63C99A" opacity=".65"/>
+  <path d="M67 31H85" stroke="#AFC0CA" stroke-width="3" stroke-linecap="round"/>
+  <path d="M67 41H87" stroke="#C1CDD4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M67 51H84" stroke="#C1CDD4" stroke-width="3" stroke-linecap="round"/>
+
+  <path d="M60 27L91 40V60C91 79 79 94 60 102C41 94 29 79 29 60V40L60 27Z" fill="#EDF8F2" stroke="#C2DDD1" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 34L84 44V60C84 75 75 87 60 94C45 87 36 75 36 60V44L60 34Z" fill="url(#shield)" stroke="#215C43" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M60 34V94C75 87 84 75 84 60V44L60 34Z" fill="#1B7050" opacity=".22"/>
+  <path d="M43 64L54 75L78 48" stroke="#FFFFFF" stroke-width="10" stroke-linecap="square" stroke-linejoin="round"/>
+
+  <path d="M23 76H15M23 84H10M27 92H18" stroke="#79D2AA" stroke-width="3" stroke-linecap="round"/>
+  <path d="M97 72H105M101 80H110M94 88H103" stroke="#A3DFC2" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="20" cy="63" r="2.5" fill="#A8DFC5"/>
+  <circle cx="99" cy="55" r="2.5" fill="#58B78B"/>
+  <circle cx="106" cy="67" r="2" fill="#88DDB6"/>
+
+  <rect x="30" y="106" width="62" height="8" rx="4" fill="url(#bar)" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="71" cy="110" r="5" fill="#215C43" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="71" cy="110" r="2" fill="#A4E1C4"/>
 </svg>

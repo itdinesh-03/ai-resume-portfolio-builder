@@ -143,8 +143,8 @@ export default function AtsPage() {
           <Image
             src="/ats-checker-logo.svg"
             alt="ATS Checker"
-            width={64}
-            height={64}
+            width={120}
+            height={120}
             className="size-12 shrink-0"
           />
           <div className="min-w-0">
