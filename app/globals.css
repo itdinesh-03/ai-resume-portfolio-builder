@@ -143,6 +143,10 @@ button {
   color: #b6f0c4;
 }
 
+[data-theme="dark"] body .workspace-nav-icon:not(.workspace-nav-icon-ats) {
+  filter: brightness(0) saturate(100%) invert(86%) sepia(8%) saturate(390%) hue-rotate(92deg) brightness(91%) contrast(88%);
+}
+
 [data-theme="dark"] body input,
 [data-theme="dark"] body textarea,
 [data-theme="dark"] body select {

@@ -20,7 +20,16 @@ const navItems = [
 
 function NavIcon({ icon }: { icon: string }) {
   return icon.startsWith("/")
-    ? <Image src={icon} alt="" width={24} height={24} className="size-5" aria-hidden="true" />
+    ? (
+      <Image
+        src={icon}
+        alt=""
+        width={24}
+        height={24}
+        className={`workspace-nav-icon size-5 ${icon === "/ats-checker-logo.svg" ? "workspace-nav-icon-ats" : ""}`}
+        aria-hidden="true"
+      />
+    )
     : <>{icon}</>;
 }
 
