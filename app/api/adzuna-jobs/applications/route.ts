@@ -1,6 +1,6 @@
 import { getCurrentSession } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { normalizeJobListing, type JobStatus } from "@/lib/jobs/types";
+import { normalizeJobListing, type JobStatus } from "@/lib/adzuna-jobs/types";
 
 const statuses: JobStatus[] = [
   "interested", "saved", "applied", "interview", "shortlisted", "rejected", "offer_received",

@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 import { getCurrentSession } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { matchJob } from "@/lib/jobs/matching";
-import { JobProviderError, jobSearchProviders } from "@/lib/jobs/providers";
-import { normalizeCareerProfile, type JobFilters, type WorkMode } from "@/lib/jobs/types";
+import { matchJob } from "@/lib/adzuna-jobs/matching";
+import { JobProviderError, jobSearchProviders } from "@/lib/adzuna-jobs/providers";
+import { normalizeCareerProfile, type JobFilters, type WorkMode } from "@/lib/adzuna-jobs/types";
 
 const MAX_BODY_BYTES = 12_000;
 const MAX_POST_AGE_DAYS = 15;

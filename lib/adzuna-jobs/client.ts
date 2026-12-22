@@ -2,7 +2,7 @@ import type { Profile } from "@/lib/resume/profile";
 
 export async function syncCareerProfile(profile: Profile): Promise<{ synced: true } | { synced: false; error: string }> {
   try {
-    const response = await fetch("/api/jobs/profile", {
+    const response = await fetch("/api/adzuna-jobs/profile", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

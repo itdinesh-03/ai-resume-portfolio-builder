@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState, type ChangeEvent } from "react";
 import { calculateProfileStrength, isValidProfilePhoto, parseEntries, parseSkills, PROFILE_KEY, type Profile } from "@/lib/resume/profile";
-import { syncCareerProfile } from "@/lib/jobs/client";
+import { syncCareerProfile } from "@/lib/adzuna-jobs/client";
 import { useStoredProfile, useUserStorageId, writeStorage } from "@/lib/resume/store";
 
 type EntryKey = "experience" | "projects" | "education";

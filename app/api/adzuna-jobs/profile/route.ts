@@ -4,7 +4,7 @@ import {
   careerProfileFromResume,
   normalizeCareerProfile,
   type CareerProfile,
-} from "@/lib/jobs/types";
+} from "@/lib/adzuna-jobs/types";
 
 const MAX_BODY_BYTES = 100_000;
 

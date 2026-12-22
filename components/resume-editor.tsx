@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { AtsRulesDialog } from "@/components/ats-rules-dialog";
 import { TemplatePreview } from "@/components/template-preview";
-import { syncCareerProfile } from "@/lib/jobs/client";
+import { syncCareerProfile } from "@/lib/adzuna-jobs/client";
 import { FREE_RESUME_LIMIT } from "@/lib/resume/limits";
 import { fitResumeHtmlForPdf } from "@/lib/resume/pdf-export";
 import { fileSlug, parseEntries, parseSkills, toResumeDocument, type Profile } from "@/lib/resume/profile";

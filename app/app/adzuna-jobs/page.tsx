@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useStoredProfile, useStoredResumes } from "@/lib/resume/store";
 import { toPlainText, toResumeDocument } from "@/lib/resume/profile";
-import { careerProfileFromResume, normalizeCareerProfile, parseListField } from "@/lib/jobs/types";
-import type { CareerProfile, JobStatus, MatchedJob, WorkMode } from "@/lib/jobs/types";
+import { careerProfileFromResume, normalizeCareerProfile, parseListField } from "@/lib/adzuna-jobs/types";
+import type { CareerProfile, JobStatus, MatchedJob, WorkMode } from "@/lib/adzuna-jobs/types";
 
 type Application = {
   job_id: string;
@@ -138,8 +138,8 @@ export default function JobsPage() {
     if (profileReady) return;
     let active = true;
     void Promise.all([
-      requestJson("/api/jobs/profile"),
-      requestJson("/api/jobs/applications"),
+      requestJson("/api/adzuna-jobs/profile"),
+      requestJson("/api/adzuna-jobs/applications"),
     ]).then(([profilePayload, applicationPayload]) => {
       if (!active) return;
       if (isRecord(profilePayload) && profilePayload.profile) {
@@ -188,7 +188,7 @@ export default function JobsPage() {
     setError("");
     setProfileMessage("");
     try {
-      const payload = await requestJson("/api/jobs/analyze", {
+      const payload = await requestJson("/api/adzuna-jobs/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ resumeText: analysisText }),
@@ -209,7 +209,7 @@ export default function JobsPage() {
     setError("");
     setProfileMessage("");
     try {
-      const payload = await requestJson("/api/jobs/profile", {
+      const payload = await requestJson("/api/adzuna-jobs/profile", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ profile: normalizeCareerProfile(profile) }),
@@ -242,7 +242,7 @@ export default function JobsPage() {
       setHasSearched(false);
     }
     try {
-      const payload = await requestJson("/api/jobs/search", {
+      const payload = await requestJson("/api/adzuna-jobs/search", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -273,7 +273,7 @@ export default function JobsPage() {
   const trackJob = async (job: MatchedJob) => {
     setError("");
     try {
-      const payload = await requestJson("/api/jobs/applications", {
+      const payload = await requestJson("/api/adzuna-jobs/applications", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ job, status: "saved" }),
@@ -301,7 +301,7 @@ export default function JobsPage() {
   ) => {
     setError("");
     try {
-      const payload = await requestJson("/api/jobs/applications", {
+      const payload = await requestJson("/api/adzuna-jobs/applications", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ jobId: application.job_id, ...change }),
@@ -327,7 +327,7 @@ export default function JobsPage() {
   const removeApplication = async (application: Application) => {
     setError("");
     try {
-      await requestJson("/api/jobs/applications", {
+      await requestJson("/api/adzuna-jobs/applications", {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ jobId: application.job_id }),

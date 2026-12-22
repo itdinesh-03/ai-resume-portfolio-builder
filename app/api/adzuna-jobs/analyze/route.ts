@@ -1,6 +1,6 @@
 import { getCurrentSession } from "@/lib/auth";
 import { AiProviderError, generateCareerProfile } from "@/lib/ai/provider";
-import { normalizeCareerProfile } from "@/lib/jobs/types";
+import { normalizeCareerProfile } from "@/lib/adzuna-jobs/types";
 
 export const maxDuration = 60;
 const MAX_TEXT_LENGTH = 24_000;
