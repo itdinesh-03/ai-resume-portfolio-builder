@@ -1,557 +1,547 @@
-"use client";
+type IconName =
+  | "briefcase"
+  | "location"
+  | "chevron"
+  | "calendar"
+  | "building"
+  | "clock"
+  | "search"
+  | "filter"
+  | "remote"
+  | "bookmark";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { useStoredProfile, useStoredResumes } from "@/lib/resume/store";
-import { toPlainText, toResumeDocument } from "@/lib/resume/profile";
-import { careerProfileFromResume, normalizeCareerProfile, parseListField } from "@/lib/jobs/types";
-import type { CareerProfile, JobStatus, MatchedJob, WorkMode } from "@/lib/jobs/types";
+function Icon({
+  name,
+  className = "size-4",
+}: {
+  name: IconName;
+  className?: string;
+}) {
+  const shared = {
+    "aria-hidden": true as const,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.8,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    className,
+  };
 
-type Application = {
-  job_id: string;
-  job: MatchedJob;
-  status: JobStatus;
-  notes: string;
-  applied_at: string | null;
-};
+  switch (name) {
+    case "briefcase":
+      return (
+        <svg {...shared}>
+          <rect x="3" y="7" width="18" height="14" rx="2" />
+          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2" />
+        </svg>
+      );
+    case "location":
+      return (
+        <svg {...shared}>
+          <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="2.5" />
+        </svg>
+      );
+    case "chevron":
+      return (
+        <svg {...shared}>
+          <path d="m7 10 5 5 5-5" />
+        </svg>
+      );
+    case "calendar":
+      return (
+        <svg {...shared}>
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M16 3v4M8 3v4M3 10h18" />
+        </svg>
+      );
+    case "building":
+      return (
+        <svg {...shared}>
+          <path d="M4 21V5l8-3v19M12 9h8v12M2 21h20M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2" />
+        </svg>
+      );
+    case "clock":
+      return (
+        <svg {...shared}>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </svg>
+      );
+    case "search":
+      return (
+        <svg {...shared}>
+          <circle cx="10.8" cy="10.8" r="6.8" />
+          <path d="m16 16 5 5" />
+        </svg>
+      );
+    case "filter":
+      return (
+        <svg {...shared}>
+          <path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5L4 5Z" />
+        </svg>
+      );
+    case "remote":
+      return (
+        <svg {...shared}>
+          <rect x="3" y="4" width="18" height="13" rx="2" />
+          <path d="M8 21h8M12 17v4" />
+        </svg>
+      );
+    case "bookmark":
+      return (
+        <svg {...shared}>
+          <path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z" />
+        </svg>
+      );
+  }
+}
 
-type SearchFilters = {
-  title: string;
-  skills: string;
-  experienceLevel: string;
-  minSalary: string;
-  maxSalary: string;
-  location: string;
-  workMode: WorkMode;
-  employmentType: string;
-  company: string;
-  source: string;
-};
-
-const initialFilters: SearchFilters = {
-  title: "",
-  skills: "",
-  experienceLevel: "",
-  minSalary: "",
-  maxSalary: "",
-  location: "",
-  workMode: "any",
-  employmentType: "",
-  company: "",
-  source: "adzuna",
-};
-
-const statusLabels: Record<JobStatus, string> = {
-  interested: "Interested",
-  saved: "Saved",
-  applied: "Applied",
-  interview: "Interview",
-  shortlisted: "Shortlisted",
-  rejected: "Rejected",
-  offer_received: "Offer received",
-};
-
-type CareerListField =
-  | "preferredRoles" | "skills" | "softSkills" | "jobTitles" | "previousPositions"
-  | "education" | "projects" | "certifications" | "employmentTypes";
-
-const listFields: { key: CareerListField; label: string }[] = [
-  { key: "preferredRoles", label: "Preferred job titles" },
-  { key: "skills", label: "Technical and professional skills" },
-  { key: "softSkills", label: "Soft skills" },
-  { key: "jobTitles", label: "Job titles" },
-  { key: "previousPositions", label: "Previous positions" },
-  { key: "education", label: "Education and qualifications" },
-  { key: "projects", label: "Projects and achievements" },
-  { key: "certifications", label: "Certifications" },
-  { key: "employmentTypes", label: "Employment types" },
+const jobs = [
+  {
+    company: "TechNova Technologies",
+    mark: "TN",
+    markStyle: "text-[#215c43]",
+    title: "Senior Full-Stack Developer",
+    location: "Ahmedabad, Gujarat",
+    experience: "5+ years",
+    salary: "₹18L – ₹30L per annum",
+    posted: "Posted 1 day ago",
+    skills: ["Node.js", "React", "TypeScript", "AWS", "Next.js"],
+  },
+  {
+    company: "CloudBridge Solutions",
+    mark: "cloud",
+    markStyle: "text-[#2f7958]",
+    title: "Node.js Developer",
+    location: "Ahmedabad, Gujarat",
+    experience: "3–6 years",
+    salary: "₹12L – ₹20L per annum",
+    posted: "Posted 2 days ago",
+    skills: ["Node.js", "Express.js", "React", "MongoDB", "AWS"],
+  },
+  {
+    company: "DevOrbit Systems",
+    mark: "orbit",
+    markStyle: "text-[#215c43]",
+    title: "React & Python Engineer",
+    location: "Ahmedabad, Gujarat",
+    experience: "3–7 years",
+    salary: "₹15L – ₹25L per annum",
+    posted: "Posted 3 days ago",
+    skills: ["React", "Python", "Django", "FastAPI", "PostgreSQL"],
+  },
 ];
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
+const selectClass =
+  "h-9 w-full appearance-none rounded-lg border border-[#dfe5df] bg-white px-3 pr-9 text-xs font-medium text-[#17211b] outline-none focus:border-[#2f7958] focus:ring-2 focus:ring-[#2f7958]/15";
 
-async function requestJson(url: string, init?: RequestInit): Promise<unknown> {
-  const response = await fetch(url, init);
-  let payload: unknown;
-  try {
-    payload = await response.json();
-  } catch {
-    throw new Error("The service returned an invalid response.");
-  }
-  if (!response.ok) {
-    throw new Error(
-      isRecord(payload) && typeof payload.error === "string"
-        ? payload.error
-        : `Request failed (${response.status}).`,
-    );
-  }
-  return payload;
-}
-
-function TextList({ label, value, onChange, rows = 2 }: {
+function SelectField({
+  label,
+  icon,
+  value,
+  options,
+}: {
   label: string;
+  icon: IconName;
   value: string;
-  onChange: (value: string) => void;
-  rows?: number;
+  options: string[];
 }) {
   return (
-    <label className="block text-xs font-bold text-[#68746d]">
-      {label}
-      <textarea
-        rows={rows}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        placeholder="Separate items with commas or new lines"
-        className="mt-2 w-full resize-y rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal outline-none focus:border-[#2f7958]"
-      />
+    <label className="block min-w-0">
+      <span className="mb-1 block text-[10px] font-bold text-[#425148]">
+        {label}
+      </span>
+      <span className="relative flex items-center">
+        <Icon
+          name={icon}
+          className="pointer-events-none absolute left-2.5 size-4 text-[#2f7958]"
+        />
+        <select
+          className={`${selectClass} pl-8`}
+          defaultValue={value}
+          aria-label={label}
+        >
+          {options.map((option) => (
+            <option key={option}>{option}</option>
+          ))}
+        </select>
+        <Icon
+          name="chevron"
+          className="pointer-events-none absolute right-2.5 size-4 text-[#526258]"
+        />
+      </span>
     </label>
   );
 }
 
-export default function JobsPage() {
-  const localProfile = useStoredProfile();
-  const { resumes } = useStoredResumes();
-  const [profile, setProfile] = useState<CareerProfile>(() => careerProfileFromResume(localProfile));
-  const [profileReady, setProfileReady] = useState(false);
-  const [hasSavedProfile, setHasSavedProfile] = useState(false);
-  const [profileBusy, setProfileBusy] = useState(false);
-  const [selectedResumeId, setSelectedResumeId] = useState("");
-  const [profileMessage, setProfileMessage] = useState("");
-  const [error, setError] = useState("");
-  const [filters, setFilters] = useState(initialFilters);
-  const [jobs, setJobs] = useState<MatchedJob[]>([]);
-  const [hasSearched, setHasSearched] = useState(false);
-  const [page, setPage] = useState(1);
-  const [hasMore, setHasMore] = useState(false);
-  const [searchBusy, setSearchBusy] = useState(false);
-  const [applications, setApplications] = useState<Application[]>([]);
-  const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
-
-  const analysisText = useMemo(() => {
-    const selected = resumes.find((resume) => resume.id === selectedResumeId);
-    const source = selected?.profile ?? localProfile;
-    const role = selected?.targetRole?.trim();
-    return toPlainText(toResumeDocument(source, role ? { headline: role } : undefined));
-  }, [localProfile, resumes, selectedResumeId]);
-
-  useEffect(() => {
-    if (profileReady) return;
-    let active = true;
-    void Promise.all([
-      requestJson("/api/jobs/profile"),
-      requestJson("/api/jobs/applications"),
-    ]).then(([profilePayload, applicationPayload]) => {
-      if (!active) return;
-      if (isRecord(profilePayload) && profilePayload.profile) {
-        const savedProfile = normalizeCareerProfile(profilePayload.profile);
-        setProfile(savedProfile);
-        setFilters((current) => ({
-          ...current,
-          title: current.title || savedProfile.preferredRoles[0] || savedProfile.jobTitles[0] || savedProfile.headline,
-          location: current.location || savedProfile.location,
-          workMode: current.workMode === "any" ? savedProfile.workMode : current.workMode,
-          employmentType: current.employmentType || savedProfile.employmentTypes[0] || "",
-        }));
-        setHasSavedProfile(true);
-      } else {
-        setProfile(careerProfileFromResume(localProfile));
-      }
-      if (isRecord(applicationPayload) && Array.isArray(applicationPayload.applications)) {
-        setApplications(applicationPayload.applications.filter(isRecord).map((item) => ({
-          job_id: String(item.job_id),
-          job: item.job as MatchedJob,
-          status: item.status as JobStatus,
-          notes: typeof item.notes === "string" ? item.notes : "",
-          applied_at: typeof item.applied_at === "string" ? item.applied_at : null,
-        })));
-      }
-      setProfileReady(true);
-    }).catch((loadError: unknown) => {
-      if (!active) return;
-      setProfileReady(true);
-      setProfile(careerProfileFromResume(localProfile));
-      setHasSavedProfile(false);
-      setError(loadError instanceof Error ? loadError.message : "Could not load job finder data.");
-    });
-    return () => { active = false; };
-  }, [localProfile, profileReady]);
-
-  const updateProfileField = <Key extends keyof CareerProfile>(key: Key, value: CareerProfile[Key]) => {
-    setProfile((current) => ({ ...current, [key]: value }));
-  };
-  const updateList = (key: keyof CareerProfile, value: string) => {
-    setProfile((current) => ({ ...current, [key]: parseListField(value) }));
-  };
-
-  const analyzeProfile = async () => {
-    setProfileBusy(true);
-    setError("");
-    setProfileMessage("");
-    try {
-      const payload = await requestJson("/api/jobs/analyze", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ resumeText: analysisText }),
-      });
-      if (!isRecord(payload) || !payload.profile) throw new Error("The analyzer returned an invalid profile.");
-      setProfile(normalizeCareerProfile(payload.profile));
-      setProfileMessage("Analysis ready. Review the extracted information, then save it.");
-    } catch (analysisError) {
-      setError(analysisError instanceof Error ? analysisError.message : "Could not analyze this resume.");
-    } finally {
-      setProfileBusy(false);
-    }
-  };
-
-  const saveProfile = async (event: FormEvent) => {
-    event.preventDefault();
-    setProfileBusy(true);
-    setError("");
-    setProfileMessage("");
-    try {
-      const payload = await requestJson("/api/jobs/profile", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ profile: normalizeCareerProfile(profile) }),
-      });
-      if (isRecord(payload) && payload.profile) setProfile(normalizeCareerProfile(payload.profile));
-      if (isRecord(payload) && payload.profile) {
-        const savedProfile = normalizeCareerProfile(payload.profile);
-        setFilters((current) => ({
-          ...current,
-          title: current.title || savedProfile.preferredRoles[0] || savedProfile.jobTitles[0] || savedProfile.headline,
-          location: current.location || savedProfile.location,
-          workMode: current.workMode === "any" ? savedProfile.workMode : current.workMode,
-          employmentType: current.employmentType || savedProfile.employmentTypes[0] || "",
-        }));
-      }
-      setHasSavedProfile(true);
-      setProfileMessage("Career matching profile saved.");
-    } catch (saveError) {
-      setError(saveError instanceof Error ? saveError.message : "Could not save your career profile.");
-    } finally {
-      setProfileBusy(false);
-    }
-  };
-
-  const searchJobs = async (nextPage = 1) => {
-    setSearchBusy(true);
-    setError("");
-    if (nextPage === 1) {
-      setJobs([]);
-      setHasSearched(false);
-    }
-    try {
-      const payload = await requestJson("/api/jobs/search", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          page: nextPage,
-          filters: {
-            ...filters,
-            skills: parseListField(filters.skills),
-            minSalary: filters.minSalary || null,
-            maxSalary: filters.maxSalary || null,
-            postedWithin: 15,
-          },
-        }),
-      });
-      if (!isRecord(payload) || !Array.isArray(payload.jobs)) {
-        throw new Error("Job search returned an invalid response.");
-      }
-      setJobs(payload.jobs as MatchedJob[]);
-      setHasSearched(true);
-      setPage(typeof payload.page === "number" ? payload.page : nextPage);
-      setHasMore(payload.hasMore === true);
-    } catch (searchError) {
-      setError(searchError instanceof Error ? searchError.message : "Could not search jobs.");
-    } finally {
-      setSearchBusy(false);
-    }
-  };
-
-  const trackJob = async (job: MatchedJob) => {
-    setError("");
-    try {
-      const payload = await requestJson("/api/jobs/applications", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ job, status: "saved" }),
-      });
-      if (!isRecord(payload) || !isRecord(payload.application)) {
-        throw new Error("The application tracker returned an invalid response.");
-      }
-      const row = payload.application;
-      const application: Application = {
-        job_id: String(row.job_id),
-        job: row.job as MatchedJob,
-        status: row.status as JobStatus,
-        notes: typeof row.notes === "string" ? row.notes : "",
-        applied_at: typeof row.applied_at === "string" ? row.applied_at : null,
-      };
-      setApplications((current) => [application, ...current.filter((item) => item.job_id !== application.job_id)]);
-    } catch (trackError) {
-      setError(trackError instanceof Error ? trackError.message : "Could not save this job.");
-    }
-  };
-
-  const updateApplication = async (
-    application: Application,
-    change: { status?: JobStatus; notes?: string },
-  ) => {
-    setError("");
-    try {
-      const payload = await requestJson("/api/jobs/applications", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ jobId: application.job_id, ...change }),
-      });
-      if (!isRecord(payload) || !isRecord(payload.application)) {
-        throw new Error("The application tracker returned an invalid response.");
-      }
-      const row = payload.application;
-      const updated: Application = {
-        job_id: String(row.job_id),
-        job: row.job as MatchedJob,
-        status: row.status as JobStatus,
-        notes: typeof row.notes === "string" ? row.notes : "",
-        applied_at: typeof row.applied_at === "string" ? row.applied_at : null,
-      };
-      setApplications((current) => current.map((item) => item.job_id === updated.job_id ? updated : item));
-      setNoteDrafts((current) => ({ ...current, [updated.job_id]: updated.notes }));
-    } catch (updateError) {
-      setError(updateError instanceof Error ? updateError.message : "Could not update this application.");
-    }
-  };
-
-  const removeApplication = async (application: Application) => {
-    setError("");
-    try {
-      await requestJson("/api/jobs/applications", {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ jobId: application.job_id }),
-      });
-      setApplications((current) => current.filter((item) => item.job_id !== application.job_id));
-    } catch (removeError) {
-      setError(removeError instanceof Error ? removeError.message : "Could not remove this job.");
-    }
-  };
-
-  const profileHasQuery = profile.preferredRoles.length > 0 || profile.skills.length > 0 || Boolean(profile.headline);
-
+function FilterChoice({
+  label,
+  type = "checkbox",
+  checked = false,
+}: {
+  label: string;
+  type?: "checkbox" | "radio";
+  checked?: boolean;
+}) {
   return (
-    <main className="mx-auto max-w-7xl px-5 py-8 md:px-8">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[.14em] text-[#8a968e]">Career tools</p>
-        <h1 className="mt-1 text-3xl font-black">Job finder</h1>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-[#68746d]">
-          Analyze your resume, review your matching profile, then discover and track relevant openings.
-          AI extraction is a starting point; verify details before saving or applying.
-        </p>
-      </div>
+    <label className="flex cursor-pointer items-center gap-1.5 text-[10px] leading-4 text-[#68746d]">
+      <input
+        type={type}
+        name={type === "radio" ? "posted" : undefined}
+        defaultChecked={checked}
+        className="size-3 accent-[#2f7958]"
+      />
+      {label}
+    </label>
+  );
+}
 
-      {error && <p role="alert" className="mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</p>}
+function CompanyMark({ mark, className }: { mark: string; className: string }) {
+  if (mark === "cloud") {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 48 40"
+        className={`h-9 w-11 ${className}`}
+        fill="currentColor"
+      >
+        <path d="M13 33h22a9 9 0 0 0 1-18 13 13 0 0 0-24-2A10 10 0 0 0 13 33Z" />
+        <path d="m22 17-5 9h6l-2 7 10-12h-7l3-4Z" fill="white" />
+      </svg>
+    );
+  }
+  if (mark === "orbit") {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 52 36"
+        className={`h-9 w-12 ${className}`}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="4"
+      >
+        <path d="M26 18C14 1 3 7 3 18s11 17 23 0 23-17 23 0-11 17-23 0Z" />
+      </svg>
+    );
+  }
+  return (
+    <span
+      aria-hidden="true"
+      className={`text-[29px] font-black leading-none tracking-[-.12em] ${className}`}
+    >
+      {mark}
+    </span>
+  );
+}
 
-      <section className="mt-7 rounded-xl border border-[#e1e6e0] bg-white p-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h2 className="text-lg font-black">Career matching profile</h2>
-            <p className="mt-1 max-w-2xl text-xs leading-5 text-[#77837b]">AI extracts experience from your existing profile or a saved resume. Edit and confirm everything before saving.</p>
+export default function JobsPage() {
+  return (
+    <main className="mx-auto max-w-[1240px] px-3 py-5 sm:px-5 lg:px-7">
+      <section className="relative overflow-hidden rounded-2xl bg-[#f7faf8] px-4 py-5 sm:px-7">
+        <div className="flex items-center gap-4">
+          <div className="grid size-14 shrink-0 place-items-center rounded-full bg-[#dbe9df] text-[#215c43] sm:size-16">
+            <Icon name="briefcase" className="size-8" />
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <label className="text-xs font-semibold text-[#68746d]">
-              Resume
-              <select
-                value={selectedResumeId}
-                onChange={(event) => setSelectedResumeId(event.target.value)}
-                className="ml-2 rounded-lg border border-[#dfe5df] px-2 py-2 text-xs"
-              >
-                <option value="">Master career profile</option>
-                {resumes.map((resume) => <option key={resume.id} value={resume.id}>{resume.title}</option>)}
-              </select>
-            </label>
-            <button type="button" onClick={analyzeProfile} disabled={profileBusy || !analysisText.trim()} className="rounded-lg border border-[#dce3dc] px-3 py-2 text-xs font-bold text-[#215c43] disabled:opacity-50">
-              {profileBusy ? "Working..." : "Analyze resume"}
-            </button>
+          <div className="min-w-0">
+            <h1 className="text-xl font-extrabold leading-tight tracking-tight text-[#17211b] sm:text-3xl">
+              Find Jobs that match your skills
+            </h1>
+            <p className="mt-1 text-xs text-[#526258] sm:text-base">
+              Discover opportunities directly from company career pages.
+            </p>
+          </div>
+          <div
+            className="ml-auto hidden shrink-0 pr-2 sm:block"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 168 88"
+              className="h-[78px] w-40 text-[#215c43]"
+              fill="none"
+            >
+              <path d="M12 83h145" stroke="#9db5a3" strokeWidth="2" />
+              <path
+                d="m20 83 10-32a14 14 0 0 1 25 0l11 32M107 83l9-44a17 17 0 0 1 32 1l10 43"
+                fill="#dbe9df"
+              />
+              <rect
+                x="51"
+                y="5"
+                width="94"
+                height="69"
+                rx="5"
+                fill="white"
+                stroke="currentColor"
+                strokeWidth="5"
+                transform="rotate(2 51 5)"
+              />
+              <rect
+                x="63"
+                y="16"
+                width="39"
+                height="15"
+                rx="4"
+                fill="#2f7958"
+              />
+              <path
+                d="M70 24h25M66 39h55M66 48h46M66 57h43"
+                stroke="#dfe8e0"
+                strokeWidth="5"
+                strokeLinecap="round"
+              />
+              <circle
+                cx="132"
+                cy="50"
+                r="14"
+                fill="white"
+                stroke="#2f7958"
+                strokeWidth="4"
+              />
+              <path
+                d="m142 61 9 10"
+                stroke="#2f7958"
+                strokeWidth="5"
+                strokeLinecap="round"
+              />
+            </svg>
           </div>
         </div>
 
-        {!profileReady ? <p className="mt-5 text-sm text-[#68746d]">Loading profile...</p> : (
-          <form onSubmit={saveProfile} className="mt-5 space-y-4">
-            {profileMessage && <p role="status" className="rounded-lg bg-[#edf4ef] px-3 py-2 text-xs font-semibold text-[#215c43]">{profileMessage}</p>}
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="text-xs font-bold text-[#68746d]">Professional headline
-                <input value={profile.headline} onChange={(event) => updateProfileField("headline", event.target.value)} maxLength={200} className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal" />
-              </label>
-              <label className="text-xs font-bold text-[#68746d]">Preferred location
-                <input value={profile.location} onChange={(event) => updateProfileField("location", event.target.value)} maxLength={200} placeholder="City, region, or country" className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal" />
-              </label>
-              <label className="text-xs font-bold text-[#68746d]">Years of experience
-                <input type="number" min="0" max="80" value={profile.yearsExperience ?? ""} onChange={(event) => setProfile((current) => ({ ...current, yearsExperience: event.target.value ? Number(event.target.value) : null }))} className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal" />
-              </label>
-              <label className="text-xs font-bold text-[#68746d]">Work arrangement
-                <select value={profile.workMode} onChange={(event) => updateProfileField("workMode", event.target.value as WorkMode)} className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal">
-                  <option value="any">Any</option><option value="remote">Remote</option><option value="hybrid">Hybrid</option><option value="onsite">Onsite</option>
-                </select>
-              </label>
-              {listFields.map(({ key, label }) => (
-                <TextList key={key} label={label} value={profile[key].join(", ")} onChange={(value) => updateList(key, value)} />
+        <div className="mt-4 grid gap-x-4 gap-y-3 rounded-xl border border-[#e1e6e0] bg-white/85 p-3 sm:grid-cols-2 sm:p-4 lg:grid-cols-12">
+          <div className="lg:col-span-3">
+            <SelectField
+              label="Location"
+              icon="location"
+              value="Ahmedabad, Gujarat"
+              options={["Ahmedabad, Gujarat", "Remote", "Any location"]}
+            />
+          </div>
+          <div className="lg:col-span-4">
+            <SelectField
+              label="Job Role"
+              icon="briefcase"
+              value="Full-Stack Developer"
+              options={[
+                "Full-Stack Developer",
+                "Frontend Developer",
+                "Backend Developer",
+              ]}
+            />
+          </div>
+          <div className="sm:col-span-2 lg:col-span-5">
+            <span className="mb-1 block text-[10px] font-bold text-[#425148]">
+              Technologies
+            </span>
+            <div className="flex h-9 items-center gap-1 overflow-hidden rounded-lg border border-[#dfe5df] bg-white px-2">
+              {["Node.js", "React", "Python"].map((technology) => (
+                <span
+                  key={technology}
+                  className="rounded-full bg-[#edf4ef] px-2 py-1 text-[10px] font-medium text-[#215c43]"
+                >
+                  {technology} <span aria-hidden="true">×</span>
+                </span>
               ))}
+              <Icon
+                name="chevron"
+                className="ml-auto size-4 shrink-0 text-[#526258]"
+              />
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="text-xs font-bold text-[#68746d]">Minimum salary
-                <input type="number" min="0" max="10000000" value={profile.minSalary ?? ""} onChange={(event) => setProfile((current) => ({ ...current, minSalary: event.target.value ? Number(event.target.value) : null }))} className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal" />
-              </label>
-              <label className="text-xs font-bold text-[#68746d]">Maximum salary
-                <input type="number" min="0" max="10000000" value={profile.maxSalary ?? ""} onChange={(event) => setProfile((current) => ({ ...current, maxSalary: event.target.value ? Number(event.target.value) : null }))} className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal" />
-              </label>
-            </div>
-            <button type="submit" disabled={profileBusy} className="rounded-lg bg-[#215c43] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50">
-              {profileBusy ? "Saving..." : "Save matching profile"}
-            </button>
-          </form>
-        )}
-      </section>
-
-      <section className="mt-7 rounded-xl border border-[#e1e6e0] bg-white p-5">
-        <div>
-          <h2 className="text-lg font-black">Discover jobs</h2>
-          <p className="mt-1 text-xs text-[#77837b]">Search uses Adzuna. Leave role, skill, and location blank to use your saved profile. Salary limits are applied exactly as entered; clear them to broaden results.</p>
+          </div>
+          <div className="sm:col-span-1 lg:col-span-3">
+            <SelectField
+              label="Experience"
+              icon="calendar"
+              value="5+ years"
+              options={["5+ years", "1–3 years", "3–5 years", "Fresher"]}
+            />
+          </div>
+          <div className="sm:col-span-1 lg:col-span-3">
+            <SelectField
+              label="Employment Type"
+              icon="briefcase"
+              value="Full-time"
+              options={["Full-time", "Part-time", "Contract"]}
+            />
+          </div>
+          <label className="flex min-h-9 items-center gap-2 text-xs font-medium text-[#425148] lg:col-span-2">
+            <Icon name="remote" className="size-4" />
+            <span>Remote Jobs</span>
+            <input type="checkbox" className="peer sr-only" />
+            <span
+              aria-hidden="true"
+              className="relative ml-auto h-5 w-10 rounded-full bg-[#dfe5df] transition peer-checked:bg-[#2f7958] after:absolute after:left-0.5 after:top-0.5 after:size-4 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5"
+            />
+          </label>
+          <button
+            type="button"
+            className="flex h-9 items-center justify-center gap-2 rounded-lg bg-[#215c43] px-4 text-xs font-bold text-white shadow-sm transition hover:bg-[#184a35] lg:col-span-4"
+          >
+            <Icon name="search" className="size-4" />
+            Search Jobs
+          </button>
         </div>
-        <form onSubmit={(event) => { event.preventDefault(); void searchJobs(1); }} className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <label className="text-xs font-bold text-[#68746d]">Job title
-            <input value={filters.title} onChange={(event) => setFilters({ ...filters, title: event.target.value })} placeholder={profile.preferredRoles[0] || profile.headline || "e.g. Product Designer"} className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal" />
-          </label>
-          <label className="text-xs font-bold text-[#68746d]">Skills
-            <input value={filters.skills} onChange={(event) => setFilters({ ...filters, skills: event.target.value })} placeholder="React, SQL, Figma" className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal" />
-          </label>
-          <label className="text-xs font-bold text-[#68746d]">Experience level
-            <select value={filters.experienceLevel} onChange={(event) => setFilters({ ...filters, experienceLevel: event.target.value })} className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal">
-              <option value="">Any level</option><option value="entry level">Entry level</option><option value="mid level">Mid level</option><option value="senior">Senior</option><option value="lead">Lead</option><option value="director">Director</option>
-            </select>
-            <span className="mt-1 block font-normal text-[#77837b]">Adzuna does not provide a reliable seniority filter.</span>
-          </label>
-          <label className="text-xs font-bold text-[#68746d]">Location
-            <input value={filters.location} onChange={(event) => setFilters({ ...filters, location: event.target.value })} placeholder={profile.location || "City, region, or country"} className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal" />
-          </label>
-          <label className="text-xs font-bold text-[#68746d]">Work arrangement
-            <select value={filters.workMode} onChange={(event) => setFilters({ ...filters, workMode: event.target.value as WorkMode })} className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal">
-              <option value="any">Any</option><option value="remote">Remote</option><option value="hybrid">Hybrid</option><option value="onsite">Onsite</option>
-            </select>
-          </label>
-          <label className="text-xs font-bold text-[#68746d]">Employment type
-            <select value={filters.employmentType} onChange={(event) => setFilters({ ...filters, employmentType: event.target.value })} className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal">
-              <option value="">Any type</option><option value="permanent">Full-time</option><option value="part_time">Part-time</option><option value="contract">Contract</option>
-            </select>
-          </label>
-          <label className="text-xs font-bold text-[#68746d]">Minimum salary
-            <input type="number" min="0" value={filters.minSalary} onChange={(event) => setFilters({ ...filters, minSalary: event.target.value })} className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal" />
-          </label>
-          <label className="text-xs font-bold text-[#68746d]">Maximum salary
-            <input type="number" min="0" value={filters.maxSalary} onChange={(event) => setFilters({ ...filters, maxSalary: event.target.value })} className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal" />
-          </label>
-          <label className="text-xs font-bold text-[#68746d]">Company
-            <input value={filters.company} onChange={(event) => setFilters({ ...filters, company: event.target.value })} className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal" />
-          </label>
-          <label className="text-xs font-bold text-[#68746d]">Job source
-            <select value={filters.source} onChange={(event) => setFilters({ ...filters, source: event.target.value })} className="mt-2 w-full rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal">
-              <option value="adzuna">Adzuna</option><option value="all">All configured sources</option>
-            </select>
-          </label>
-          <div className="text-xs font-bold text-[#68746d]">Posted within
-            <p className="mt-2 rounded-lg border border-[#dfe5df] px-3 py-2.5 text-sm font-normal text-[#526258]">Last 15 days</p>
-          </div>
-          <div className="flex items-end">
-            <button type="submit" disabled={searchBusy || !hasSavedProfile || !(profileHasQuery || filters.title.trim() || filters.skills.trim())} className="rounded-lg bg-[#215c43] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50">
-              {searchBusy ? "Searching..." : "Search jobs"}
-            </button>
-          </div>
-        </form>
-        {!hasSavedProfile && <p className="mt-3 text-xs text-[#b3402f]">Save your matching profile before searching for jobs.</p>}
-        {hasSavedProfile && !profileHasQuery && <p className="mt-3 text-xs text-[#b3402f]">Add a role or skill to your matching profile to enable job search.</p>}
+      </section>
 
-        {jobs.length > 0 && (
-          <div className="mt-6 space-y-4">
-            <p className="text-xs font-semibold text-[#77837b]">{jobs.length} ranked results · page {page}</p>
-            {jobs.map((job) => (
-              <article key={`${job.source}:${job.id}`} className="rounded-xl border border-[#e1e6e0] p-4">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <h3 className="font-black">{job.title}</h3>
-                    <p className="mt-1 text-sm text-[#68746d]">{[job.company, job.location, job.source].filter(Boolean).join(" · ")}</p>
-                    <p className="mt-1 text-xs text-[#77837b]">
-                      {job.salaryMin || job.salaryMax ? `Salary ${job.salaryMin ?? "—"} – ${job.salaryMax ?? "—"} · ` : ""}
-                      {job.employmentType || "Employment type not listed"}
-                      {job.postedAt ? ` · Posted ${new Date(job.postedAt).toLocaleDateString()}` : ""}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-[#edf4ef] px-3 py-1 text-sm font-black text-[#215c43]">{job.compatibility}% match</span>
-                    <button type="button" onClick={() => void trackJob(job)} className="rounded-lg border border-[#dce3dc] px-3 py-2 text-xs font-bold text-[#215c43]">Save job</button>
-                  </div>
-                </div>
-                <p className="mt-3 line-clamp-4 whitespace-pre-line text-sm leading-6 text-[#526258]">{job.description}</p>
-                <div className="mt-3 grid gap-3 text-xs sm:grid-cols-2">
-                  <div><p className="font-black">Why it matches</p><ul className="mt-1 list-disc space-y-1 pl-4 text-[#68746d]">{job.reasons.map((reason, index) => <li key={index}>{reason}</li>)}</ul></div>
-                  <div>
-                    <p className="font-black">Skills</p>
-                    <p className="mt-1 text-[#68746d]">Matched: {job.matchedSkills.join(", ") || "No profile skills detected in listing"}</p>
-                    <p className="mt-1 text-[#68746d]">Potential gaps: {job.missingSkills.join(", ") || "None detected from listed technical skills"}</p>
-                    {job.relevantPreviousTitles.length > 0 && <p className="mt-1 text-[#68746d]">Related past roles: {job.relevantPreviousTitles.join(", ")}</p>}
-                    <p className="mt-1 text-[#68746d]">Before applying: {job.improvementTips.join(" ")}</p>
-                  </div>
-                </div>
-                <a href={job.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs font-bold text-[#2f7958] underline">View original listing</a>
-              </article>
-            ))}
-            <div className="flex justify-between">
-              <button type="button" disabled={page <= 1 || searchBusy} onClick={() => void searchJobs(page - 1)} className="rounded-lg border border-[#dce3dc] px-3 py-2 text-xs font-bold disabled:opacity-40">Previous</button>
-              <button type="button" disabled={!hasMore || searchBusy} onClick={() => void searchJobs(page + 1)} className="rounded-lg border border-[#dce3dc] px-3 py-2 text-xs font-bold disabled:opacity-40">Next</button>
+      <section
+        aria-label="Job search results"
+        className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-[#e1e6e0] bg-[#f7f9f6] px-3 py-2.5 text-[11px] text-[#425148] sm:px-4"
+      >
+        <span className="flex items-center gap-1.5">
+          <Icon name="briefcase" className="size-4 text-[#2f7958]" />
+          <strong className="text-[#2f7958]">128</strong> jobs found
+        </span>
+        <span className="hidden h-4 border-l border-[#cbd9ce] sm:block" />
+        <span className="flex items-center gap-1.5">
+          <Icon name="building" className="size-4" />
+          <strong>42</strong> companies
+        </span>
+        <span className="hidden h-4 border-l border-[#cbd9ce] sm:block" />
+        <span className="flex items-center gap-1.5">
+          <Icon name="clock" className="size-4" />
+          Updated today
+        </span>
+        <label className="ml-auto flex items-center gap-1.5 font-medium">
+          Sort by:
+          <select
+            className="rounded-md border border-[#dce3dc] bg-white px-2 py-1 text-[10px] font-semibold text-[#425148]"
+            defaultValue="Newest First"
+            aria-label="Sort results"
+          >
+            <option>Newest First</option>
+            <option>Most Relevant</option>
+            <option>Salary: High to Low</option>
+          </select>
+        </label>
+      </section>
+
+      <div className="mt-3 grid items-start gap-3 lg:grid-cols-[205px_minmax(0,1fr)]">
+        <aside className="rounded-xl border border-[#e1e6e0] bg-white p-3">
+          <h2 className="flex items-center gap-2 border-b border-[#edf0ec] pb-2 text-xs font-bold text-[#17211b]">
+            <Icon name="filter" className="size-4" /> Filter Results
+          </h2>
+          <fieldset className="mt-2 border-b border-[#edf0ec] pb-2">
+            <legend className="mb-1 text-[10px] font-bold text-[#425148]">
+              Date Posted
+            </legend>
+            <div className="space-y-0.5">
+              <FilterChoice label="Any Time" type="radio" checked />
+              <FilterChoice label="Last 3 Days" type="radio" />
+              <FilterChoice label="Last 7 Days" type="radio" />
+              <FilterChoice label="Last 30 Days" type="radio" />
             </div>
-          </div>
-        )}
-        {hasSearched && jobs.length === 0 && (
-          <p role="status" className="mt-5 rounded-lg bg-[#f7f9f6] px-4 py-4 text-sm text-[#68746d]">
-            {page > 1
-              ? "No more jobs found on this page."
-              : "Adzuna returned no recent jobs for this role and location. Try a broader job title or clear salary and location filters. Seniority is not a reliable Adzuna filter."}
-          </p>
-        )}
-      </section>
+          </fieldset>
+          <fieldset className="border-b border-[#edf0ec] py-2">
+            <legend className="mb-1 text-[10px] font-bold text-[#425148]">
+              Work Mode
+            </legend>
+            <div className="space-y-0.5">
+              <FilterChoice label="Remote" />
+              <FilterChoice label="On-site" />
+              <FilterChoice label="Hybrid" />
+            </div>
+          </fieldset>
+          <fieldset className="border-b border-[#edf0ec] py-2">
+            <legend className="mb-1 text-[10px] font-bold text-[#425148]">
+              Experience Level
+            </legend>
+            <div className="space-y-0.5">
+              <FilterChoice label="Fresher" />
+              <FilterChoice label="1–3 Years" />
+              <FilterChoice label="3–5 Years" />
+              <FilterChoice label="5+ Years" />
+            </div>
+          </fieldset>
+          <fieldset className="pt-2">
+            <legend className="mb-1 text-[10px] font-bold text-[#425148]">
+              Technologies
+            </legend>
+            <div className="space-y-0.5">
+              <FilterChoice label="Node.js" />
+              <FilterChoice label="React" />
+              <FilterChoice label="Python" />
+            </div>
+            <button
+              type="button"
+              className="mt-1 text-[10px] font-semibold text-[#2f7958]"
+            >
+              Show more⌄
+            </button>
+          </fieldset>
+        </aside>
 
-      <section className="mt-7 rounded-xl border border-[#e1e6e0] bg-white p-5">
-        <h2 className="text-lg font-black">Application tracker</h2>
-        <p className="mt-1 text-xs text-[#77837b]">Saved jobs and their application progress are private to your account.</p>
-        {applications.length === 0 ? (
-          <p className="mt-5 rounded-lg bg-[#f7f9f6] px-4 py-5 text-sm text-[#68746d]">No tracked jobs yet. Save a listing to start tracking it.</p>
-        ) : (
-          <div className="mt-5 space-y-3">
-            {applications.map((application) => (
-              <article key={application.job_id} className="rounded-lg border border-[#e1e6e0] p-4">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h3 className="font-bold">{application.job.title}</h3>
-                    <p className="mt-1 text-xs text-[#68746d]">{application.job.company} · {application.job.location}</p>
-                    {application.applied_at && <p className="mt-1 text-xs text-[#879087]">Applied {new Date(application.applied_at).toLocaleDateString()}</p>}
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <select aria-label={`Application status for ${application.job.title}`} value={application.status} onChange={(event) => void updateApplication(application, { status: event.target.value as JobStatus })} className="rounded-lg border border-[#dfe5df] px-2 py-2 text-xs">
-                      {Object.entries(statusLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-                    </select>
-                    <a href={application.job.url} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-[#2f7958] underline">Open listing</a>
-                    <button type="button" onClick={() => void removeApplication(application)} className="text-xs font-bold text-[#9b3838]">Remove</button>
-                  </div>
+        <section aria-label="Matching jobs" className="space-y-2">
+          {jobs.map((job) => (
+            <article
+              key={job.title}
+              className="grid grid-cols-[56px_minmax(0,1fr)] items-center gap-3 rounded-xl border border-[#e1e6e0] bg-white p-3 shadow-[0_2px_8px_rgba(23,33,27,0.025)] sm:grid-cols-[78px_minmax(0,1fr)_auto] sm:gap-4 sm:px-4"
+            >
+              <div className="flex min-h-[68px] flex-col items-center justify-center border-r border-[#edf0ec] pr-3">
+                <CompanyMark mark={job.mark} className={job.markStyle} />
+                <span className="mt-1 max-w-full text-center text-[9px] font-bold leading-tight text-[#17211b]">
+                  {job.company.split(" ")[0]}
+                </span>
+              </div>
+              <div className="min-w-0">
+                <h3 className="truncate text-xs font-bold text-[#17211b] sm:text-sm">
+                  {job.title}
+                </h3>
+                <p className="mt-0.5 truncate text-[10px] text-[#526258]">
+                  {job.company}
+                </p>
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[9px] text-[#68746d]">
+                  <span className="flex items-center gap-0.5">
+                    <Icon name="location" className="size-3" />
+                    {job.location}
+                  </span>
+                  <span className="hidden h-3 border-l border-[#dce3dc] sm:block" />
+                  <span className="flex items-center gap-1">
+                    <Icon name="briefcase" className="size-3" />
+                    {job.experience}
+                  </span>
+                  <span className="hidden h-3 border-l border-[#dce3dc] sm:block" />
+                  <span>{job.salary}</span>
+                  <span className="hidden h-3 border-l border-[#dce3dc] sm:block" />
+                  <span className="flex items-center gap-1">
+                    <Icon name="calendar" className="size-3" />
+                    {job.posted}
+                  </span>
                 </div>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <input aria-label={`Notes for ${application.job.title}`} value={noteDrafts[application.job_id] ?? application.notes} onChange={(event) => setNoteDrafts((current) => ({ ...current, [application.job_id]: event.target.value }))} maxLength={5000} placeholder="Add notes, contact details, or follow-up reminders" className="min-w-48 flex-1 rounded-lg border border-[#dfe5df] px-3 py-2 text-xs" />
-                  <button type="button" onClick={() => void updateApplication(application, { notes: noteDrafts[application.job_id] ?? application.notes })} className="rounded-lg border border-[#dce3dc] px-3 py-2 text-xs font-bold text-[#215c43]">Save notes</button>
+                <div className="mt-1.5 flex flex-wrap gap-1">
+                  {job.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-full bg-[#edf4ef] px-2 py-0.5 text-[9px] font-medium text-[#215c43]"
+                    >
+                      {skill}
+                    </span>
+                  ))}
                 </div>
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
+                <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#edf4ef] px-2 py-0.5 text-[9px] font-medium text-[#215c43]">
+                  <Icon name="building" className="size-3" /> Company careers
+                  page
+                </span>
+              </div>
+              <div className="col-start-2 flex items-center justify-between gap-2 sm:col-start-auto sm:flex-col sm:items-end sm:justify-center sm:gap-8">
+                <button
+                  type="button"
+                  aria-label={`Save ${job.title}`}
+                  className="text-[#68746d] hover:text-[#2f7958] sm:order-1"
+                >
+                  <Icon name="bookmark" className="size-4" />
+                </button>
+                <button
+                  type="button"
+                  className="rounded-lg bg-[#215c43] px-3 py-2 text-[10px] font-bold text-white transition hover:bg-[#184a35] sm:order-2"
+                >
+                  View job <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+          ))}
+        </section>
+      </div>
     </main>
   );
 }
