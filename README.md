@@ -48,6 +48,8 @@ CareerCraft is an AI-oriented resume and portfolio MVP built with Next.js. It in
 - `/app/templates/[resumeId]` — edit a saved resume
 - `/app/templates/ats` — transparent ATS heuristic
 - `/app/resumes` — saved resume library with edit and delete actions
+- `/app/jobs` — Find Jobs search and saved jobs
+- `/app/adzuna-jobs` — existing Adzuna job matching and application tracker
 - `/app/portfolio` — dynamic portfolio preview, section visibility, resume selection, and publishing
 - `/p/[username]` — public portfolio
 
@@ -55,13 +57,22 @@ Profile and saved resume drafts remain in browser local storage, namespaced by s
 
 Run `npm run auth:migrate` after configuring PostgreSQL to create the authentication, public portfolio, and subscription tables. Changes to the profile or selected resumes appear publicly after confirming **Update portfolio**.
 
-## Job finder and career matching
+## Job search
 
-The authenticated workspace includes `/app/jobs`. It can analyze the saved career profile with the configured AI provider, let the user review and edit extracted career information, search for jobs, explain skill/title/experience matches, and track saved jobs and application status. Saving a career profile or resume also syncs relevant (non-contact) resume details into the matching profile. Job search results and application tracking are stored per account; search results are cached for 15 minutes.
+The authenticated workspace has two separate job tools:
 
-Job discovery currently uses the Adzuna API only. Create an Adzuna API application and set `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, and optionally `ADZUNA_COUNTRY` (two-letter country code, default `in` for India) in the server environment. Credentials remain server-side. LinkedIn, Indeed, Glassdoor, Wellfound, Naukri, and Google Jobs are not scraped or accessed; add a provider adapter only where an authorized API/data agreement is available. The feature uses on-demand search rather than a scheduled background worker because this project does not currently have a job queue or scheduler.
+- `/app/jobs` — Find Jobs searches normalized listings from approved public Greenhouse, Lever, and Ashby boards, supports filters, sorting, pagination, saved jobs, and original-vacancy links.
+- `/app/adzuna-jobs` — the existing Adzuna-based profile matching and application tracker. Its API and server implementation are separate from Find Jobs.
 
-Run `npm run auth:migrate` after configuring PostgreSQL to create the career-profile, application-tracking, and job-search-cache tables. AI profile extraction also requires the existing `AI_PROVIDER`, `AI_API_KEY`, and `AI_MODEL` configuration. Resume text is sent to that configured AI provider for analysis; the user reviews and saves the result.
+Find Jobs does not create sample listings and does not crawl websites during candidate searches. To set it up:
+
+1. Configure `DATABASE_URL`, `AUTH_SECRET`, and `AUTH_URL`, then run `npm run auth:migrate`.
+2. Run `npm run find-jobs:migrate` to create the Find Jobs source, normalized listing, and saved-job tables.
+3. Configure a random `FIND_JOBS_SYNC_SECRET` of at least 32 characters and set `FIND_JOBS_SYNC_URL` to the deployed app origin (or use `NEXT_PUBLIC_APP_URL`). Schedule `npm run find-jobs:sync` with the deployment's cron/scheduler to refresh enabled sources. Sync requests use bounded public API calls; candidate searches query only the local database.
+
+The supported feeds are Greenhouse, Lever, and Ashby public job-board APIs. Source identifiers are curated by an administrator; the feature does not promise universal career-site coverage. It stores source attribution and original URLs, avoids displaying missing salary/experience/date fields, and marks listings expired only after repeated successful syncs no longer find them. If no sources are configured, the page shows an empty state rather than fabricated jobs.
+
+The existing Adzuna job tool continues to use `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, and optionally `ADZUNA_COUNTRY` (two-letter country code, default `in`). Those settings and endpoints are not used by Find Jobs. The Adzuna profile analyzer additionally needs the existing `AI_PROVIDER`, `AI_API_KEY`, and `AI_MODEL` configuration.
 
 ## Pro subscriptions
 

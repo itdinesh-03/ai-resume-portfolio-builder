@@ -7,7 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "auth:migrate": "node scripts/migrate-auth.mjs"
+    "auth:migrate": "node scripts/migrate-auth.mjs",
+    "find-jobs:migrate": "node scripts/migrate-find-jobs.mjs",
+    "find-jobs:sync": "node scripts/sync-find-jobs.mjs",
+    "gujarat-companies:sync": "node scripts/sync-gujarat-companies.mjs",
+    "company-websites:update": "node scripts/update-missing-company-websites.mjs",
+    "company-data:sync": "node scripts/sync-company-data.mjs"
   },
   "dependencies": {
     "better-auth": "^1.7.28",

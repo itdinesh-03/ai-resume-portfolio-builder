@@ -1,0 +1,2080 @@
+[
+  {
+    "name": "3MenStudio",
+    "website": "https://3menstudio.com/",
+    "address": "A-307, Ganesh Glory 11, Jagatpur Rd, Gota, Ahmedabad, Gujarat 382470, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "4devnet",
+    "website": "https://4devnet.com",
+    "address": "Pehel Lakeview, Vaishnodevi Circle, Ahmedabad, Gujarat 382501, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat"
+  },
+  {
+    "name": "Aakash Infosoft",
+    "website": "https://aakash.com/",
+    "address": "A-1306, Sankalp Iconic Tower, Ambli Rd, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Aavitech Solutions Private Limited",
+    "website": "https://aavitechsolutions.com/",
+    "address": "704, North Plaza, Chandkheda, Ahmedabad, Gujarat 380005, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Accrete Infosolution Technologies Private Limited",
+    "website": "https://accrete.com/",
+    "address": "Office 1, Ground Floor, Infotower 1, Infocity, Gandhinagar, Gujarat 382007, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Agreem Technologies",
+    "website": "https://agreemtech.com/",
+    "address": "605, Suvas Scala, Nikol, Ahmedabad, Gujarat 380049, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "AIMDek Technologies Pvt. Ltd.",
+    "website": "https://aimdek.com/",
+    "address": "907, Times Square 1, Thaltej-Shilaj Rd, Ahmedabad, Gujarat 380059, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Aimperior Technologies Pvt Ltd",
+    "website": null,
+    "address": "503, Near Gurukul Mandir, Memnagar, Ahmedabad, Gujarat 380052, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat"
+  },
+  {
+    "name": "aiwi",
+    "website": "https://aiwi.com/",
+    "address": "402 Swasthi Business Center, Sardar Patel Ring Rd, Nikol, Ahmedabad, Gujarat 380049, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Aktiv Software",
+    "website": "https://www.aktivsoftware.com/",
+    "address": "10th Floor, Binori B Square 3, Sindhu Bhavan Rd, Bodakdev, Ahmedabad, Gujarat 380059, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Alakmalak Technologies Pvt. Ltd.",
+    "website": "https://www.alakmalak.com/",
+    "address": "402, Corporate House, Ashram Rd, Ahmedabad, Gujarat 380009, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Albiorix Technology Pvt. Ltd.",
+    "website": "https://albiorix.in/",
+    "address": "712, Palak Prime, Ambli Rd, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "AllDoneTechnology (ADT Infotech)",
+    "website": "https://alldonetechnology.com/",
+    "address": "1st Floor, Isanpur Rd, Ghodasar, Ahmedabad, Gujarat 380050, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Alliedge Technologies Pvt Ltd",
+    "website": "https://alliedge.com/",
+    "address": "Ganesh Glory 11, Jagatpur Rd, Gota, Ahmedabad, Gujarat 382470, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Alpha ERP",
+    "website": "https://alphaerp.in/",
+    "address": "819 Times Square Arcade, Thaltej-Shilaj Rd, Thaltej, Ahmedabad, Gujarat 380059, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Anthesis Technologies",
+    "website": "https://anthesistechnologies.com/",
+    "address": "6th Floor, Ugati Corporate Park, Kudasan, Gandhinagar, Gujarat 382419, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "App Ideas Infotech Pvt Ltd",
+    "website": "https://theappideas.com/",
+    "website_verified": true,
+    "address": "Raspan Arcade, Nikol-Naroda Rd, Nikol, Ahmedabad, Gujarat 380049, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat"
+  },
+  {
+    "name": "AppAspect Technologies Pvt. Ltd.",
+    "website": "https://appaspect.com/",
+    "address": "A/8 Shakti Vijay Society, Krishnanagar, Ahmedabad, Gujarat 382345, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat"
+  },
+  {
+    "name": "Argusoft",
+    "website": "https://www.argusoft.com/",
+    "address": "A-66, K Road, GIDC Electronic Estate, Sector 25, Gandhinagar, Gujarat 382016, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Arham Technosoft",
+    "website": "https://arhamtechnosoft.com/",
+    "address": "B-406, The First, Keshavbaug Party Plot, Vastrapur, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "ArraySoft Technology Pvt Ltd",
+    "website": "https://arraysoft.in/",
+    "address": "407-408, Meghmalhar Complex, Sector 11, Gandhinagar, Gujarat 382010, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Aspire SoftServ",
+    "website": "https://www.aspiresoftserv.com/",
+    "address": "402, Vishwa Complex, Navrangpura, Ahmedabad, Gujarat 380009, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "AstroJal Technology",
+    "website": "https://astrojal.com/",
+    "address": "308, Fortune Plaza, Fortune Circle, New Naroda, Ahmedabad, Gujarat 382330, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Azilen Technologies",
+    "website": "https://azilen.com/",
+    "address": "12th and 13th Floor, B Square 1, Ambli-Bopal Rd, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Bankai Infotech Pvt. Ltd",
+    "website": "https://bankai.io/",
+    "address": "Bankai House 1, Plot 8, Near Vivekanand Circle, Memnagar, Ahmedabad, Gujarat 380052, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "BetterBugs",
+    "website": "https://betterbugs.io/",
+    "address": "402 Dwarkesh Business Hub, Ahmedabad, Gujarat 380005, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "note": "Address from its Chrome Web Store listing (developer: QAVERSE Technology LLP)"
+  },
+  {
+    "name": "Binary Republik",
+    "website": "https://binaryrepublik.com/",
+    "address": "202, Gala Mart, South Bopal, Ahmedabad, Gujarat 380057, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "BOSC Tech Labs Private Limited",
+    "website": "https://bosctechlabs.com/",
+    "address": "405, Kabir Shilp, Kudasan, Gandhinagar, Gujarat 382419, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Brahm InnerBrain Technologies Pvt Ltd",
+    "website": "https://brahm.io/",
+    "address": "339, Vastral, Ahmedabad, Gujarat 382418, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "BrainSquare Technologies",
+    "website": "https://brainsquared.de/",
+    "address": "812, Shivalik Shilp, ISKCON Cross Road, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "BrainTroopers",
+    "website": "https://braintroopers.com/",
+    "address": "Near Sivanta Apartment, Bakeri City, Vejalpur, Ahmedabad, Gujarat 380051, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "BRAINY QA SERVICES",
+    "website": "https://brainyqa.com/",
+    "address": "501, The 132, AEC Cross Rd, Naranpura, Ahmedabad, Gujarat 380013, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "BrainyBeam Technologies Pvt. Ltd.",
+    "website": "https://brainybeam.com/",
+    "address": "7th Floor, Premchand, Near Old High Court Rd, Navrangpura, Ahmedabad, Gujarat 380009, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "BrowseInfo",
+    "website": "https://browseinfo.com/",
+    "address": "A-901, Navratna Corporate Park, Ambli Rd, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Budventure Technologies Pvt Ltd",
+    "website": "https://budventure.com/",
+    "address": "303, Vedanta, Opp. Usmanpura Garden, Usmanpura, Ahmedabad, Gujarat 380009, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Bytes Technolab Private Limited",
+    "website": "https://bytestechnolab.com/",
+    "address": "B-805, The First, Near Mansi Cross Road, Vastrapur, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "ByteSpectrum Technologies LLP",
+    "website": "https://bytespectrum.com/",
+    "address": "E-703, Ganesh Glory 11, Jagatpur, Ahmedabad, Gujarat 382470, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Bytewyz IT Solutions",
+    "website": null,
+    "address": "Naroda Business Point, Shri Balaji Rd, Nava Naroda, Ahmedabad, Gujarat 382330, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat"
+  },
+  {
+    "name": "Calidad Infotech",
+    "website": "https://calidadinfotech.com/",
+    "address": "1001-1002, Signature 1, Makarba, Ahmedabad, Gujarat 380051, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Capermint Technologies",
+    "website": "https://caperminttechnologies.net/",
+    "address": "1418, Venus Stratum, East Wing, Nehru Nagar, Ambawadi, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "CloudStakes Technology Pvt. Ltd.",
+    "website": "https://cloudstakes.com/",
+    "address": "1108, Shilp Zaveri, Shyamal, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Code Theorem",
+    "website": "https://codetheorem.com/",
+    "address": "511, The Address, Science City Rd, Sola, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "CodeAvik Technologies Pvt. Ltd.",
+    "website": "https://codeavik.com/",
+    "address": "A-201, Beryl, Behind Petrol Pump, Raysan, Gandhinagar, Gujarat 382426, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Codeflash Infotech LLP",
+    "website": "https://codeflashinfotech.com/",
+    "address": "C-710/11, Titanium City Centre, Anand Nagar Rd, Satellite, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Codelix IT Solutions Pvt Ltd",
+    "website": "https://codelix.com/",
+    "address": "A-1308, PNTC, Times of India Press Rd, Vejalpur, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Codemech Solutions",
+    "website": "https://codemech.com/",
+    "address": "402 Swasthi Business Center, Opp. Torrent Power Sub Station, Nikol, Ahmedabad, Gujarat 380049, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Codevision Technologies",
+    "website": "https://codevision.com/",
+    "address": "1307-1310 Colonnade-2, Rajpath Rangoli Rd, Bodakdev, Ahmedabad, Gujarat 380059, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Compufy Technolab Services Private Limited",
+    "website": "https://compufytechnolab.com/",
+    "address": "406, Fortune Business Hub, Science City Rd, Sola, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Conga Software Private Limited",
+    "website": "https://conga.com/",
+    "address": "A Wing, 6th Floor, Commerce House, Corporate Rd, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Connecti5 (ThinkTanker)",
+    "website": "https://thinktanker.in/",
+    "address": "508, 5th Floor, Avadh Pride, Vastral Road, Vastral, Ahmedabad, Gujarat 382418, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false,
+    "note": "Address is the ThinkTanker listing"
+  },
+  {
+    "name": "CraveTech Info Solutions",
+    "website": "https://cravetech.in/",
+    "address": "A/102-104, Radhe Arcade, Kudasan, Gandhinagar, Gujarat 382426, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Crest Data",
+    "website": "https://crestdata.com/",
+    "address": "CDS House, SG Highway, Sarkhej Circle, Makarba, Ahmedabad, Gujarat 382210, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Crucial Software and IT Park Pvt Ltd",
+    "website": "https://crucial.co/",
+    "address": "D-513, VTC, Near Reliance Circle, Kudasan, Gandhinagar, Gujarat 382419, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Cybage Software Private Limited (GIFT City)",
+    "website": "https://www.cybage.com/",
+    "address": "Brigade International Finance Centre, GIFT City, Gandhinagar, Gujarat 382050, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Cybage Software Private Limited (Infocity)",
+    "website": "https://www.cybage.com/",
+    "address": "2nd Floor, Infocity, Gandhinagar, Gujarat 382007, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Cybernet IT Solution Pvt Ltd",
+    "website": "https://cybernet.com/",
+    "address": "SBI Complex, Near GH-5, Sector 22, Gandhinagar, Gujarat 382021, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Dataligence Infotech Pvt. Ltd.",
+    "website": "https://dataligence.io/",
+    "address": "B/806, Block A, Sumeru, Bodakdev, Ahmedabad, Gujarat 380054, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Dev Information Technology Limited",
+    "website": "https://devinformation.io/",
+    "address": "14, Aryan Corporate Park, Near Thaltej-Shilaj Rd, Thaltej, Ahmedabad, Gujarat 380059, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Digipine Infotech LLP",
+    "website": "https://digipineinfotech.com/",
+    "address": "D-402/403, Vrundavan Trade Center, Kudasan, Gandhinagar, Gujarat 382419, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "DJ InfoSoft LLP",
+    "website": "https://djinfosoft.com/",
+    "address": "B/404, Shashwat Paradise, Vastral, Ahmedabad, Gujarat 382418, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "DNG App Developer",
+    "website": "https://dngappdeveloper.com/",
+    "address": "4, 11th Floor, Capstone Building, Parimal Cross Rd, Ellisbridge, Ahmedabad, Gujarat 380006, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Dolphin Web Solution Pvt Ltd",
+    "website": "https://dolphin.com/",
+    "address": "B-203-206, Empire Business Hub, Science City Rd, Sola, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "DRC Systems India Limited",
+    "website": "https://www.drcsystems.com/",
+    "address": "24th Floor, GIFT Two Building, Block 56, GIFT City, Gandhinagar, Gujarat 382050, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Dreams Technology",
+    "website": "https://dreamstechnology.com/",
+    "address": "B-111, Swagat Rainforest 2, Kudasan, Gandhinagar, Gujarat 382419, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Dropit",
+    "website": "https://drop-it.co/",
+    "address": "B-709, The Gateway, Near Parikh Hospital, S P Ring Road, Nikol, Ahmedabad, Gujarat 380049, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat"
+  },
+  {
+    "name": "eClinicalWorks India Pvt Ltd",
+    "website": "https://www.eclinicalworks.com/",
+    "address": "Venus Atlantis, 100 Feet Rd, Prahlad Nagar, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "eInfochips",
+    "website": "https://einfochips.com/",
+    "address": "2, Aryan Park Complex, Thaltej-Shilaj Rd, Thaltej, Ahmedabad, Gujarat 380059, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Electroware Infotech",
+    "website": "https://electroware.in/",
+    "address": "601, Meghmalhar Complex, Sector 11, Gandhinagar, Gujarat 382010, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Electroweb Solution",
+    "website": "https://electrowebsolution.com/",
+    "address": "208, Shalin Centrum, Sector 11, Gandhinagar, Gujarat 382010, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Elision Technologies Pvt. Ltd.",
+    "website": "https://elision.com/",
+    "address": "626, East Wing, Stratum at Venus Grounds, Ambawadi, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Elixent Technologies Pvt Ltd",
+    "website": "https://elixent.in/",
+    "address": "401, Block B, PNTC, Times of India Press Rd, Vejalpur, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Elsner Technologies",
+    "website": "https://elsner.com/",
+    "address": "5th Floor, World Center, Ashram Rd, Ahmedabad, Gujarat 380009, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Embedded Art",
+    "website": "https://embeddedart.com/",
+    "address": "509, Rhythm Plaza, Amar Jawan Circle, Nikol, Ahmedabad, Gujarat 380049, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Envitics Solutions Private Limited",
+    "website": "https://envitics.com/",
+    "address": "517, Swanik Arcade, Pragati Nagar Rd, Naranpura, Ahmedabad, Gujarat 380061, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Epistic Technologies",
+    "website": "https://epistic.in/",
+    "address": "905, Dwarkesh Business Hub, Motera, Ahmedabad, Gujarat 380005, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "eQuest Solutions Private Limited",
+    "website": "https://equestsolutions.com/",
+    "address": "1305-1312, SKD Surya Icon, Naranpura, Ahmedabad, Gujarat 380013, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "ERP Harbor",
+    "website": "https://erpharbor.com/",
+    "address": "305, Yash Aqua, Vijay Cross Road, Navrangpura, Ahmedabad, Gujarat 380009, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "ERPOcean",
+    "website": "https://erpocean.com/",
+    "address": "5th Floor, World Center, Ashram Rd, Ahmedabad, Gujarat 380009, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "eSecurify Technologies",
+    "website": "https://esecurify.com/",
+    "address": "G-110, Titanium City Center, Anand Nagar Rd, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "eSparkBiz",
+    "website": "https://www.esparkinfo.com/",
+    "address": "12th Floor, The Orion, SG Highway, Ahmedabad, Gujarat 382481, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Essence Solusoft",
+    "website": "https://essencesolusoft.com/",
+    "address": "406 Gravity Complex, MG Rd, Opp. Sadguru Vatika, Nikol, Ahmedabad, Gujarat 380049, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Etech Global Services",
+    "website": "https://www.etechgs.com/",
+    "address": "1st Floor, IT Tower 4, Infocity, Gandhinagar, Gujarat 382007, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Etymon Technologies",
+    "website": "https://etymon.in/",
+    "address": "C-1001, Eastface, Ambli Rd, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Evision IT Solution Pvt. Ltd.",
+    "website": "https://evision.tech/",
+    "address": "A-207/8/9, Siddharaj Zori, Sargasan Cross Rd, Gandhinagar, Gujarat 382419, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Excellent Webworld",
+    "website": "https://www.excellentwebworld.com/",
+    "address": "1301-1307, iSquare, Science City Rd, Sola, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Excelsior Technologies",
+    "website": "https://excelsiortechnologies.com/",
+    "address": "720, Zion Z1, Sindhu Bhavan Marg, Bodakdev, Ahmedabad, Gujarat 380054, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "FinByz Tech Pvt. Ltd.",
+    "website": "https://finbyz.tech/",
+    "address": "504, Addor Ambition, Navrang Circle, Navrangpura, Ahmedabad, Gujarat 380009, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Fintegration",
+    "website": "https://fintegration.com/",
+    "address": "1104, East Face, Ambli-Bopal Rd, Ambli, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Futuristixhub GlobalTech Solutions",
+    "website": "https://futuristixhub.com/",
+    "address": "605, Blueberry Complex, Nikol, Ahmedabad, Gujarat 380049, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Gamecrio Studios",
+    "website": "https://gamecrio.com/",
+    "address": "621-622, Sakar 9, Ashram Rd, Ahmedabad, Gujarat 380009, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "GameGenesis",
+    "website": "https://gamegenesis.com/",
+    "address": "3, Sagar Complex, 132 Feet Ring Rd, Near Shyamal Cross Road, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "GJ Tech Solutions",
+    "website": "https://gjtechsolutions.com/",
+    "address": "501, BIFC, GIFT City, Gandhinagar, Gujarat 382050, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "GlobeSync Technologies",
+    "website": "https://globesynctechnologies.com/",
+    "address": "H-404, SG Highway, Near Gota Overbridge, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "GrapesTech Solutions Pvt. Ltd.",
+    "website": "https://grapestech.com/",
+    "address": "A-403, Times Square II, Bodakdev, Ahmedabad, Gujarat 380059, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Green Apex",
+    "website": "https://greenapex.com/",
+    "address": "6th Floor, Ananta Abode and Space, Jagatpur, Ahmedabad, Gujarat 382470, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Haraxy Technologies Pvt. Ltd.",
+    "website": "https://haraxy.co/",
+    "address": "B-410/411, Atria The Business Hub, Sargasan, Gandhinagar, Gujarat 382419, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "HData Systems",
+    "website": "https://hdatasystems.com/",
+    "address": "Block C, 308, Ganesh Meridian, SG Highway, Sola, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Heptagon Infotech",
+    "website": "https://heptagonservices.com/",
+    "address": "227, Yash Plaza, PDPU Rd, Raysan, Gandhinagar, Gujarat 382426, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Hitech Digital Solutions",
+    "website": "https://hitechdigital.com/",
+    "address": "9th Floor, Anand Nagar Rd, Prahlad Nagar, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Hmk InfoTech",
+    "website": "https://hmkinfotech.com/",
+    "address": "D-702, Keshar Samruddham, Near Vaishnodevi Circle, Ahmedabad, Gujarat 382501, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Hornbook Technologies Pvt. Ltd.",
+    "website": "https://hornbook.com/",
+    "address": "536-38, Rudra Business Park, Vastral, Ahmedabad, Gujarat 382418, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Hyperhex Technology",
+    "website": "https://hyperhextechnology.com/",
+    "address": "D-411, Sun Central Place, Bopal Cross Road, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Hyperlink InfoSystem",
+    "website": "https://hyperlinkinfosystem.com/",
+    "address": "106/B, Block C, Ganesh Meridian, SG Highway, Sola, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "I Vision Infotech",
+    "website": "https://www.ivinfotech.in/",
+    "address": "B-409, Himalaya Arcade, Vastrapur, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "IBM ISL",
+    "website": null,
+    "address": "Floors 18-20, Prestige Fintech, GIFT City, Gandhinagar, Gujarat 382050, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat"
+  },
+  {
+    "name": "iBoon Technologies",
+    "website": "https://iboon.com/",
+    "address": "812, Satyamev Eminence, Science City Rd, Sola, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Icestone Software",
+    "website": "https://icestonesoftware.com/",
+    "address": "C-308, Pushp Business Campus, Vastral, Ahmedabad, Gujarat 382418, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "iMaker",
+    "website": null,
+    "address": "707, Shalin Complex, Sector 11, Gandhinagar, Gujarat 382010, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat"
+  },
+  {
+    "name": "Impero IT Services Pvt Ltd",
+    "website": "https://impero.com/",
+    "address": "1301-1315, Solitaire Connect, SG Highway, Makarba, Ahmedabad, Gujarat 382210, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Infikey Technologies Private Limited",
+    "website": "https://infikeytechnologies.com/",
+    "address": "B-901, Krish Cubical, Thaltej, Ahmedabad, Gujarat 380059, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Infilon Technologies",
+    "website": "https://www.infilon.com/",
+    "address": "1101-1105, Shivalik Shilp 2, Judges Bungalow Rd, Satellite, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Infopercept",
+    "website": "https://infopercept.com/",
+    "address": "3rd Floor, Optionz Complex, CG Rd, Navrangpura, Ahmedabad, Gujarat 380009, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Infosense Global",
+    "website": "https://infosenseglobal.com/",
+    "address": "Plot 135, PDPU Rd, Near Happiness Circle, Raysan, Gandhinagar, Gujarat 382426, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Infoy Tech Solutions",
+    "website": "https://infoytechsolutions.com/",
+    "address": "A-212, Sumel 8, Ajit Mill Cross Rd, Bapunagar, Ahmedabad, Gujarat 380023, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Inlogix Infoway",
+    "website": "https://inlogixinfoway.com/",
+    "address": "306, Satva Icon, Ring Road, Vastral, Ahmedabad, Gujarat 382418, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Innovatics",
+    "website": "https://innovatics.com/",
+    "address": "A-509 to 513, Makarba, Ahmedabad, Gujarat 380051, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Innovura Technologies Private Limited",
+    "website": "https://innovura.ai/",
+    "address": "D-307, The First, Near Shivalik High Street, Vastrapur, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Intech Systems Pvt Ltd",
+    "website": "https://intech.co/",
+    "address": "301, Brooklyn Tower, SG Highway, Makarba, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Intellial Solutions Pvt Ltd",
+    "website": "https://intellial.com/",
+    "address": "A-903, Science City Rd, Sola, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Intelligent IT Hub Pvt. Ltd. (IIH Global)",
+    "website": "https://www.iihglobal.com/",
+    "address": "C-503A, Ganesh Meridian, SG Highway, Sola, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Invision Software Solution",
+    "website": "https://invisionsoftwaresolution.in/",
+    "address": "302, Shreenath Complex, Near GH-5, Sector 22, Gandhinagar, Gujarat 382021, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "iPredict IT Solutions Private Limited",
+    "website": "https://ipredictitsolutions.com/",
+    "address": "602, Pratik Mall, Koba Rd, Kudasan, Gandhinagar, Gujarat 382426, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "IT Path Solutions",
+    "website": "https://itpathsolutions.com/",
+    "address": "801, Binori B Square 1, Ambli Rd, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "iTechNotion Private Limited",
+    "website": "https://itechnotion.com/",
+    "address": "A-504-506, KP Epitome, Makarba, Ahmedabad, Gujarat 380051, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "iTechOps Cloud Pvt. Ltd.",
+    "website": "https://itechops.com/",
+    "address": "828, Shaligram Arcade, South Bopal, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "ITLION",
+    "website": "https://itlion.com/",
+    "address": "1210, Zion Z1, Sindhu Bhavan Marg, Bodakdev, Ahmedabad, Gujarat 380059, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "JigNect",
+    "website": "https://jignect.tech/",
+    "address": "C-301 Revati Plaza, Bhakti Circle, Nikol, Ahmedabad, Gujarat 380049, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "JKL Infotech LLP",
+    "website": null,
+    "address": "207, Capitol Icon, Sargasan, Gandhinagar, Gujarat 382419, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat"
+  },
+  {
+    "name": "Knovos India Pvt. Ltd.",
+    "website": "https://knovos.com/",
+    "address": "A-501, Mindspace SEZ, K Raheja Rd, Koba, Gandhinagar, Gujarat 382426, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "KrishaWeb",
+    "website": "https://krishaweb.com/",
+    "address": "510, Sakar 2, Ellisbridge, Ahmedabad, Gujarat 380006, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Lampros Tech",
+    "website": "https://lampros.in/",
+    "address": "B-604, Shilp Corporate Park, Rajpath Rangoli Rd, Bodakdev, Ahmedabad, Gujarat 380059, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "LexEdge",
+    "website": "https://lexedge.ai/",
+    "address": "311-315 Ananta Stallion, Gotri-Sevasi Rd, Vadodara, Gujarat 391101, India",
+    "city": "Vadodara",
+    "state": "Gujarat",
+    "note": "Confirm it is the same business",
+    "website_verified": true
+  },
+  {
+    "name": "LogicRays Technologies Pvt Ltd",
+    "website": "https://www.logicrays.com/",
+    "address": "903, Zion Z1, Sindhu Bhavan Marg, Bodakdev, Ahmedabad, Gujarat 380059, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "LTTRBX Technolabs",
+    "website": null,
+    "address": "E-1022, Ganesh Glory 11, Jagatpur, Ahmedabad, Gujarat 382470, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat"
+  },
+  {
+    "name": "MagnusMinds IT Solution",
+    "website": "https://magnusminds.net/",
+    "address": "503 and 609, Mauryansh Elanza, Shyamal Cross Rd, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Mango Infotech",
+    "website": "https://mangoinfotech.com/",
+    "address": "201, Pramukh Cyprus, Kudasan, Gandhinagar, Gujarat 382421, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "ManticLabs Web Solutions Pvt. Ltd.",
+    "website": "https://manticlabs.in/",
+    "address": "1008, iSquare Corporate Park, Science City Rd, Sola, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "MBS Global",
+    "website": "https://mbsglobal.com/",
+    "address": "A-1202, The Capital, Science City Rd, Sola, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "MegaMinds United IT Solutions Pvt Ltd",
+    "website": "https://megaminds.com/",
+    "address": "608, Iconic, Near Shyamal Cross Road, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Mehta Infosoft Pvt. Ltd.",
+    "website": "https://mehta.co/",
+    "address": "506, Visat-Gandhinagar Highway, Motera, Ahmedabad, Gujarat 382424, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Mishv Infotech",
+    "website": "https://mishvinfotech.com/",
+    "address": "307, Radhe Kishan Arcade, Ghodasar Rd, Ahmedabad, Gujarat 380050, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "MNH Solutions Pvt. Ltd.",
+    "website": null,
+    "address": "205, ShivGanga Apartments, Sola Road, Ghatlodiya, Ahmedabad, Gujarat 380061, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat"
+  },
+  {
+    "name": "Mpiric Software",
+    "website": "https://mpiricsoftware.com/",
+    "address": "1108, The Orion, SG Highway, Ahmedabad, Gujarat 382481, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Nadcab Technology",
+    "website": "https://nadcab.com/",
+    "address": "106/B, Block D, SG Highway, Sola, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Nand Technosoft",
+    "website": "https://nandtechnosoft.com/",
+    "address": "Near Ananya Bunglows, Isanpur, Ahmedabad, Gujarat 382443, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Navkar Enterprise",
+    "website": "https://navkarenterprise.com/",
+    "address": "Ratnalabh Complex, Opp. Gujarat Vidyapith, Usmanpura, Ahmedabad, Gujarat 380009, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "note": "Low confidence: common name, may be a different business",
+    "website_verified": true
+  },
+  {
+    "name": "NCode Technologies, Inc",
+    "website": "https://ncodetechnologies.com/",
+    "address": "302, Shoppers Plaza, CG Rd, Navrangpura, Ahmedabad, Gujarat 380006, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "NebulaTech IT",
+    "website": "https://nebulatechit.com/",
+    "address": "A1/603, Radhe Kishan Business Park, Isanpur, Ahmedabad, Gujarat 382443, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "NectarBits Pvt Ltd",
+    "website": "https://nectarbits.com/",
+    "address": "208, Rudram Icon, Gota, Ahmedabad, Gujarat 382481, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Net4Nuts Limited",
+    "website": "https://net4nuts.com/",
+    "address": "1008, Atlanta, Gulbai Tekra, Ahmedabad, Gujarat 380006, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Netlogic Solutions Pvt. Ltd",
+    "website": "https://netlogic.com/",
+    "address": "603 & 604 Capstone Building, Ellisbridge, Ahmedabad, Gujarat 380006, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Neuramonks",
+    "website": "https://www.neuramonks.com/",
+    "address": "E-1106 Ganesh Glory 11, Gota, Ahmedabad, Gujarat 382470, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "NicheTech Computer Solutions Private Limited",
+    "website": "https://nichetechsolutions.com/",
+    "address": "409, Shital Varsha Complex, Shivranjani, Satellite, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Nixorra Solution",
+    "website": "https://nixorra.com/",
+    "address": "502 Block B, Vraj Valencia, Science City Rd, Sola, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "NSIQ Infotech Pvt. Ltd.",
+    "website": "https://nsiq.com/",
+    "address": "10th Floor, Heritage Chamber, Nehru Nagar, Ambawadi, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "NY Infotech Pvt. Ltd.",
+    "website": null,
+    "address": "B2-513, The Landmark, Kudasan, Gandhinagar, Gujarat 382419, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat"
+  },
+  {
+    "name": "Odoo",
+    "website": "https://odoo.com/",
+    "address": "401-402, IT Tower 3, Infocity, Gandhinagar, Gujarat 382007, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Omex Infotech",
+    "website": "https://omexinfotech.com/",
+    "address": "601, The Capital, Anmol Circle Rd, Nikol, Ahmedabad, Gujarat 380049, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "ONBBITS INNOVATION PRIVATE LIMITED",
+    "website": "https://onbbits.io/",
+    "address": "912 International Finance Center, VIP Rd, Vesu, Surat, Gujarat 395007, India",
+    "city": "Surat",
+    "state": "Gujarat",
+    "note": "Listing is named ONBBITS",
+    "website_verified": true
+  },
+  {
+    "name": "Oracle India Pvt Ltd",
+    "website": "https://www.oracle.com/in/",
+    "address": "23rd Floor, GIFT Tower 1, GIFT City, Gandhinagar, Gujarat 382050, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Orcos Technova",
+    "website": "https://orcostechnova.com/",
+    "address": "B-311, Business Park, PDPU College Road, Raysan, Gandhinagar, Gujarat 382426, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "PerfectQA",
+    "website": "https://perfectqa.com/",
+    "address": "411, North Plaza, Motera, Ahmedabad, Gujarat 380005, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Pirimid Fintech",
+    "website": "https://pirimid.ai/",
+    "address": "A-1001-1002, Near Keshavbaug Party Plot, Satellite, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Pixlogix Infotech Pvt. Ltd.",
+    "website": "https://www.pixlogix.com/",
+    "address": "704, Zion Z1, Sindhu Bhavan Rd, Bodakdev, Ahmedabad, Gujarat 380059, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Printf Technologies",
+    "website": "https://printf.co/",
+    "address": "603 Kasturi Pride, Sardar Patel Ring Rd, Nikol, Ahmedabad, Gujarat 380049, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Prioxis Technologies",
+    "website": "https://www.prioxis.com/",
+    "address": "B-1203 to 1208, Titanium Business Park, Corporate Rd, Prahlad Nagar, Ahmedabad, Gujarat 380051, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Prismetric Technologies Pvt Ltd",
+    "website": "https://www.prismetric.com/",
+    "address": "604, IT Tower, Near Ch-0 Circle, Infocity, Gandhinagar, Gujarat 382007, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Pyther Innovations Private Limited",
+    "website": "https://pyther.com/",
+    "address": "501, Skywalk The Element, Jagatpur Rd, Gota, Ahmedabad, Gujarat 382470, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "QAonTOP Software Solutions Pvt Ltd",
+    "website": "https://qaontop.com/",
+    "address": "E-405/406, Ganesh Glory 11, Jagatpur, Ahmedabad, Gujarat 382470, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Qrious Tech Team LLP",
+    "website": "https://qrious.in/",
+    "address": "A-706 to 709, Dev Aurum, Prahlad Nagar, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Quest Infosense Pvt Ltd",
+    "website": "https://quest.com/",
+    "address": "702, Capitol Icon, Sargasan, Gandhinagar, Gujarat 382419, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Radixweb",
+    "website": "https://radixweb.com/",
+    "address": "Ekyarth, Behind Nirma University, Chharodi, Ahmedabad, Gujarat 382481, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Raging Developers",
+    "website": "https://ragingdevelopers.com/",
+    "address": "A-12, 3rd Floor, Sardar Mall, Nikol Gam Rd, Ahmedabad, Gujarat 382350, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Rainstream Technologies",
+    "website": "https://rainstreamweb.com/",
+    "address": "1111, Anam 2, Ambli-Bopal T Junction, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "RiverPoint",
+    "website": "https://riverpoint.com/",
+    "address": "206, B2, Nilkanth Plaza, Paldi-Vasna, Ahmedabad, Gujarat 380007, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Rlogical Techsoft Private Limited",
+    "website": "https://rlogical.com/",
+    "address": "701, CG Road, Behind Lal Bungalow, Ellisbridge, Ahmedabad, Gujarat 380006, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Royal Technosoft P Limited",
+    "website": "https://royal.com/",
+    "address": "Surbhi Complex, CG Rd, Navrangpura, Ahmedabad, Gujarat 380009, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Rubik Infotech Pvt Ltd",
+    "website": "https://rubik.ai/",
+    "address": "914 Palak Prime, ISKCON-Ambli Rd, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Rushkar Technology Pvt. Ltd",
+    "website": "https://rushkar.com/",
+    "address": "B-512, Titanium City Center, Satellite, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Saleshandy",
+    "website": "https://www.saleshandy.com/",
+    "address": "503, Dwarkesh Business Hub, Visat Gandhinagar Highway, Motera, Ahmedabad, Gujarat 380005, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Samyak Infotech Private Limited",
+    "website": "https://www.samyak.com/",
+    "address": "SKD Surya Icon, 132 Feet Ring Road, AEC Cross Rd, Naranpura, Ahmedabad, Gujarat 380013, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Sapizon Technologies",
+    "website": "https://www.sapizon.com/",
+    "address": "West 318, Siddhraj Z2, Kudasan Rd, Gandhinagar, Gujarat 382419, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Sapphire Software Solutions",
+    "website": "https://sapphiresoftwaresolutions.com/",
+    "address": "C-102/103, Ganesh Meridian, SG Highway, Sola, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Sattrix Information Security Ltd.",
+    "website": "https://sattrix.com/",
+    "address": "28, Anjali Cross Rd, Bhatta, Narayan Nagar, Ahmedabad, Gujarat 380007, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Savannah Labs LLP",
+    "website": "https://savannahlabs.com/",
+    "address": "904 Shiti Ratna, Panchavati Rd, Ellisbridge, Ahmedabad, Gujarat 380006, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Shaligram Infotech",
+    "website": "https://shaligram.io/",
+    "address": "3rd Floor, Shaligram Corporates, C.J. Road, Ambli, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Shayona Infotech",
+    "website": "https://shayonainfotech.com/",
+    "address": "C-206/207, Business Park, PDPU Rd, Raysan, Gandhinagar, Gujarat 382426, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Sheth Info",
+    "website": "https://shethinfo.com/",
+    "address": "9 Amber Society, Jodhpur Cross Rd, Satellite, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Sigma Infosolutions Limited",
+    "website": "https://sigmainfo.net/",
+    "address": "424-427, Ratna High Street, Naranpura, Ahmedabad, Gujarat 380013, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Silent Infotech",
+    "website": "https://silentinfotech.com/",
+    "address": "B-1002-1003, Ganesh Glory 11, Jagatpur, Ahmedabad, Gujarat 382470, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Silicon IT Hub",
+    "website": "https://www.siliconithub.com/",
+    "address": "B1 Ground Floor, Safal Profitaire, Corporate Rd, Prahlad Nagar, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Silicon Signals Pvt. Ltd.",
+    "website": "https://siliconops.ai/",
+    "address": "A-802/803, Empire Business Hub, Science City Rd, Sola, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Silicon WebX",
+    "website": "https://siliconops.ai/",
+    "address": "4, Al-Saba Raw House, Vejalpur Rd, Juhapura, Ahmedabad, Gujarat 380055, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Silver Webbuzz Pvt Ltd",
+    "website": "https://silver.com/",
+    "address": "1109, Satyamev Eminence, Science City Rd, Sola, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Siminfox Technologies",
+    "website": "https://siminfox.com/",
+    "address": "405, Aarohi Verve, Bopal Rd, Ambli, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Simprosys InfoMedia",
+    "website": "https://simprosys.com/",
+    "address": "B-303, Shapath Hexa, SG Highway, Sola, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "smartSense Consulting Solutions Pvt. Ltd",
+    "website": "https://www.smartsensesolutions.com/",
+    "address": "4th Floor, GIFT One, GIFT City, Gandhinagar, Gujarat 382050, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Smartters",
+    "website": "https://smartters.in/",
+    "address": "611, 6th Floor, Shivalik Shilp, ISKCON Cross Rd, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "SoftCoding Solutions",
+    "website": "https://softcodingsolutions.com/",
+    "address": "517-518, Solaris Business Hub, Sola Rd, Ahmedabad, Gujarat 380063, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Softconn Technologies",
+    "website": "https://softconntechnologies.com/",
+    "address": "306, Avani Icon, Vasant Vihar 2, Nava Naroda, Ahmedabad, Gujarat 382330, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Softqube Technologies",
+    "website": "https://www.softqubes.com/",
+    "address": "B/401 Shantiniketan Business Centre, Gangotri Circle, Nikol, Ahmedabad, Gujarat 380049, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "SoftwareChefs IT Solutions",
+    "website": "https://softwarechefs.com/",
+    "address": "606, Aaryan Gloria, South Bopal, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Softweb Techies",
+    "website": "https://softwebtechies.com/",
+    "address": "708, Solaris Business Hub, Sola Rd, Ghatlodiya, Ahmedabad, Gujarat 380063, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Softworld Infotech Pvt Ltd",
+    "website": "https://softworld.in/",
+    "address": "601-602, Nakshatra by Kaavyaratna, Sargasan, Gandhinagar, Gujarat 382421, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "SoftYoi LLP",
+    "website": "https://softyoi.com/",
+    "address": "604, Mount Bizpark, Vaishnodevi Circle, Tragad, Ahmedabad, Gujarat 382470, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "SolGuruz",
+    "website": "https://solguruz.com/",
+    "address": "516, City Centre, Ashram Rd, Ellisbridge, Ahmedabad, Gujarat 380009, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "SoluLab",
+    "website": "https://solulab.com/",
+    "address": "812-816, Times Square 1, Thaltej, Ahmedabad, Gujarat 380059, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Soulfi Tech Pvt. Ltd.",
+    "website": "https://soulfi.ai/",
+    "address": "615, Signature Building, Block 13B, GIFT SEZ, GIFT City, Gandhinagar, Gujarat 382050, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Sourceved Technologies Pvt Ltd",
+    "website": "https://sourceved.com/",
+    "address": "919-922, Zion Z1, Sindhu Bhavan Marg, Bodakdev, Ahmedabad, Gujarat 380059, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Space-O Technologies",
+    "website": "https://spaceotechnologies.com/",
+    "address": "1005, Abhishree Adroit, Mansi Circle, Vastrapur, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "SparcByte Infotech",
+    "website": "https://sparcbyte.com/",
+    "address": "414, Siddhraj Zori, Sargasan Cross Rd, Gandhinagar, Gujarat 382419, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "SPEC INDIA",
+    "website": "https://www.spec-india.com/",
+    "address": "SPEC House, Parth Complex, Swastik Society, Navrangpura, Ahmedabad, Gujarat 380009, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Stellites Technologies",
+    "website": "https://stellites.com/",
+    "address": "B-503, Orchid Exotica, Makarba, Ahmedabad, Gujarat 380051, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Strideck Technologies Pvt Ltd",
+    "website": "https://strideck.com/",
+    "address": "514, Pramukh Square, Opp. Ashka Hospital, Sargasan, Gandhinagar, Gujarat 382419, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Sunray Systems Pvt Ltd",
+    "website": "https://sunray.io/",
+    "address": "101-103 Sepal Olivia, SP Ring Road, Bopal, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "note": "Listing is an IT hardware seller; confirm it is the exhibitor",
+    "website_verified": true
+  },
+  {
+    "name": "Sutra Analytics Private Limited",
+    "website": "https://sutraanalytics.com/",
+    "address": "A-956, Money Plant High Street, Jagatpur, Ahmedabad, Gujarat 382470, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Swara Software Technologies",
+    "website": "https://swarasoftwaretechnologies.com/",
+    "address": "I-501, Shrusti Levis, Haridarshan Cross Road, Nava Naroda, Ahmedabad, Gujarat 382330, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Talreja and Talreja LLC",
+    "website": "https://talrejaandtalreja.com/",
+    "address": "E-427 Sumel Business Park 6, Dudheshwar Rd, Ahmedabad, Gujarat 380004, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "note": "Low confidence: confirm it is the same business",
+    "website_verified": true
+  },
+  {
+    "name": "Tata Consultancy Services",
+    "website": "https://www.tcs.com/",
+    "address": "TCS Main Building, DA-IICT Rd, Infocity, Gandhinagar, Gujarat 382007, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Team Treck",
+    "website": "https://teamtreck.com/",
+    "address": "A-501 Ganesh Plaza, Navrangpura, Ahmedabad, Gujarat 380009, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Teccel Software Pvt. Ltd.",
+    "website": "https://teccel.com/",
+    "address": "209, Sindhu Bhavan Marg, Bodakdev, Ahmedabad, Gujarat 380059, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Tech Extensor",
+    "website": "https://techextensor.com/",
+    "address": "D-901, Swati Clover, Shilaj Circle, Ahmedabad, Gujarat 380059, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Tech Mitrise",
+    "website": "https://techmitrise.com/",
+    "address": "F/35, 4th Floor, 4D Square Mall, Motera, Ahmedabad, Gujarat 382424, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "TechAlmas LLP",
+    "website": "https://techalmas.com/",
+    "address": "A-702/703 The Gateway, Near Parikh Hospital, Sardar Patel Ring Rd, Nikol, Ahmedabad, Gujarat 380049, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Techanek Technologies",
+    "website": "https://techanek.com/",
+    "address": "512 The Edge, Bhakti Circle Rd, Nikol, Ahmedabad, Gujarat 380049, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "TechAvidus",
+    "website": "https://www.techavidus.com/",
+    "address": "405, Shikshapatri Business Hub, Near Reliance Cross Road, Sargasan, Gandhinagar, Gujarat 382419, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "Techcronus Business Solutions Pvt. Ltd.",
+    "website": "https://techcronus.com/",
+    "address": "B-821, Stratum at Venus Grounds, Ambawadi, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "TechD Cybersecurity Limited",
+    "website": "https://techdcybersecurity.com/",
+    "address": "9th Floor, Abhishree Adroit, Near Mansi Circle, Vastrapur, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "TechEniac Services LLP",
+    "website": "https://www.techeniac.com/",
+    "address": "1501 Westport, Sindhu Bhavan Rd, Thaltej, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "TechMayntra IT Solutions",
+    "website": "https://techmayntra.com/",
+    "address": "715, JB Tower, Thaltej, Ahmedabad, Gujarat 380054, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "TechNext Studio",
+    "website": "https://technextstudio.com/",
+    "address": "521, Sun Avenue One, Shyamal Cross Rd, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Techno Infonet Gujarat Private Ltd.",
+    "website": "https://techno.com/",
+    "address": "A-402, Signature 2, SG Highway, Sarkhej, Ahmedabad, Gujarat 382210, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "TechnoMark Solutions",
+    "website": "https://technomarksolutions.com/",
+    "address": "4th Floor, Megha House, Corporate Rd, Makarba, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Technostacks",
+    "website": "https://technostacks.com/",
+    "address": "10th Floor, Sun Square, CG Road, Navrangpura, Ahmedabad, Gujarat 380006, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Technource",
+    "website": "https://technource.com/",
+    "address": "1201-1204, Shivam Trade Center, Ambli-Bopal Rd, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Techonomy Systems India Pvt Ltd",
+    "website": "https://techonomy.in/",
+    "address": "211, Skywalk The Element, Gota, Ahmedabad, Gujarat 382470, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "TechUltra Solutions Private Limited",
+    "website": "https://www.techultrasolutions.com/",
+    "address": "904 Pinnacle Business Park, Corporate Rd, Prahlad Nagar, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "The AI Division",
+    "website": "https://theaidivision.com/",
+    "address": "2nd Floor, East Wing, Privilon, Near ISKCON Cross Road, Ahmedabad, Gujarat 380054, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "The One Technologies",
+    "website": "https://theonetechnologies.com/",
+    "address": "303, Abhishree Avenue, Near Nehru Nagar Circle, Ambawadi, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Trellissoft Engineering Services Pvt Ltd",
+    "website": "https://trellissoft.ai/",
+    "address": "301, Tower 4, Infocity, Gandhinagar, Gujarat 382007, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Trentium Solution Pvt Ltd",
+    "website": null,
+    "address": "401, Raj Panchal Complex, Naroda-Dehgam Rd, Naroda, Ahmedabad, Gujarat 382330, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat"
+  },
+  {
+    "name": "Tridhya Tech Limited",
+    "website": "https://tridhyatech.com/",
+    "address": "401-413, One World West, Ambli T Junction, Bopal, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "TriState Technology",
+    "website": "https://tristateww.com/",
+    "address": "426, Kalasagar Shopping Mall, Ghatlodiya, Ahmedabad, Gujarat 380061, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "UXTeam",
+    "website": "https://uxteam.com/",
+    "address": "B-1304, Sankalp Iconic Tower, Ambli Rd, Ahmedabad, Gujarat 380058, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Valens DataLabs Pvt Ltd",
+    "website": "https://valens.com/",
+    "address": "718, North Plaza, Motera, Ahmedabad, Gujarat 380005, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "VedikIn Solutions",
+    "website": "https://vedikin.com/",
+    "address": "304, Pramukh Cyprus, Kudasan, Gandhinagar, Gujarat 382419, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Virdhara Infotech",
+    "website": "https://virdhara.com/",
+    "address": "F-27, Royal Heights, Vaishnodevi Circle, Ahmedabad, Gujarat 382501, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Virtual Height IT Services Pvt. Ltd.",
+    "website": "https://virtual.com/",
+    "address": "Iscon Emporio, Jodhpur Cross Rd, Satellite, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Vistaran Techtronix",
+    "website": "https://vistaran.com/",
+    "address": "302, Shagun 11, Opp. Ramkatha Ground, Sector 11, Gandhinagar, Gujarat 382010, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Visual InfoSoft Private Limited",
+    "website": "https://visualinfosoft.com/",
+    "address": "601, Visat, Tapovan Road, Motera, Ahmedabad, Gujarat 382424, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Vrinsoft Technology Pvt. Ltd.",
+    "website": "https://www.vrinsofts.com/",
+    "address": "11th Floor, Shilp Business Gateway, SG Highway, Chharodi, Ahmedabad, Gujarat 382481, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "WayToWeb Pvt Ltd.",
+    "website": "https://waytoweb.in/",
+    "address": "402, Samedh Complex, CG Road, Ellisbridge, Ahmedabad, Gujarat 380006, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat"
+  },
+  {
+    "name": "Webelight Solutions Pvt. Ltd.",
+    "website": "https://www.webelight.com/",
+    "address": "514, Silver Radiance 4, SG Highway, Gota, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat"
+  },
+  {
+    "name": "Webtual Technologies Pvt. Ltd.",
+    "website": "https://www.webtual.com/",
+    "address": "H-302 SG Business Hub, SG Highway, Gota, Ahmedabad, Gujarat 380060, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": false
+  },
+  {
+    "name": "WeekMate",
+    "website": "https://weekmate.com/",
+    "address": "5th Floor, World Center, Ashram Rd, Ahmedabad, Gujarat 380009, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Windstar Games",
+    "website": "https://windstargames.com/",
+    "address": "501, Solitaire Connect, Makarba, Ahmedabad, Gujarat 382210, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Wishtree Technologies",
+    "website": "https://wishtree.com/",
+    "address": "D-709-710, Swati Clover, Shilaj Circle, Ahmedabad, Gujarat 380059, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "WPWeb Infotech",
+    "website": "https://wpwebinfotech.com/",
+    "address": "902-906, The Empire, SG Highway, Sola, Ahmedabad, Gujarat 380061, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "website_verified": true
+  },
+  {
+    "name": "Xaylon Labs Pvt. Ltd",
+    "website": "https://xaylonlabs.com",
+    "address": "305A, Radhe Kishan A, Govind Vadi Rd, Isanpur, Ahmedabad, Gujarat 382405, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat"
+  },
+  {
+    "name": "XCode Web Solutions LLP",
+    "website": "https://www.xcodewebsolutions.com",
+    "address": "1237-1238, Shyamal Cross Rd, Ahmedabad, Gujarat 380015, India",
+    "city": "Ahmedabad",
+    "state": "Gujarat"
+  },
+  {
+    "name": "Xopple Infotech Pvt. Ltd.",
+    "website": "https://xopple.com/",
+    "address": "4th Floor, Pramukh Mastana Complex, Kudasan, Gandhinagar, Gujarat 382419, India",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "website_verified": true
+  }
+]
